@@ -1,3 +1,10 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+</head>
+<body>
 <title>Craigs Zimmerplaner</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1617,10 +1624,19 @@ function dupScen(id) { const b = S.scen.find(s => s.id === id); if (!b) return; 
 function dlgRename(id) { const s = S.scen.find(x => x.id === id); openDialog('Szenario umbenennen', `<label class="blk">Name<input type="text" id="rName" value="${esc(s.name)}"></label>`, [{ label: 'Abbrechen' }, { label: 'Speichern', primary: true, fn: () => { const v = $('#rName').value.trim(); if (v) s.name = v; renderScenBar(); renderCmpBar(); save(); } }]); }
 function dlgDelete(id) { const s = S.scen.find(x => x.id === id); if (S.scen.length < 2) return; openDialog('Szenario löschen?', `<p>„${esc(s.name)}“ mit ${s.items.length} Teilen wird gelöscht. Das lässt sich nicht rückgängig machen. Exportiere es vorher, wenn du es behalten willst.</p>`, [{ label: 'Abbrechen' }, { label: 'Löschen', primary: true, danger: true, fn: () => { S.scen = S.scen.filter(x => x.id !== id); if (cmpId === id) setCompare(null); if (S.cur === id) switchScen(S.scen[0].id); else { renderScenBar(); save(); } toast('Gelöscht'); } }]); }
 function exportJSON(id) { const list = id ? S.scen.filter(s => s.id === id) : S.scen; return JSON.stringify({ app: 'craigs-zimmerplaner', v: 1, raumhoehe: S.H, szenarien: list.map(s => ({ name: s.name, walls: s.walls, items: s.items.map(({ id, ...r }) => r) })) }, null, 1); }
+// Datei speichern: im Claude-Viewer über die downloads-Fähigkeit, lokal über einen normalen Download
+const inViewer = !!(window.claude && typeof window.claude.use === 'function');
+let dlApi = null;
+if (inViewer) window.claude.use('downloads').then(d => { dlApi = d; }, () => {});
+function saveFile(fname, text) {
+  if (dlApi) { dlApi.save({ filename: fname, data: text }).then(() => toast('Datei gespeichert'), e => { if (!e || e.code !== 'declined') toast('Speichern geht hier nicht – bitte „Kopieren“ nutzen'); }); return; }
+  if (inViewer) { toast('Speichern geht hier nicht – bitte „Kopieren“ nutzen'); return; }
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = fname; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); } catch (_) { toast('Speichern nicht möglich – bitte „Kopieren“ nutzen'); }
+}
 function dlgExport(id) {
   const js = exportJSON(id), fname = (id ? S.scen.find(s => s.id === id).name : 'alle-szenarien').replace(/[^\wäöüÄÖÜß-]+/g, '_') + '.json';
-  openDialog(id ? 'Szenario exportieren' : 'Alle Szenarien exportieren', `<p>Kopiere den Text und schick ihn z. B. an Craig. Über <b>Datei → Importieren</b> lässt er sich wieder einlesen.</p><textarea id="exTxt" readonly>${esc(js)}</textarea><p class="note">„Als Datei speichern“ klappt, wenn die Seite lokal im Browser geöffnet ist; in der Claude-Ansicht bitte „Kopieren“ nutzen.</p>`,
-    [{ label: 'Als Datei speichern', fn: () => { try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([js], { type: 'application/json' })); a.download = fname; document.body.appendChild(a); a.click(); a.remove(); } catch (_) {} return false; } },
+  openDialog(id ? 'Szenario exportieren' : 'Alle Szenarien exportieren', `<p>Speichere die Datei oder kopiere den Text und schick ihn z. B. an Craig. Über <b>Datei → Importieren</b> lässt er sich wieder einlesen.</p><textarea id="exTxt" readonly>${esc(js)}</textarea>`,
+    [{ label: 'Als Datei speichern', fn: () => { saveFile(fname, js); return false; } },
      { label: 'Kopieren', primary: true, fn: () => { const ta = $('#exTxt'); const ok = () => toast('In die Zwischenablage kopiert'); try { navigator.clipboard.writeText(js).then(ok, () => { ta.select(); toast('Text markiert, mit Strg+C kopieren'); }); } catch (_) { ta.select(); toast('Text markiert, mit Strg+C kopieren'); } return false; } },
      { label: 'Schließen' }]);
 }
@@ -1684,3 +1700,6 @@ loop();
 window.__planer = { S, TYPES, cur, setView, select, addItem, switchScen, camOrbit, orbit, setEyePreset };
 })();
 </script>
+
+</body>
+</html>
