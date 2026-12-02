@@ -1,0 +1,1359 @@
+{
+  "meta": {
+    "title": "Preise auf Kölner Weihnachtsmärkten",
+    "checked": "2026-12-02",
+    "currency": "EUR",
+    "note": "Preise wie in Presse- und Veranstalterangaben genannt, ohne Pfand (außer Produkt „Tassenpfand“). Preise können je Stand abweichen. Leere Felder = kein belegter Wert, nicht „unverändert“.",
+    "method": "Typischer Kölner Glühweinpreis: 2018–2022 Glühweinpreisindex (Ø beliebter Märkte je Stadt, ohne Pfand); ab 2023 Median der belegten Preise der großen Innenstadtmärkte."
+  },
+  "products": [
+    {
+      "id": "gluehwein",
+      "label": "Glühwein",
+      "unit": "0,2 l",
+      "icon": "mug",
+      "group": "main"
+    },
+    {
+      "id": "schuss",
+      "label": "Glühwein mit Schuss",
+      "unit": "0,2 l + Schuss",
+      "icon": "mug",
+      "group": "main"
+    },
+    {
+      "id": "kinderpunsch",
+      "label": "Kinderpunsch",
+      "unit": "0,2 l",
+      "icon": "punch",
+      "group": "main"
+    },
+    {
+      "id": "kakao",
+      "label": "Heißer Kakao",
+      "unit": "0,2 l",
+      "icon": "cocoa",
+      "group": "main"
+    },
+    {
+      "id": "mandeln",
+      "label": "Gebrannte Mandeln",
+      "unit": "100 g",
+      "icon": "almonds",
+      "group": "main"
+    },
+    {
+      "id": "schokobanane",
+      "label": "Schokobanane",
+      "unit": "Stück",
+      "icon": "banana",
+      "group": "main"
+    },
+    {
+      "id": "schokokuss",
+      "label": "Schokokuss",
+      "unit": "Stück",
+      "icon": "kiss",
+      "group": "main"
+    },
+    {
+      "id": "crepe",
+      "label": "Crêpe Zucker & Zimt",
+      "unit": "Stück",
+      "icon": "crepe",
+      "group": "main"
+    },
+    {
+      "id": "crepe_nutella",
+      "label": "Crêpe mit Nutella",
+      "unit": "Stück",
+      "icon": "crepe",
+      "group": "main"
+    },
+    {
+      "id": "reibekuchen",
+      "label": "Reibekuchen",
+      "unit": "Portion (3 Stück)",
+      "icon": "reibekuchen",
+      "group": "main"
+    },
+    {
+      "id": "bratwurst",
+      "label": "Bratwurst",
+      "unit": "Stück",
+      "icon": "sausage",
+      "group": "main"
+    },
+    {
+      "id": "krakauer",
+      "label": "Krakauer",
+      "unit": "Stück",
+      "icon": "sausage",
+      "group": "main"
+    },
+    {
+      "id": "spaetzle",
+      "label": "Käsespätzle",
+      "unit": "Portion",
+      "icon": "bowl",
+      "group": "main"
+    },
+    {
+      "id": "pfand",
+      "label": "Tassenpfand",
+      "unit": "je Tasse",
+      "icon": "cup",
+      "group": "main"
+    },
+    {
+      "id": "flammlachs",
+      "label": "Flammlachs-Brötchen",
+      "unit": "Stück",
+      "icon": "bowl",
+      "group": "more"
+    },
+    {
+      "id": "pommes",
+      "label": "Pommes",
+      "unit": "Portion",
+      "icon": "bowl",
+      "group": "more"
+    },
+    {
+      "id": "handbrot",
+      "label": "Handbrot",
+      "unit": "Stück",
+      "icon": "bowl",
+      "group": "more"
+    },
+    {
+      "id": "langosch",
+      "label": "Langosch",
+      "unit": "Stück",
+      "icon": "bowl",
+      "group": "more"
+    },
+    {
+      "id": "waffel",
+      "label": "Waffel mit Sahne",
+      "unit": "Stück",
+      "icon": "bowl",
+      "group": "more"
+    },
+    {
+      "id": "gruenkohl",
+      "label": "Grünkohl mit Wurst",
+      "unit": "Portion",
+      "icon": "bowl",
+      "group": "more"
+    },
+    {
+      "id": "muzen",
+      "label": "Omas Muzen",
+      "unit": "Portion",
+      "icon": "bowl",
+      "group": "more"
+    },
+    {
+      "id": "chips",
+      "label": "Kartoffelchips",
+      "unit": "Portion",
+      "icon": "bowl",
+      "group": "more"
+    },
+    {
+      "id": "nackensteak",
+      "label": "Nackensteak",
+      "unit": "Stück",
+      "icon": "bowl",
+      "group": "more"
+    },
+    {
+      "id": "halbmeter",
+      "label": "Halber Meter Fleisch",
+      "unit": "Stück",
+      "icon": "bowl",
+      "group": "more"
+    },
+    {
+      "id": "twister",
+      "label": "Pommes Twister",
+      "unit": "Stück",
+      "icon": "bowl",
+      "group": "more"
+    }
+  ],
+  "priceMarkets": [
+    "dom",
+    "altstadt",
+    "neumarkt",
+    "rudolfplatz",
+    "hafen",
+    "stadtgarten",
+    "heavenue",
+    "aposteln",
+    "chlodwigplatz",
+    "mediapark"
+  ],
+  "years": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "observations": [
+    {
+      "m": "dom",
+      "p": "gluehwein",
+      "y": 2022,
+      "v": 4.5,
+      "src": "vik24"
+    },
+    {
+      "m": "dom",
+      "p": "gluehwein",
+      "y": 2023,
+      "v": 4.5,
+      "src": "vik24"
+    },
+    {
+      "m": "dom",
+      "p": "gluehwein",
+      "y": 2024,
+      "v": 5.0,
+      "src": "vik24"
+    },
+    {
+      "m": "dom",
+      "p": "gluehwein",
+      "y": 2025,
+      "v": 5.0,
+      "src": "tol25a",
+      "note": "Bio-Winzerglühwein, „auf dem Niveau des Vorjahrs“"
+    },
+    {
+      "m": "dom",
+      "p": "gluehwein",
+      "y": 2026,
+      "v": 5.0,
+      "src": "md26",
+      "note": "„bleibt bei 5 Euro“"
+    },
+    {
+      "m": "neumarkt",
+      "p": "gluehwein",
+      "y": 2022,
+      "v": 4.5,
+      "src": "vik24"
+    },
+    {
+      "m": "neumarkt",
+      "p": "gluehwein",
+      "y": 2023,
+      "v": 4.5,
+      "src": "vik24"
+    },
+    {
+      "m": "neumarkt",
+      "p": "gluehwein",
+      "y": 2024,
+      "v": 5.0,
+      "src": "vik24"
+    },
+    {
+      "m": "neumarkt",
+      "p": "gluehwein",
+      "y": 2025,
+      "v": 5.0,
+      "src": "tol25a",
+      "note": "Bio, rot oder weiß – „wie im vergangenen Jahr“"
+    },
+    {
+      "m": "neumarkt",
+      "p": "gluehwein",
+      "y": 2026,
+      "v": 5.0,
+      "src": "md26",
+      "note": "Bio-Glühwein"
+    },
+    {
+      "m": "altstadt",
+      "p": "gluehwein",
+      "y": 2024,
+      "v": 5.0,
+      "src": "vik24",
+      "note": "„2024 erstmals 5 Euro“"
+    },
+    {
+      "m": "altstadt",
+      "p": "gluehwein",
+      "y": 2025,
+      "v": 5.0,
+      "src": "tol25b",
+      "note": "0,3 l für 5,60 €"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "gluehwein",
+      "y": 2022,
+      "v": 4.5,
+      "src": "vik24"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "gluehwein",
+      "y": 2023,
+      "v": 4.5,
+      "src": "vik24"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "gluehwein",
+      "y": 2024,
+      "v": 4.5,
+      "src": "vik24",
+      "note": "„im dritten Jahr in Folge“ unverändert"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "gluehwein",
+      "y": 2025,
+      "v": 5.0,
+      "src": "tol25c"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "gluehwein",
+      "y": 2026,
+      "v": 5.0,
+      "src": "tol26r",
+      "note": "unverändert; Thermoskanne 1,2 l für 25 €"
+    },
+    {
+      "m": "hafen",
+      "p": "gluehwein",
+      "y": 2024,
+      "v": 4.5,
+      "src": "h24a"
+    },
+    {
+      "m": "hafen",
+      "p": "gluehwein",
+      "y": 2025,
+      "v": 5.0,
+      "src": "vik25"
+    },
+    {
+      "m": "stadtgarten",
+      "p": "gluehwein",
+      "y": 2023,
+      "v": 5.2,
+      "src": "vik24",
+      "derived": true,
+      "note": "abgeleitet: 2024 „um 10 Cent“ erhöht"
+    },
+    {
+      "m": "stadtgarten",
+      "p": "gluehwein",
+      "y": 2024,
+      "v": 5.3,
+      "src": "vik24",
+      "note": "Winzer-Glühwein, teuerster der Stadt"
+    },
+    {
+      "m": "stadtgarten",
+      "p": "gluehwein",
+      "y": 2026,
+      "v": 5.6,
+      "src": "md26"
+    },
+    {
+      "m": "heavenue",
+      "p": "gluehwein",
+      "y": 2025,
+      "v": 4.9,
+      "src": "tol25d",
+      "note": "günstigste Tasse der großen Märkte"
+    },
+    {
+      "m": "heavenue",
+      "p": "gluehwein",
+      "y": 2026,
+      "v": 4.9,
+      "src": "md26",
+      "note": "Kernpreise nicht erhöht"
+    },
+    {
+      "m": "aposteln",
+      "p": "gluehwein",
+      "y": 2024,
+      "v": 5.0,
+      "src": "vik24"
+    },
+    {
+      "m": "dom",
+      "p": "schuss",
+      "y": 2022,
+      "v": 5.5,
+      "src": "vik24"
+    },
+    {
+      "m": "dom",
+      "p": "schuss",
+      "y": 2023,
+      "v": 5.5,
+      "src": "vik24"
+    },
+    {
+      "m": "dom",
+      "p": "schuss",
+      "y": 2024,
+      "v": 6.0,
+      "src": "vik24"
+    },
+    {
+      "m": "neumarkt",
+      "p": "schuss",
+      "y": 2022,
+      "v": 5.5,
+      "src": "vik24"
+    },
+    {
+      "m": "neumarkt",
+      "p": "schuss",
+      "y": 2023,
+      "v": 5.5,
+      "src": "vik24"
+    },
+    {
+      "m": "neumarkt",
+      "p": "schuss",
+      "y": 2024,
+      "v": 6.0,
+      "src": "vik24"
+    },
+    {
+      "m": "neumarkt",
+      "p": "schuss",
+      "y": 2026,
+      "v": 6.0,
+      "src": "md26",
+      "note": "1 cl Schuss"
+    },
+    {
+      "m": "altstadt",
+      "p": "schuss",
+      "y": 2025,
+      "v": 6.5,
+      "src": "tol25b",
+      "derived": true,
+      "note": "berechnet: 5 € + Schuss 1,50 € (1 cl)"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "schuss",
+      "y": 2024,
+      "v": 6.0,
+      "src": "vik24"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "schuss",
+      "y": 2025,
+      "v": 7.0,
+      "src": "tol25c",
+      "note": "Schuss (2 cl) +2 €"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "schuss",
+      "y": 2026,
+      "v": 7.0,
+      "src": "tol26r",
+      "note": "unverändert"
+    },
+    {
+      "m": "hafen",
+      "p": "schuss",
+      "y": 2025,
+      "v": 7.0,
+      "src": "vik25"
+    },
+    {
+      "m": "heavenue",
+      "p": "schuss",
+      "y": 2025,
+      "v": 5.9,
+      "src": "vik25",
+      "derived": true,
+      "note": "berechnet: 4,90 € + Schuss 1 € (1 cl)"
+    },
+    {
+      "m": "dom",
+      "p": "kinderpunsch",
+      "y": 2024,
+      "v": 3.5,
+      "src": "vik24"
+    },
+    {
+      "m": "dom",
+      "p": "kinderpunsch",
+      "y": 2026,
+      "v": 4.0,
+      "src": "md26",
+      "note": "Bio"
+    },
+    {
+      "m": "altstadt",
+      "p": "kinderpunsch",
+      "y": 2025,
+      "v": 4.0,
+      "src": "vik25",
+      "note": "Bio; je nach Stand bis 4,50 €"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "kinderpunsch",
+      "y": 2025,
+      "v": 4.5,
+      "src": "tol25c"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "kinderpunsch",
+      "y": 2026,
+      "v": 4.5,
+      "src": "tol26r",
+      "note": "unverändert"
+    },
+    {
+      "m": "hafen",
+      "p": "kinderpunsch",
+      "y": 2025,
+      "v": 4.0,
+      "src": "vik25"
+    },
+    {
+      "m": "neumarkt",
+      "p": "kinderpunsch",
+      "y": 2026,
+      "v": 4.0,
+      "src": "md26",
+      "note": "Bio"
+    },
+    {
+      "m": "mediapark",
+      "p": "kinderpunsch",
+      "y": 2026,
+      "v": 5.0,
+      "src": "md26"
+    },
+    {
+      "m": "altstadt",
+      "p": "mandeln",
+      "y": 2025,
+      "v": 5.0,
+      "src": "tol25b",
+      "note": "200 g 9 €, 250 g 10 €; Sondersorten 6 €"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "mandeln",
+      "y": 2025,
+      "v": 4.0,
+      "src": "tol25c",
+      "note": "200 g 7,50 €, 400-g-Dose 15 €"
+    },
+    {
+      "m": "hafen",
+      "p": "mandeln",
+      "y": 2024,
+      "v": 4.0,
+      "src": "h24a",
+      "note": "„ab 4 Euro“"
+    },
+    {
+      "m": "altstadt",
+      "p": "reibekuchen",
+      "y": 2025,
+      "v": 6.0,
+      "src": "tol25b",
+      "note": "pur; mit Apfelmus 6,50 €"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "reibekuchen",
+      "y": 2025,
+      "v": 6.0,
+      "src": "tol25c"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "reibekuchen",
+      "y": 2026,
+      "v": 6.0,
+      "src": "tol26r",
+      "note": "unverändert; Apfelmus/Rübenkraut +1 €"
+    },
+    {
+      "m": "neumarkt",
+      "p": "reibekuchen",
+      "y": 2024,
+      "v": 6.0,
+      "src": "vik24",
+      "note": "Portionsgröße nicht angegeben"
+    },
+    {
+      "m": "hafen",
+      "p": "reibekuchen",
+      "y": 2024,
+      "v": 7.5,
+      "src": "h24a",
+      "note": "„ab 7,50“, Portionsgröße nicht angegeben"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "bratwurst",
+      "y": 2022,
+      "v": 4.0,
+      "src": "vik24"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "bratwurst",
+      "y": 2024,
+      "v": 5.0,
+      "src": "vik24"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "bratwurst",
+      "y": 2025,
+      "v": 5.0,
+      "src": "tol25c"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "bratwurst",
+      "y": 2026,
+      "v": 5.0,
+      "src": "tol26r",
+      "note": "unverändert"
+    },
+    {
+      "m": "dom",
+      "p": "bratwurst",
+      "y": 2022,
+      "v": 4.0,
+      "src": "vik24",
+      "note": "Bio-Bratwurst"
+    },
+    {
+      "m": "dom",
+      "p": "bratwurst",
+      "y": 2024,
+      "v": 6.0,
+      "src": "vik24",
+      "note": "Bio-Bratwurst"
+    },
+    {
+      "m": "dom",
+      "p": "bratwurst",
+      "y": 2025,
+      "v": 7.0,
+      "src": "md26",
+      "note": "Bio-Bratwurst (Vorjahreswert laut Quelle 2026)"
+    },
+    {
+      "m": "dom",
+      "p": "bratwurst",
+      "y": 2026,
+      "v": 6.0,
+      "src": "md26",
+      "note": "Bio-Bratwurst – einen Euro günstiger als 2025"
+    },
+    {
+      "m": "altstadt",
+      "p": "bratwurst",
+      "y": 2025,
+      "v": 4.8,
+      "src": "vik25",
+      "note": "„Kölsche Bratwurst“"
+    },
+    {
+      "m": "heavenue",
+      "p": "bratwurst",
+      "y": 2025,
+      "v": 5.0,
+      "src": "vik25"
+    },
+    {
+      "m": "altstadt",
+      "p": "crepe",
+      "y": 2025,
+      "v": 5.0,
+      "src": "tol25b"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "crepe",
+      "y": 2025,
+      "v": 5.0,
+      "src": "tol26r",
+      "note": "Vorjahreswert laut Quelle 2026"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "crepe",
+      "y": 2026,
+      "v": 5.0,
+      "src": "tol26r",
+      "note": "unverändert"
+    },
+    {
+      "m": "dom",
+      "p": "pfand",
+      "y": 2024,
+      "v": 3.0,
+      "src": "vik24"
+    },
+    {
+      "m": "altstadt",
+      "p": "pfand",
+      "y": 2025,
+      "v": 3.5,
+      "src": "vik25",
+      "note": "Tasse, Becher, Kölschglas"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "pfand",
+      "y": 2024,
+      "v": 3.0,
+      "src": "vik24",
+      "note": "Weihnachtsstiefel-Tasse"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "pfand",
+      "y": 2025,
+      "v": 3.0,
+      "src": "tol25c",
+      "note": "Weinglas 5 €, Thermoskanne 15 €"
+    },
+    {
+      "m": "hafen",
+      "p": "pfand",
+      "y": 2024,
+      "v": 3.5,
+      "src": "h24a"
+    },
+    {
+      "m": "heavenue",
+      "p": "pfand",
+      "y": 2025,
+      "v": 4.0,
+      "src": "vik25",
+      "note": "Becher; Weinglas 4,50 €"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "mandeln",
+      "y": 2026,
+      "v": 5.0,
+      "src": "eigen",
+      "note": "1 € mehr als 2025"
+    },
+    {
+      "m": "dom",
+      "p": "mandeln",
+      "y": 2025,
+      "v": 5.0,
+      "src": "eigen"
+    },
+    {
+      "m": "neumarkt",
+      "p": "langosch",
+      "y": 2025,
+      "v": 7,
+      "src": "eigen"
+    },
+    {
+      "m": "neumarkt",
+      "p": "schokokuss",
+      "y": 2025,
+      "v": 2,
+      "src": "eigen"
+    },
+    {
+      "m": "neumarkt",
+      "p": "twister",
+      "y": 2025,
+      "v": 5,
+      "src": "eigen"
+    },
+    {
+      "m": "neumarkt",
+      "p": "nackensteak",
+      "y": 2025,
+      "v": 8.5,
+      "src": "eigen"
+    },
+    {
+      "m": "neumarkt",
+      "p": "spaetzle",
+      "y": 2025,
+      "v": 10,
+      "src": "eigen"
+    },
+    {
+      "m": "neumarkt",
+      "p": "reibekuchen",
+      "y": 2025,
+      "v": 6,
+      "src": "eigen"
+    },
+    {
+      "m": "neumarkt",
+      "p": "schokobanane",
+      "y": 2025,
+      "v": 5,
+      "src": "eigen"
+    },
+    {
+      "m": "neumarkt",
+      "p": "handbrot",
+      "y": 2025,
+      "v": 8,
+      "src": "eigen"
+    },
+    {
+      "m": "altstadt",
+      "p": "gruenkohl",
+      "y": 2025,
+      "v": 9.5,
+      "src": [
+        "eigen",
+        "tol25b"
+      ]
+    },
+    {
+      "m": "altstadt",
+      "p": "muzen",
+      "y": 2025,
+      "v": 7,
+      "src": "eigen"
+    },
+    {
+      "m": "altstadt",
+      "p": "crepe_nutella",
+      "y": 2025,
+      "v": 6,
+      "src": [
+        "eigen",
+        "tol25b"
+      ]
+    },
+    {
+      "m": "altstadt",
+      "p": "chips",
+      "y": 2025,
+      "v": 6.5,
+      "src": [
+        "eigen",
+        "tol25b"
+      ],
+      "note": "pur"
+    },
+    {
+      "m": "altstadt",
+      "p": "kakao",
+      "y": 2025,
+      "v": 4,
+      "src": [
+        "eigen",
+        "tol25b"
+      ],
+      "note": "in der Notiz mit Fragezeichen: „mit Sahne?“"
+    },
+    {
+      "m": "altstadt",
+      "p": "halbmeter",
+      "y": 2025,
+      "v": 9,
+      "src": "eigen"
+    },
+    {
+      "m": "altstadt",
+      "p": "waffel",
+      "y": 2025,
+      "v": 6,
+      "src": "eigen"
+    },
+    {
+      "m": "altstadt",
+      "p": "handbrot",
+      "y": 2025,
+      "v": 8,
+      "src": [
+        "eigen",
+        "tol25b"
+      ]
+    },
+    {
+      "m": "altstadt",
+      "p": "krakauer",
+      "y": 2025,
+      "v": 5.3,
+      "src": [
+        "eigen",
+        "vik25"
+      ]
+    },
+    {
+      "m": "heavenue",
+      "p": "spaetzle",
+      "y": 2025,
+      "v": 10,
+      "src": "eigen"
+    },
+    {
+      "m": "heavenue",
+      "p": "crepe_nutella",
+      "y": 2025,
+      "v": 5,
+      "src": "eigen"
+    },
+    {
+      "m": "heavenue",
+      "p": "krakauer",
+      "y": 2025,
+      "v": 6,
+      "src": [
+        "eigen",
+        "vik25"
+      ]
+    },
+    {
+      "m": "neumarkt",
+      "p": "schokokuss",
+      "y": 2024,
+      "v": 2,
+      "src": "eigen"
+    },
+    {
+      "m": "neumarkt",
+      "p": "schokobanane",
+      "y": 2024,
+      "v": 4,
+      "src": "eigen"
+    },
+    {
+      "m": "dom",
+      "p": "krakauer",
+      "y": 2022,
+      "v": 4.5,
+      "src": "vik24"
+    },
+    {
+      "m": "dom",
+      "p": "krakauer",
+      "y": 2024,
+      "v": 7,
+      "src": "vik24"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "krakauer",
+      "y": 2022,
+      "v": 5,
+      "src": "vik24"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "krakauer",
+      "y": 2024,
+      "v": 6.5,
+      "src": "vik24"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "krakauer",
+      "y": 2025,
+      "v": 6.5,
+      "src": "tol25c"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "krakauer",
+      "y": 2026,
+      "v": 6.5,
+      "src": "tol26r"
+    },
+    {
+      "m": "neumarkt",
+      "p": "kakao",
+      "y": 2024,
+      "v": 4.5,
+      "src": "vik24"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "kakao",
+      "y": 2025,
+      "v": 5,
+      "src": "tol25c"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "kakao",
+      "y": 2026,
+      "v": 5,
+      "src": "tol26r"
+    },
+    {
+      "m": "hafen",
+      "p": "kakao",
+      "y": 2025,
+      "v": 4,
+      "src": "vik25"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "crepe_nutella",
+      "y": 2025,
+      "v": 7,
+      "src": "tol26r",
+      "note": "Crêpe mit Nutella, Marzipan, Banane oder Nüssen"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "crepe_nutella",
+      "y": 2026,
+      "v": 7,
+      "src": "tol26r",
+      "note": "Crêpe mit Nutella, Marzipan, Banane oder Nüssen"
+    },
+    {
+      "m": "altstadt",
+      "p": "spaetzle",
+      "y": 2025,
+      "v": 10,
+      "src": "tol25b"
+    },
+    {
+      "m": "neumarkt",
+      "p": "pommes",
+      "y": 2024,
+      "v": 5,
+      "src": "vik24"
+    },
+    {
+      "m": "dom",
+      "p": "pommes",
+      "y": 2024,
+      "v": 4.5,
+      "src": "vik24"
+    },
+    {
+      "m": "heavenue",
+      "p": "pommes",
+      "y": 2025,
+      "v": 4,
+      "src": "vik25"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "pommes",
+      "y": 2025,
+      "v": 3.5,
+      "src": "tol26r"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "pommes",
+      "y": 2026,
+      "v": 4,
+      "src": "tol26r"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "waffel",
+      "y": 2025,
+      "v": 5,
+      "src": "tol25c"
+    },
+    {
+      "m": "hafen",
+      "p": "langosch",
+      "y": 2024,
+      "v": 6.5,
+      "src": "h24a",
+      "note": "„ab“-Preis"
+    },
+    {
+      "m": "altstadt",
+      "p": "reibekuchen",
+      "y": 2026,
+      "v": 6.5,
+      "src": "eigen",
+      "note": "3 Stück; ob pur oder mit Beilage, ist nicht notiert (2025: pur 6 €, mit Apfelmus 6,50 €)"
+    },
+    {
+      "m": "altstadt",
+      "p": "halbmeter",
+      "y": 2026,
+      "v": 10,
+      "src": "eigen"
+    },
+    {
+      "m": "altstadt",
+      "p": "flammlachs",
+      "y": 2026,
+      "v": 10,
+      "src": "eigen"
+    },
+    {
+      "m": "altstadt",
+      "p": "flammlachs",
+      "y": 2025,
+      "v": 10,
+      "src": "tol25b",
+      "note": "Flammlachs im Brötchen"
+    },
+    {
+      "m": "altstadt",
+      "p": "gluehwein",
+      "y": 2026,
+      "v": 5,
+      "src": "eigen"
+    },
+    {
+      "m": "altstadt",
+      "p": "kinderpunsch",
+      "y": 2026,
+      "v": 4,
+      "src": "eigen"
+    }
+  ],
+  "citywide": [
+    {
+      "y": 2018,
+      "v": 3.03,
+      "src": "gpi18",
+      "method": "Glühweinpreisindex: Ø beliebter Kölner Märkte, ohne Pfand"
+    },
+    {
+      "y": 2019,
+      "v": 3.11,
+      "src": "gpi19",
+      "method": "Glühweinpreisindex: Ø beliebter Kölner Märkte, ohne Pfand"
+    },
+    {
+      "y": 2020,
+      "v": null,
+      "method": "Keine Weihnachtsmärkte (Corona-Pandemie)"
+    },
+    {
+      "y": 2021,
+      "v": 4.14,
+      "src": "gpi22",
+      "method": "Vergleichswert im Glühweinpreisindex 2022"
+    },
+    {
+      "y": 2022,
+      "v": 4.5,
+      "src": "gpi22",
+      "method": "Glühweinpreisindex: Ø beliebter Kölner Märkte, ohne Pfand"
+    },
+    {
+      "y": 2023,
+      "v": "median",
+      "method": "Median der belegten Preise großer Innenstadtmärkte"
+    },
+    {
+      "y": 2024,
+      "v": "median",
+      "method": "Median der belegten Preise großer Innenstadtmärkte"
+    },
+    {
+      "y": 2025,
+      "v": "median",
+      "method": "Median der belegten Preise großer Innenstadtmärkte"
+    },
+    {
+      "y": 2026,
+      "v": "median",
+      "method": "Median der belegten Preise großer Innenstadtmärkte"
+    }
+  ],
+  "cpi": {
+    "label": "Verbraucherpreisindex Deutschland (2020 = 100)",
+    "src": "destatis",
+    "values": [
+      {
+        "y": 2018,
+        "v": 98.1
+      },
+      {
+        "y": 2019,
+        "v": 99.5
+      },
+      {
+        "y": 2020,
+        "v": 100.0
+      },
+      {
+        "y": 2021,
+        "v": 103.1
+      },
+      {
+        "y": 2022,
+        "v": 110.2
+      },
+      {
+        "y": 2023,
+        "v": 116.7
+      },
+      {
+        "y": 2024,
+        "v": 119.3
+      },
+      {
+        "y": 2025,
+        "v": 121.9
+      },
+      {
+        "y": 2026,
+        "v": 124.1,
+        "provisional": true,
+        "note": "vorläufig: Ø der bis Juni 2026 veröffentlichten Monatswerte"
+      }
+    ]
+  },
+  "tips": [
+    {
+      "y": 2026,
+      "text": "Nikolausdorf am Rudolfplatz: Glühwein-Thermoskanne (1,2 l, sechs Tassen) für 25 € – sechs trinken, fünf zahlen. Dazu 15 € Kannenpfand.",
+      "src": "tol26r",
+      "market": "rudolfplatz"
+    },
+    {
+      "y": 2026,
+      "text": "Heavenue hält den Glühwein bei 4,90 € – die günstigste Tasse unter den großen Märkten.",
+      "src": "md26",
+      "market": "heavenue"
+    },
+    {
+      "y": 2025,
+      "text": "Vringsadvent am Chlodwigplatz: montags 16–20 Uhr Glühwein-Happy-Hour (zwei zum Preis von einem).",
+      "src": "tol25d",
+      "market": "chlodwigplatz"
+    },
+    {
+      "y": 2026,
+      "text": "Am Dom kostet die Bio-Bratwurst 2026 wieder 6 € statt 7 € im Vorjahr.",
+      "src": "md26",
+      "market": "dom"
+    }
+  ],
+  "sources": {
+    "gpi18": {
+      "title": "Glühweinindex 2018",
+      "publisher": "mobilerweihnachtsmarkt.com",
+      "date": "2018",
+      "url": "https://mobilerweihnachtsmarkt.com/gluehweinpreisindex-2018/"
+    },
+    "gpi19": {
+      "title": "Glühweinpreisindex 2019",
+      "publisher": "mobilerweihnachtsmarkt.com",
+      "date": "2019",
+      "url": "https://mobilerweihnachtsmarkt.com/gluehweinpreisindex-2019/"
+    },
+    "gpi22": {
+      "title": "Glühweinpreisindex 2022",
+      "publisher": "mobilerweihnachtsmarkt.com",
+      "date": "2022",
+      "url": "https://mobilerweihnachtsmarkt.com/gluehweinpreisindex/"
+    },
+    "h23": {
+      "title": "Glühwein-Preisvergleich 2023",
+      "publisher": "heidelberg24",
+      "date": "2023-12-12",
+      "url": "https://www.heidelberg24.de/ratgeber/preisanstieg-besucher-gluehwein-preis-vergleich-guenstig-weihnachtsmaerkte-2023-zr-92718028.html"
+    },
+    "vik24": {
+      "title": "Kölner Weihnachtsmärkte: Die Preise für Glühwein und Essen im Vergleich",
+      "publisher": "Verliebt in Köln",
+      "date": "2024-11-22",
+      "url": "https://verliebtinkoeln.com/weihnachtsmarkt-koeln-gluehwein-essen-preis-vergleich/"
+    },
+    "h24a": {
+      "title": "Kölner Weihnachts-Wahnsinn gestartet – das kosten Glühwein, Mandeln und Co.",
+      "publisher": "heidelberg24",
+      "date": "2024-11-18",
+      "url": "https://www.heidelberg24.de/welt/koelner-weihnachts-wahnsinn-gestartet-das-kosten-gluehwein-mandeln-und-co-zr-93418452.html"
+    },
+    "h24b": {
+      "title": "Das ist Kölns teuerster Glühwein",
+      "publisher": "heidelberg24",
+      "date": "2024-12-23",
+      "url": "https://www.heidelberg24.de/welt/gluehwein-aber-gewarnt-wird-aus-einem-anderen-grund-das-ist-koelns-teuerster-zr-93431750.html"
+    },
+    "tol25a": {
+      "title": "Glühwein-Preise auf den Weihnachtsmärkten in Köln",
+      "publisher": "t-online Köln",
+      "date": "2025-11-10",
+      "url": "https://koeln.t-online.de/region/koeln/id_100984666/gluehwein-preise-auf-den-weihnachtsmaerkten-in-koeln-ueberblick-ueber-kosten.html"
+    },
+    "tol25b": {
+      "title": "Kölner Altstadt-Weihnachtsmarkt: Das kosten Glühwein, Bratwurst und Co.",
+      "publisher": "t-online Köln",
+      "date": "2026-01-03",
+      "url": "https://koeln.t-online.de/region/koeln/id_101017832/koelner-altstadt-weihnachtsmarkt-das-kosten-gluehwein-bratwurst-und-co-.html"
+    },
+    "tol25c": {
+      "title": "Glühwein-Rabatt am Rudolfplatz: alle Preise im Nikolausdorf",
+      "publisher": "t-online Köln",
+      "date": "2025-12-20",
+      "url": "https://koeln.t-online.de/region/koeln/id_101021658/koeln-weihnachtsmarkt-rudolfplatz-rabatt-fuer-gluehwein-fans-alle-preise.html"
+    },
+    "tol25d": {
+      "title": "Auf diesem Kölner Weihnachtsmarkt ist der Glühwein am günstigsten",
+      "publisher": "t-online Köln",
+      "date": "2025-12-02",
+      "url": "https://koeln.t-online.de/region/koeln/id_101020506/weihnachtsmarkt-in-koeln-hier-bekommen-sie-noch-guenstigen-gluehwein.html"
+    },
+    "vik25": {
+      "title": "Das sind die Preise für Essen und Trinken auf den Kölner Weihnachtsmärkten",
+      "publisher": "Verliebt in Köln",
+      "date": "2025-11-28",
+      "url": "https://verliebtinkoeln.com/das-sind-die-preise-fuer-essen-und-trinken-auf-den-koelner-weihnachtsmaerkten/"
+    },
+    "md26": {
+      "title": "Glühwein-Preise 2026 (zitiert Veranstalterangaben via t-online Köln)",
+      "publisher": "monsterdealz",
+      "date": "2026-11-05",
+      "url": "https://www.monsterdealz.de/magazin/gluehwein-preis"
+    },
+    "tol26r": {
+      "title": "Preis-Überraschung im Nikolausdorf",
+      "publisher": "t-online Köln",
+      "date": "2026-11-27",
+      "url": "https://koeln.t-online.de/region/koeln/id_101547250/weihnachtsmarkt-rudolfplatz-hier-lohnt-es-sich-fuer-veggie-fans.html"
+    },
+    "destatis": {
+      "title": "Verbraucherpreisindex für Deutschland (2020 = 100)",
+      "publisher": "Statistisches Bundesamt",
+      "date": "2026",
+      "url": "https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Verbraucherpreisindex/_inhalt.html"
+    },
+    "eigen": {
+      "title": "Eigene Preisnotizen vor Ort",
+      "publisher": "Eigene Notiz",
+      "date": "",
+      "url": null
+    }
+  }
+}

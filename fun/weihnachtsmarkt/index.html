@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kölner Weihnachtswelt – alle Weihnachtsmärkte 2026 auf einer Karte</title>
+  <meta name="description" content="Alle Kölner Weihnachtsmärkte 2026 auf einer interaktiven Karte: Öffnungszeiten, Eintritt, Adressen, Marktarten – und wie sich die Preise für Glühwein, Mandeln & Co. entwickelt haben.">
+  <meta name="theme-color" content="#123B2F">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123B2F'/%3E%3Cpath d='M32 9l6.2 15.2L54 25.6 42 36l3.6 16L32 43.6 18.4 52 22 36 10 25.6l15.8-1.4z' fill='%23D6AD60'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin>
+  <link rel="stylesheet" href="assets/css/app.css?v=12">
+</head>
+<body>
+  <a class="skip-link" href="#results">Zur Marktliste springen</a>
+
+  <!-- Lichterkette am oberen Rand -->
+  <div class="lights" id="lights" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Kölner Weihnachtswelt – Startansicht">
+      <span class="brand__star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span>
+      <span class="brand__text">
+        <span class="brand__title"><span class="brand__k">Kölner </span>Weihnachtswelt</span>
+        <span class="brand__sub" id="brand-sub">Alle Weihnachtsmärkte 2026</span>
+      </span>
+    </a>
+    <div class="topbar__actions">
+      <button class="tb-btn tb-btn--prices" id="btn-prices" type="button" aria-haspopup="dialog">
+        <svg aria-hidden="true"><use href="#i-mug"/></svg><span class="tb-btn__label">Glühwein-Barometer</span>
+      </button>
+      <button class="tb-btn tb-btn--pass" id="btn-pass" type="button" aria-haspopup="dialog" aria-describedby="pass-count-desc">
+        <span class="pass-ring" aria-hidden="true">
+          <svg viewBox="0 0 36 36"><circle class="pass-ring__track" cx="18" cy="18" r="15.5"/><circle class="pass-ring__value" id="pass-ring" cx="18" cy="18" r="15.5"/></svg>
+          <svg class="pass-ring__icon"><use href="#i-star"/></svg>
+        </span>
+        <span class="tb-btn__label"><b id="pass-count">0</b><span class="pass-of">/<span id="pass-total">0</span></span></span>
+      </button>
+      <span class="sr-only" id="pass-count-desc">entdeckte Weihnachtsmärkte – öffnet deinen Entdecker-Pass</span>
+      <button class="tb-btn tb-btn--icon" id="btn-snow" type="button" aria-pressed="true" title="Schneefall an/aus">
+        <svg aria-hidden="true"><use href="#i-snow"/></svg><span class="sr-only">Schneefall</span>
+      </button>
+    </div>
+    <svg class="topbar__branch" aria-hidden="true" viewBox="0 0 220 70"><use href="#art-branch"/></svg>
+  </header>
+
+  <main class="layout" id="layout">
+    <!-- Suche & Filter -->
+    <section class="controls" id="controls" aria-label="Suche und Filter">
+      <div class="greeting" id="greeting"></div>
+      <div class="search" role="search">
+        <svg class="search__icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="search" class="search__input" type="search" autocomplete="off" spellcheck="false"
+               placeholder="Markt oder Stadtteil suchen …" aria-label="Weihnachtsmarkt oder Stadtteil suchen"
+               role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
+        <button class="search__clear" id="search-clear" type="button" hidden aria-label="Suche löschen"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+        <ul class="suggest" id="suggest" role="listbox" hidden></ul>
+      </div>
+      <div class="chips chips--when" id="when-chips" role="group" aria-label="Wann?"></div>
+      <div class="chips chips--cats" id="cat-chips" role="group" aria-label="Marktart und weitere Filter"></div>
+    </section>
+
+    <!-- Karte -->
+    <section class="map-wrap" aria-label="Karte der Weihnachtsmärkte">
+      <div id="map" class="map"></div>
+      <div class="map-fabs">
+        <button class="fab fab--surprise" id="btn-random" type="button">
+          <svg aria-hidden="true"><use href="#i-gift"/></svg><span>Überrasch mich!</span>
+        </button>
+        <button class="fab fab--round" id="btn-locate" type="button" title="Mein Standort">
+          <svg aria-hidden="true"><use href="#i-locate"/></svg><span class="sr-only">Märkte in meiner Nähe</span>
+        </button>
+        <button class="fab fab--round" id="btn-legend" type="button" title="Legende" aria-expanded="false" aria-controls="legend">
+          <svg aria-hidden="true"><use href="#i-info"/></svg><span class="sr-only">Legende</span>
+        </button>
+      </div>
+      <div class="legend" id="legend" hidden></div>
+    </section>
+
+    <!-- Liste & Detail (mobil: Bottom Sheet) -->
+    <section class="sheet" id="sheet" data-state="peek" aria-label="Weihnachtsmärkte">
+      <div class="sheet__grip" id="sheet-grip">
+        <button class="sheet__handle" id="sheet-handle" type="button" aria-label="Liste ein- oder ausklappen"></button>
+      </div>
+      <div class="sheet__views">
+        <div class="view view--list" id="view-list">
+          <div class="list-head">
+            <p class="list-count" id="list-count" aria-live="polite"></p>
+            <label class="sort">
+              <span class="sr-only">Sortierung</span>
+              <select id="sort">
+                <option value="smart">Empfohlen</option>
+                <option value="name">Name A–Z</option>
+                <option value="distance">Entfernung</option>
+                <option value="start">Beginn</option>
+              </select>
+            </label>
+          </div>
+          <ol class="results" id="results" tabindex="-1"></ol>
+          <div class="empty" id="empty" hidden></div>
+          <div class="deco" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><use href="#art-tree"/></svg>
+            <svg viewBox="0 0 64 64"><use href="#art-mug"/></svg>
+            <svg viewBox="0 0 64 64"><use href="#art-gingerbread"/></svg>
+            <svg viewBox="0 0 64 64"><use href="#art-almonds"/></svg>
+            <svg viewBox="0 0 64 64"><use href="#art-tree"/></svg>
+          </div>
+          <footer class="credits">
+            <p>Daten: Veranstalterangaben, Stand <span data-checked></span>. Angaben ohne Gewähr – bitte vor dem Besuch auf der Veranstalterseite prüfen.</p>
+            <p>Karte: Esri, HERE, Garmin, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende · Fotos: Wikimedia Commons (Lizenzen in der Detailansicht) · Illustrationen: eigene Grafiken</p>
+          </footer>
+        </div>
+        <article class="view view--detail" id="view-detail" hidden aria-labelledby="detail-title"></article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Glühwein-Barometer -->
+  <div class="overlay" id="ov-prices" role="dialog" aria-modal="true" aria-labelledby="prices-title" hidden>
+    <div class="overlay__backdrop" data-close></div>
+    <div class="overlay__panel overlay__panel--wide paper" id="prices-panel"></div>
+  </div>
+
+  <!-- Entdecker-Pass -->
+  <div class="overlay" id="ov-pass" role="dialog" aria-modal="true" aria-labelledby="pass-title" hidden>
+    <div class="overlay__backdrop" data-close></div>
+    <div class="overlay__panel paper" id="pass-panel"></div>
+  </div>
+
+  <!-- Datumsauswahl (Adventskalender) -->
+  <div class="overlay overlay--sheet" id="ov-date" role="dialog" aria-modal="true" aria-labelledby="date-title" hidden>
+    <div class="overlay__backdrop" data-close></div>
+    <div class="overlay__panel paper" id="date-panel"></div>
+  </div>
+
+  <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin></script>
+  <script src="data/data.js?v=12"></script>
+  <script src="assets/js/util.js?v=12"></script>
+  <script src="assets/js/art.js?v=12"></script>
+  <script src="assets/js/snow.js?v=12"></script>
+  <script src="assets/js/prices.js?v=12"></script>
+  <script src="assets/js/app.js?v=12"></script>
+</body>
+</html>
