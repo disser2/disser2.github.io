@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Preise auf Kölner Weihnachtsmärkten",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "currency": "EUR",
     "note": "Preise wie in Presse- und Veranstalterangaben genannt, ohne Pfand (außer Produkt „Tassenpfand“). Preise können je Stand abweichen. Leere Felder = kein belegter Wert, nicht „unverändert“.",
     "method": "Typischer Kölner Glühweinpreis: 2018–2022 Glühweinpreisindex (Ø beliebter Märkte je Stadt, ohne Pfand); ab 2023 Median der belegten Preise der großen Innenstadtmärkte."
@@ -149,7 +149,7 @@
     },
     {
       "id": "muzen",
-      "label": "Omas Muzen",
+      "label": "Omas Muzen (Portion)",
       "unit": "Portion",
       "icon": "bowl",
       "group": "more"
@@ -178,6 +178,41 @@
     {
       "id": "twister",
       "label": "Pommes Twister",
+      "unit": "Stück",
+      "icon": "bowl",
+      "group": "more"
+    },
+    {
+      "id": "woelkchen",
+      "label": "Wölkchen",
+      "unit": "4 Stück",
+      "icon": "bowl",
+      "group": "more"
+    },
+    {
+      "id": "muzen_stk",
+      "label": "Muzen",
+      "unit": "Stück",
+      "icon": "bowl",
+      "group": "more"
+    },
+    {
+      "id": "champignons",
+      "label": "Champignons",
+      "unit": "Portion",
+      "icon": "bowl",
+      "group": "more"
+    },
+    {
+      "id": "dampfnudel",
+      "label": "Dampfnudel mit Vanillesoße",
+      "unit": "Stück",
+      "icon": "bowl",
+      "group": "more"
+    },
+    {
+      "id": "backfisch",
+      "label": "Backfisch im Brötchen",
       "unit": "Stück",
       "icon": "bowl",
       "group": "more"
@@ -1135,6 +1170,169 @@
       "y": 2026,
       "v": 4,
       "src": "eigen"
+    },
+    {
+      "m": "dom",
+      "p": "woelkchen",
+      "y": 2026,
+      "v": 7,
+      "src": "eigen",
+      "seen": "2026-12-01"
+    },
+    {
+      "m": "dom",
+      "p": "muzen_stk",
+      "y": 2026,
+      "v": 3,
+      "src": "eigen",
+      "seen": "2026-12-01"
+    },
+    {
+      "m": "dom",
+      "p": "flammlachs",
+      "y": 2026,
+      "v": 10,
+      "src": "eigen",
+      "note": "Flammlachs im Brötchen",
+      "seen": "2026-12-01"
+    },
+    {
+      "m": "neumarkt",
+      "p": "spaetzle",
+      "y": 2026,
+      "v": 10,
+      "src": "eigen",
+      "seen": "2026-12-02"
+    },
+    {
+      "m": "neumarkt",
+      "p": "champignons",
+      "y": 2026,
+      "v": 8,
+      "src": "eigen",
+      "seen": "2026-12-02"
+    },
+    {
+      "m": "neumarkt",
+      "p": "dampfnudel",
+      "y": 2026,
+      "v": 7,
+      "src": "eigen",
+      "seen": "2026-12-02"
+    },
+    {
+      "m": "neumarkt",
+      "p": "bratwurst",
+      "y": 2026,
+      "v": 5,
+      "src": "eigen",
+      "seen": "2026-12-02"
+    },
+    {
+      "m": "neumarkt",
+      "p": "nackensteak",
+      "y": 2026,
+      "v": 8.5,
+      "src": "eigen",
+      "seen": "2026-12-02"
+    },
+    {
+      "m": "neumarkt",
+      "p": "flammlachs",
+      "y": 2026,
+      "v": 10,
+      "src": "eigen",
+      "note": "„Lachs im Brötchen“",
+      "seen": "2026-12-02"
+    },
+    {
+      "m": "neumarkt",
+      "p": "schokokuss",
+      "y": 2026,
+      "v": 2,
+      "src": "eigen",
+      "note": "„Köhlerkuss“",
+      "seen": "2026-12-02"
+    },
+    {
+      "m": "neumarkt",
+      "p": "langosch",
+      "y": 2026,
+      "v": 7.5,
+      "src": "eigen",
+      "note": "mit Käse & Speck – 2025 ohne Angabe der Sorte",
+      "seen": "2026-12-02"
+    },
+    {
+      "m": "neumarkt",
+      "p": "backfisch",
+      "y": 2026,
+      "v": 10,
+      "src": "eigen",
+      "seen": "2026-12-02"
+    },
+    {
+      "m": "neumarkt",
+      "p": "reibekuchen",
+      "y": 2026,
+      "v": 6,
+      "src": "eigen",
+      "note": "3 Stück",
+      "seen": "2026-12-02"
+    },
+    {
+      "m": "neumarkt",
+      "p": "schokobanane",
+      "y": 2026,
+      "v": 5,
+      "src": "eigen",
+      "seen": "2026-12-02"
+    },
+    {
+      "m": "neumarkt",
+      "p": "twister",
+      "y": 2026,
+      "v": 6,
+      "src": "eigen",
+      "seen": "2026-12-02"
+    },
+    {
+      "m": "neumarkt",
+      "p": "crepe_nutella",
+      "y": 2026,
+      "v": 6,
+      "src": "eigen",
+      "seen": "2026-12-02"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "dampfnudel",
+      "y": 2025,
+      "v": 8,
+      "src": "tol25c"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "backfisch",
+      "y": 2025,
+      "v": 8,
+      "src": "tol25c"
+    },
+    {
+      "m": "rudolfplatz",
+      "p": "champignons",
+      "y": 2025,
+      "v": 8,
+      "src": "tol25c",
+      "note": "Gemüsepfanne mit Champignons"
+    },
+    {
+      "m": "mediapark",
+      "p": "gluehwein",
+      "y": 2026,
+      "v": 5.0,
+      "src": "swm26",
+      "note": "Pop-up-Restaurant, rot oder weiß"
     }
   ],
   "citywide": [
@@ -1256,6 +1454,18 @@
       "text": "Am Dom kostet die Bio-Bratwurst 2026 wieder 6 € statt 7 € im Vorjahr.",
       "src": "md26",
       "market": "dom"
+    },
+    {
+      "y": 2026,
+      "text": "Veganer Weihnachtsmarkt in Kalk: Der Glühwein bleibt bei 4,50 €. Mit Köln-Pass gibt es Essen und Getränke an den eigenen Ständen zum Selbstkostenpreis.",
+      "src": "vood26",
+      "market": "kalk-vegan"
+    },
+    {
+      "y": 2026,
+      "text": "Bumann & Sohn in Ehrenfeld: Bio-Glühwein (rot oder weiß) für 4,40 €, Kinder-Apfel-Punsch 3,60 €. Dazu 2,50 € Tassenpfand.",
+      "src": "bus26",
+      "market": "bumann"
     }
   ],
   "sources": {
@@ -1354,6 +1564,24 @@
       "publisher": "Eigene Notiz",
       "date": "",
       "url": null
+    },
+    "swm26": {
+      "title": "Getränkekarte Pop-up-Restaurant",
+      "publisher": "Santas Weihnachtsmarkt im MediaPark",
+      "date": "2026",
+      "url": "https://santas-weihnachtsmarkt.de/"
+    },
+    "vood26": {
+      "title": "Essen & Anreise – Veihnachtsmarkt Köln 2026",
+      "publisher": "voodmarkt.de",
+      "date": "2026-12-03",
+      "url": "https://voodmarkt.de/"
+    },
+    "bus26": {
+      "title": "Getränkekarte 2026",
+      "publisher": "Ehrenfelder Weihnachtsmarkt im Bumann & Sohn",
+      "date": "2026-12-03",
+      "url": "https://www.bumannundsohn.de/"
     }
   }
 }

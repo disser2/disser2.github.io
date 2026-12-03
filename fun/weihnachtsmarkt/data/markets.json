@@ -2,8 +2,9 @@
   "meta": {
     "title": "Kölner Weihnachtsmärkte 2026",
     "season": "2026/27",
-    "checked": "2026-12-02",
-    "source": "Veranstalterangaben und Stadtportal-Übersicht (Stand 02.12.2026), ergänzt um eigene Recherche",
+    "checked": "2026-12-03",
+    "checkedBase": "2026-12-02",
+    "source": "Veranstalterangaben und Stadtportal-Übersicht (Stand 02.12.2026), ergänzt um Flyer, Plakate und Veranstalterseiten (Stand 03.12.2026) sowie eigene Recherche",
     "hoursSyntax": "Tage: mo di mi do fr sa so, Bereiche mit '-', Listen mit ','. Zeiten: '11-21', '14:30-22', '17-' (open end), '17-24' (bis Mitternacht), '?' (Uhrzeit unbekannt). Mehrere Blöcke mit ';'.",
     "datesSyntax": "Liste von Zeiträumen 'JJJJ-MM-TT..JJJJ-MM-TT' oder Einzeltagen 'JJJJ-MM-TT'. Offenes Ende: 'JJJJ-MM-TT..'"
   },
@@ -203,14 +204,18 @@
       "special": {
         "2026-12-23": "11-21"
       },
-      "hoursNote": "Totensonntag (22. November) Ruhetag. Am 23.12. bis 21 Uhr.",
+      "hoursNote": "Totensonntag (22. November) Ruhetag. Am 23.12. schließt der gesamte Markt um 21 Uhr. Programm: dienstags Nikolaus-Rundgang mit Weihnachtsgeschichte, an den Adventssonntagen Kinderschminken, Märchenfiguren und Live-Musik.",
       "entry": "frei",
       "features": [
         "Hunderte Sternenlichter",
         "Leibhaftige Engel & Fabelwesen",
         "Nikolausbesuch",
         "Heiße Cocktails",
-        "Abwechslungsreiches Programm"
+        "Abwechslungsreiches Programm",
+        "Rund 80 Stände",
+        "Nikolaus-Rundgang mit Engel zu Pferd (dienstags)",
+        "XXL-Figuren des Hänneschen-Theaters",
+        "After-Work-Event mittwochs an der Glühweinbar „Wolke“"
       ],
       "accessibility": "unbekannt",
       "website": "https://www.markt-der-engel.de/",
@@ -222,7 +227,8 @@
       "geo": {
         "lat": 50.936038,
         "lng": 6.947659
-      }
+      },
+      "checked": "2026-12-03"
     },
     {
       "id": "rudolfplatz",
@@ -305,10 +311,11 @@
       "features": [
         "Direkt am Rheinauhafen",
         "Riesenrad mit 50 m Höhe",
-        "Hochwertiges Kunsthandwerk",
         "Feine Speisen",
         "Kinderprogramm",
-        "Neujahrsmarkt bis 3. Januar"
+        "Neujahrsmarkt bis 3. Januar",
+        "Rund 70 Holzhütten mit Kunsthandwerk",
+        "Wöchentlich wechselnde Pop-up-Hütte für Manufakturen"
       ],
       "accessibility": "unbekannt",
       "website": "https://hafen-weihnachtsmarkt.de/",
@@ -319,7 +326,8 @@
       "geo": {
         "lat": 50.931983,
         "lng": 6.964436
-      }
+      },
+      "checked": "2026-12-03"
     },
     {
       "id": "stadtgarten",
@@ -397,9 +405,12 @@
       "entry": "frei",
       "features": [
         "LGBTQ*-freundlich",
-        "XXL-Glühweinpalast",
         "Bunte Verkaufsstände",
-        "Bühnenprogramm"
+        "Bühnenprogramm",
+        "XXL-Glühweinhaus „Heaven & Hell“",
+        "Rund 30 Stände: Shopping, Food, Sweets & Drinks",
+        "Vegane Gerichte (Vegan Meatary)",
+        "Kölsche Koks & Zappes Bar"
       ],
       "accessibility": "unbekannt",
       "website": "https://www.heavenue.de/",
@@ -409,7 +420,8 @@
       "geo": {
         "lat": 50.940569,
         "lng": 6.939968
-      }
+      },
+      "checked": "2026-12-03"
     },
     {
       "id": "chlodwigplatz",
@@ -441,7 +453,11 @@
         "15 Hütten aus dem Veedel",
         "Im Herzen der Südstadt",
         "Vereinspräsentation",
-        "Gemütliche Atmosphäre"
+        "Gemütliche Atmosphäre",
+        "Große & kleine GlühAlm",
+        "Hütte des Kölner Imkervereins",
+        "Kölner-Künstler-Hütte mit wechselnden Ausstellern",
+        "Kinderkarussell"
       ],
       "accessibility": "unbekannt",
       "website": "https://www.koeln.de/weihnachten/weihnachtsmaerkte-koeln/weihnachtsmarkt-chlodwigplatz/",
@@ -454,7 +470,9 @@
       "geo": {
         "lat": 50.921556,
         "lng": 6.959479
-      }
+      },
+      "dataNote": "Hüttenplan und Ausstellerliste 2026 (19.11.–23.12.) liegen vor. Die Website des „VeedelsAdvent“ (Liebe dein Veedel e. V.) meldet für ihren Chlodwigplatz-Markt dagegen „pausiert – wieder im November 2027“. Bitte vor dem Besuch prüfen.",
+      "checked": "2026-12-03"
     },
     {
       "id": "eigelstein",
@@ -521,7 +539,6 @@
       "special": {
         "2026-11-22": "15-20"
       },
-      "hoursNote": "",
       "entry": "frei",
       "features": [
         "Kleinster Weihnachtsmarkt Kölns",
@@ -545,7 +562,8 @@
       "aka": [
         "4711-Gelände",
         "Quartier B",
-        "Bickendorf"
+        "Bickendorf",
+        "Weihnachtswelt"
       ],
       "category": "erlebnis",
       "tags": [],
@@ -553,8 +571,8 @@
       "address": "Quartier B (ehem. 4711-Gelände), Venloer Straße 769, 50827 Köln",
       "q": "Venloer Straße 769, Köln",
       "size": "l",
-      "teaser": "Premiere auf dem ehemaligen 4711-Gelände – indoor & outdoor, mit Eisbahn.",
-      "description": "Auf dem ehemaligen Gelände der 4711-Parfümfabrik an der Venloer Straße in Bickendorf feiert der Weihnachtsmarkt Köln-West 2026 seine Premiere. Die historische Industriekulisse ist ein ungewöhnlicher Rahmen: mit teilbeheiztem Weihnachtszelt, Bühnenprogramm, Kinderkarussell und einer Eisbahn mit Eisstockschießen.",
+      "teaser": "Neue Weihnachtswelt auf dem 4711-Gelände – mit 500 m² Eisbahn.",
+      "description": "Auf dem ehemaligen 4711-Gelände im Quartier B in Bickendorf entsteht in diesem Winter eine neue Weihnachtswelt. Im Mittelpunkt steht eine 500 m² große Eisbahn unter funkelnden Lichtern. Rundherum laden ausgewähltes Kunsthandwerk, winterliche Gastronomie und Live-Musik ein – dazu ein teilbeheiztes Weihnachtszelt, Bühnenprogramm und Kinderkarussell.",
       "dates": [
         "2026-11-19..2026-12-23"
       ],
@@ -564,18 +582,18 @@
         "2026-11-22": "18-21"
       },
       "hoursNote": "Eisbahn: Mo–Do 14–21, Fr 14–22, Sa 12–22, So 12–21 Uhr. Totensonntag 18–21 Uhr.",
-      "entry": "unbekannt",
+      "entry": "frei",
       "features": [
         "Premiere 2026",
-        "Indoor & outdoor",
+        "Eisbahn mit 500 m²",
+        "Eisstockschießen",
+        "Kunsthandwerk & Live-Musik",
         "Teilbeheiztes Weihnachtszelt",
-        "Eislaufbahn & Eisstockschießen",
-        "Bühnenprogramm",
         "Kinderkarussell",
-        "Barrierefreie Wege"
+        "Befestigte Hauptwege"
       ],
-      "accessibility": "ja",
-      "accessibilityNote": "Barrierefreie Wege laut Veranstalter.",
+      "accessibility": "teilweise",
+      "accessibilityNote": "Auf dem Gelände liegen Hackschnitzel; entlang der Hauptlaufwege gibt es befestigte Wege für Rollstuhl, Rollator und Kinderwagen.",
       "website": null,
       "illustration": "factory",
       "images": [],
@@ -584,7 +602,8 @@
         "lat": 50.96313,
         "lng": 6.88893
       },
-      "approx": true
+      "approx": true,
+      "checked": "2026-12-03"
     },
     {
       "id": "mediapark",
@@ -601,7 +620,7 @@
       "q": "MediaPark, Köln",
       "size": "l",
       "teaser": "Premiere vor dem KölnTurm – mit begehbarer Schneekugel und Rooftop-Lounges.",
-      "description": "Ein neuer Weihnachtsmarkt feiert in diesem Jahr im Kölner MediaPark Premiere: Santas Weihnachtsmarkt verspricht eine „neue Generation des Weihnachtszaubers“ auf dem Platz vor dem KölnTurm – mit Eisstockbahnen, Rooftop-Lounges, „Santa in the Sky“ und einer begehbaren Schneekugel.",
+      "description": "Ein neuer Weihnachtsmarkt feiert in diesem Jahr im Kölner MediaPark Premiere: Santas Weihnachtsmarkt verspricht eine „neue Generation des Weihnachtszaubers“ auf dem Platz vor dem KölnTurm. Rund 70 Stände reihen sich an den „Elfengassen“ rund um den Brunnen – dazu Eisstockschießen, „Santa in the Sky“ by Ferrero Rocher, ein Kinderkarussell, Fotospots mit XL-Weihnachtsmann und begehbarer Schneekugel sowie im Elfenhaus ein Pop-up-Weihnachtsrestaurant mit Festmahl-Buffet.",
       "dates": [
         "2026-11-19..2026-12-23"
       ],
@@ -614,10 +633,13 @@
       "entry": "unbekannt",
       "features": [
         "Premiere 2026",
-        "Eisstockbahnen",
-        "Rooftop Lounges",
-        "Santa in the Sky",
-        "Begehbare Schneekugel"
+        "Rund 70 Stände",
+        "Eisstockschießen",
+        "Santa in the Sky by Ferrero Rocher",
+        "Begehbare Schneekugel & XL-Weihnachtsmann",
+        "Pop-up-Weihnachtsrestaurant im Elfenhaus",
+        "Rooftop Lounge am zentralen Glühweinstand",
+        "Kinderkarussell"
       ],
       "accessibility": "unbekannt",
       "website": "https://santas-weihnachtsmarkt.de/",
@@ -627,7 +649,8 @@
       "geo": {
         "lat": 50.948066,
         "lng": 6.944649
-      }
+      },
+      "checked": "2026-12-03"
     },
     {
       "id": "wachsfabrik",
@@ -741,7 +764,6 @@
       "closed": [],
       "hours": "mo-do:15-21; fr:15-22; sa:13-22; so:11-21",
       "special": {},
-      "hoursNote": "",
       "entry": "frei",
       "features": [
         "Historisches Kinderkarussell",
@@ -782,7 +804,6 @@
       "closed": [],
       "hours": "mo-do:15-21; fr:15-22; sa:13-22; so:11-21",
       "special": {},
-      "hoursNote": "",
       "entry": "frei",
       "features": [
         "Am Stadtwaldweiher",
@@ -815,19 +836,25 @@
       "address": "Stallagsbergweg 1, 50769 Köln",
       "q": "Blackfoot Beach, Köln",
       "size": "m",
-      "teaser": "Winterland am Strand – an den Adventswochenenden freitags bis sonntags.",
-      "description": "Wintermarkt am Blackfoot Beach im Kölner Norden – geöffnet jeweils Freitag bis Sonntag in der Adventszeit.",
+      "teaser": "Zauberwald am Fühlinger See – mit Nachtklettern, Feuershow und Tipidorf.",
+      "description": "Weg vom Gedränge: Am winterlichen Fühlinger See wird der Strand zum Märchenwald. Ein illuminierter Rundgang führt durch Lichtinstallationen, im Tipidorf gibt es Stockbrot, beim Nachtklettern geht es durch den Hochseilgarten und beim Lichtgleiten über den See. Dazu Eisstockschießen, ein großes Zirkuszelt, überdachte Plätze, Glühwein, Punsch, heiße Cocktails sowie Pommes, Burger, Waffeln und Churros.",
       "dates": [
-        "2026-12-04..2026-12-20"
+        "2026-12-04..2026-12-06",
+        "2026-12-11..2026-12-13",
+        "2026-12-18..2026-12-20"
       ],
       "closed": [],
-      "hours": "fr-so:?",
+      "hours": "fr-so:15-21",
       "special": {},
-      "hoursNote": "Jeweils Freitag bis Sonntag; Uhrzeiten siehe Veranstalter.",
-      "entry": "unbekannt",
+      "hoursNote": "Zeiten laut Reservierungsangebot des Veranstalters (15–21 Uhr). Feuershow freitags 18 Uhr, Bühnenprogramm samstags, Walking Acts sonntags ab 16 Uhr. Nikolaus am 6.12. (16–18 Uhr), Eisbaden am 20.12. um 15:30 Uhr.",
+      "entry": "kostenpflichtig",
       "features": [
-        "Am Strand",
-        "Freitag bis Sonntag"
+        "Illuminierter Rundgang",
+        "Nachtklettern & Lichtgleiten",
+        "Tipidorf mit Stockbrot",
+        "Feuershow (freitags)",
+        "Eisstockschießen",
+        "Tische & Pakete reservierbar"
       ],
       "accessibility": "unbekannt",
       "website": null,
@@ -837,7 +864,9 @@
       "geo": {
         "lat": 51.021236,
         "lng": 6.920344
-      }
+      },
+      "entryNote": "Online-Tickets: 6,90 € Erwachsene, 4,90 € Kinder/Jugendliche, 1 € bis 5 Jahre",
+      "checked": "2026-12-03"
     },
     {
       "id": "dellbrueck",
@@ -872,7 +901,8 @@
       "geo": {
         "lat": 50.976875,
         "lng": 7.075706
-      }
+      },
+      "checked": "2026-12-03"
     },
     {
       "id": "deutz-rheinterrassen",
@@ -880,7 +910,8 @@
       "aka": [
         "Deutz",
         "Rheinpark",
-        "Rheinterrassen"
+        "Rheinterrassen",
+        "Winterterrasse"
       ],
       "category": "erlebnis",
       "tags": [],
@@ -888,18 +919,23 @@
       "address": "Rheinterrassen Köln, Rheinparkweg 1, 50679 Köln",
       "q": "Rheinterrassen, Rheinparkweg 1, Köln",
       "size": "m",
-      "teaser": "Adventsstimmung mit Domblick auf der Schäl Sick.",
-      "description": "Die Rheinterrassen in Deutz werden zur Winterterrasse – mit Blick über den Rhein auf Altstadt und Dom.",
+      "teaser": "Soulfood und kölsches Jefühl mit dem schönsten Blick auf die Skyline.",
+      "description": "Vom 3. bis 20. Dezember verwandeln sich die Rheinterrassen in Deutz in eine stimmungsvolle Winterterrasse – „der Weihnachtsmarkt mit dem schönsten Ausblick auf die Kölner Skyline“. Die Küche serviert Soulfood mit kölschem Jefühl: Pinsa, Kölsche Fajita, Suppen, Gerichte von der Plancha, Spätzle, Winterschmarrn und süße Tacos. Geschirr und Becher laufen im Mehrwegsystem.",
       "dates": [
         "2026-12-03..2026-12-20"
       ],
-      "closed": [],
+      "closed": [
+        "2026-12-11"
+      ],
       "hours": "mo-do:16-22; fr-so:14-22",
       "special": {},
-      "entry": "unbekannt",
+      "entry": "kostenpflichtig",
       "features": [
-        "Am Rheinpark",
-        "Blick auf den Dom"
+        "Blick auf Dom & Skyline",
+        "Soulfood-Küche",
+        "Winterterrassen-Tasse als Eintritt",
+        "Mehrweg statt Einweg",
+        "Reservierung für Gruppen ab 20"
       ],
       "accessibility": "unbekannt",
       "website": null,
@@ -909,7 +945,10 @@
       "geo": {
         "lat": 50.945894,
         "lng": 6.969993
-      }
+      },
+      "entryNote": "Eintritt ist die Winterterrassen-Tasse für 4 € (zum Behalten, kein Pfand). Kinder bis 14 Jahre frei.",
+      "hoursNote": "Am 11. Dezember geschlossen.",
+      "checked": "2026-12-03"
     },
     {
       "id": "duennwald-waldbad",
@@ -924,18 +963,21 @@
       "address": "Waldbad Dünnwald, Peter-Baum-Weg 20, 51069 Köln",
       "q": "Waldbad Dünnwald, Köln",
       "size": "s",
-      "teaser": "Weihnachtsmarkt im Freibad – am 3. Adventswochenende.",
-      "description": "Am dritten Adventswochenende wird das Waldbad Dünnwald zum Weihnachtsmarkt.",
+      "teaser": "Weihnachtsmarkt im Freibad – mit Schwedenfeuer und Tannenbaumverkauf.",
+      "description": "Am dritten Adventswochenende verwandelt sich das Gelände des Waldbads Dünnwald in eine festliche Winterwelt: liebevoll dekorierte Stände, Köstlichkeiten, wärmende Getränke und festliche Musik. Dazu lodernde Schwedenfeuer und der beliebte Tannenbaumverkauf. Los geht’s am Freitagabend mit dem „Anglühen“.",
       "dates": [
-        "2026-12-12..2026-12-13"
+        "2026-12-11..2026-12-13"
       ],
       "closed": [],
-      "hours": "sa:14-20; so:11-18",
+      "hours": "fr:17:30-21; sa:14-20; so:11-18",
       "special": {},
       "entry": "unbekannt",
       "features": [
         "Im Waldbad",
-        "Nur am 3. Adventswochenende"
+        "Schwedenfeuer",
+        "Tannenbaumverkauf",
+        "Freitag „Anglühen“",
+        "3. Adventswochenende"
       ],
       "accessibility": "unbekannt",
       "website": null,
@@ -945,24 +987,27 @@
       "geo": {
         "lat": 50.998589,
         "lng": 7.054648
-      }
+      },
+      "hoursNote": "Freitag ab 17:30 Uhr „Anglühen“.",
+      "checked": "2026-12-03"
     },
     {
       "id": "duennwald-reitstall",
-      "name": "Weihnachtsmarkt auf dem Reitstall",
+      "name": "Weihnachtsmarkt auf dem Reitstall Birkenhof",
       "aka": [
         "Dünnwald",
-        "Reitstall"
+        "Reitstall",
+        "Birkenhof",
+        "Oderweg"
       ],
       "category": "erlebnis",
       "tags": [],
       "district": "Dünnwald",
-      "address": "Reitstall in Köln-Dünnwald (genaue Adresse siehe Veranstalter)",
-      "q": "Dünnwald, Köln",
-      "approx": true,
+      "address": "Reitstall Birkenhof, Oderweg 555, 51061 Köln",
+      "q": "Oderweg 555, Köln",
       "size": "s",
-      "teaser": "Advent auf dem Reiterhof – freitags bis sonntags.",
-      "description": "Weihnachtsmarkt auf einem Reitstall in Dünnwald, geöffnet an den Wochenenden von Mitte November bis kurz vor Weihnachten.",
+      "teaser": "Advent auf dem Ponyhof – mit Lokomotive, Weihnachtszelt und Kaminzimmer.",
+      "description": "Das Leben ist zwar angeblich kein Ponyhof – weihnachtliche Stimmung gibt’s aber genau da: Auf dem Reitstall Birkenhof in Dünnwald öffnet in der Weihnachtszeit freitags bis sonntags ein Weihnachtsmarkt mit Lokomotive und Ständen mit Leckereien. Für Regentage gibt es ein Weihnachtszelt und ein Kaminzimmer zum Aufwärmen.",
       "dates": [
         "2026-11-13..2026-12-20"
       ],
@@ -972,6 +1017,8 @@
       "entry": "unbekannt",
       "features": [
         "Auf dem Reiterhof",
+        "Lokomotive",
+        "Weihnachtszelt & Kaminzimmer",
         "Freitag bis Sonntag"
       ],
       "accessibility": "unbekannt",
@@ -979,9 +1026,10 @@
       "illustration": "barn",
       "images": [],
       "prices": null,
+      "checked": "2026-12-03",
       "geo": {
-        "lat": 51.0,
-        "lng": 7.038611
+        "lat": 50.992513,
+        "lng": 7.027347
       }
     },
     {
@@ -1127,9 +1175,11 @@
       "entry": "unbekannt",
       "features": [
         "Bio-Glühwein",
-        "Lokales Handgemachtes",
         "Livemusik",
-        "Bis Mitternacht"
+        "Bis Mitternacht",
+        "Wechselnde Aussteller*innen (Schmuck, Kerzen, Keramik …)",
+        "Street Food: Nomás Soul Kitchen & Fatstreetboys",
+        "Tassenpfand 2,50 €"
       ],
       "accessibility": "unbekannt",
       "website": "https://www.bumannundsohn.de/",
@@ -1139,7 +1189,8 @@
       "geo": {
         "lat": 50.952128,
         "lng": 6.917987
-      }
+      },
+      "checked": "2026-12-03"
     },
     {
       "id": "herbrands",
@@ -1268,19 +1319,21 @@
       "address": "Club Bahnhof Ehrenfeld, Bartholomäus-Schink-Str. 65, 50825 Köln",
       "q": "Club Bahnhof Ehrenfeld, Köln",
       "size": "s",
-      "teaser": "Wintermarkt am Club Bahnhof Ehrenfeld.",
-      "description": "Wintermarkt im Club Bahnhof Ehrenfeld (CBE) – von Mitte November bis kurz vor Weihnachten.",
+      "teaser": "Kunst, Streetfood und Musik unter den Bahnbögen – bis Mitternacht.",
+      "description": "Künstler*innen, lokale Aussteller*innen, Initiativen und Partner*innen kommen im Club Bahnhof Ehrenfeld zusammen, um gemeinsam die Winterzeit zu genießen. Zwischen Glühwein, Streetfood, guter Musik und handgemachten Produkten geht es vor allem um ein gemütliches Zusammenkommen – zum Feierabend, am Wochenende, mit Freund:innen oder Familie.",
       "dates": [
-        "2026-11-15..2026-12-23"
+        "2026-11-16..2026-12-23"
       ],
       "closed": [],
-      "hours": null,
+      "hours": "mo-fr:17-24; sa-so:14-24",
       "special": {},
-      "hoursNote": "Öffnungszeiten siehe Veranstalter.",
-      "entry": "unbekannt",
+      "entry": "frei",
       "features": [
         "Club-Location",
-        "Unter den Bahnbögen"
+        "Unter den Bahnbögen",
+        "Lokale Aussteller & Initiativen",
+        "Streetfood & Musik",
+        "Täglich bis Mitternacht"
       ],
       "accessibility": "unbekannt",
       "website": null,
@@ -1290,7 +1343,8 @@
       "geo": {
         "lat": 50.951688,
         "lng": 6.915989
-      }
+      },
+      "checked": "2026-12-03"
     },
     {
       "id": "bickendorf-basar",
@@ -1401,7 +1455,8 @@
       "geo": {
         "lat": 51.010818,
         "lng": 6.905775
-      }
+      },
+      "checked": "2026-12-03"
     },
     {
       "id": "westernstadt",
@@ -1417,30 +1472,31 @@
       "address": "Westernstadt „Deadwood City“, Nettersheimer Str. 19, 50767 Köln",
       "q": "Nettersheimer Straße 19, Köln",
       "size": "s",
-      "teaser": "Glühwein und Bratwurst im Saloon von Deadwood City.",
-      "description": "Beim Weihnachtsmarkt von „Outlaws Revival e.V.“ in der Westernstadt erwarten euch Glühwein, Bratwurst und Verkaufsstände mit weihnachtlicher Deko.",
+      "teaser": "Der 7. Weihnachtsmarkt im Saloon-Städtchen Deadwood City.",
+      "description": "Zum 7. Weihnachtsmarkt lädt der Verein „Outlaws Revival e. V.“ in seine Westernstadt Deadwood City in Heimersdorf: Glühwein, Bratwurst und viele weitere Leckereien, Adventsgestecke und verschiedene Verkaufsstände mit weihnachtlichen Geschenken.",
       "dates": [
         "2026-11-27..2026-11-28"
       ],
       "closed": [],
-      "hours": null,
+      "hours": "fr:17-; sa:16-",
       "special": {},
-      "hoursNote": "Laut Quelle „Sa ab 17 Uhr, So ab 16 Uhr“ – passt nicht zu den genannten Daten (Fr 27./Sa 28.11.). Bitte beim Veranstalter prüfen.",
       "entry": "unbekannt",
       "features": [
         "Westernstadt-Kulisse",
-        "Vereinsmarkt"
+        "Adventsgestecke",
+        "Vereinsmarkt",
+        "7. Ausgabe"
       ],
       "accessibility": "unbekannt",
       "website": null,
       "illustration": "western",
       "images": [],
       "prices": null,
-      "approx": true,
       "geo": {
         "lat": 51.008597,
         "lng": 6.901903
-      }
+      },
+      "checked": "2026-12-03"
     },
     {
       "id": "hoehenhaus",
@@ -1499,13 +1555,14 @@
       "closed": [],
       "hours": "fr:18-; sa:11-20; so:11-19",
       "special": {},
-      "hoursNote": "Freitag ab 18 Uhr ausschließlich Glühweinverkauf.",
+      "hoursNote": "Freitag ab 18 Uhr ausschließlich Glühweinverkauf. Samstag Glühwein mit offenem Ende.",
       "entry": "frei",
       "features": [
         "21 Hütten",
         "Winzerglühwein aus Niederösterreich",
         "Kindereisenbahn",
-        "Nikolaus am Sonntag"
+        "Livemusik Sa 16 Uhr",
+        "Nikolaus So 16:30 Uhr"
       ],
       "accessibility": "unbekannt",
       "website": null,
@@ -1515,7 +1572,8 @@
       "geo": {
         "lat": 50.967906,
         "lng": 7.045283
-      }
+      },
+      "checked": "2026-12-03"
     },
     {
       "id": "kd-winterdeck",
@@ -1602,11 +1660,13 @@
     },
     {
       "id": "kalk-vegan",
-      "name": "Veganer Weihnachtsmarkt",
+      "name": "Veganer Weihnachtsmarkt (Voodmarkt)",
       "aka": [
         "Kalk",
         "Vegan",
-        "Steinmetzstraße"
+        "Steinmetzstraße",
+        "Voodmarkt",
+        "Veihnachtsmarkt"
       ],
       "category": "nachhaltig",
       "tags": [],
@@ -1614,34 +1674,42 @@
       "address": "Evangelische Kirche, Steinmetzstraße 57, 51103 Köln",
       "q": "Steinmetzstraße 57, Köln",
       "size": "s",
-      "teaser": "Rein pflanzlich schlemmen – an drei Adventswochenenden.",
-      "description": "An der Evangelischen Kirche in der Steinmetzstraße könnt ihr am zweiten, dritten und vierten Adventswochenende viele vegane Leckereien schlemmen.",
+      "teaser": "Kölns erster veganer Wintermarkt – an drei Adventswochenenden.",
+      "description": "Der erste vegane Wintermarkt Kölns (seit 2022) an der Evangelischen Kirche Kalk: Familienprogramm, Kreativmarkt und Live-Performances an drei Adventswochenenden. Alles ist vegan – Crêpes, Waffeln, Reibekuchen, Käsespätzle aus der Almhütte, Hotdogs und Schnitzel. Der Glühwein bleibt bei 4,50 €, mit Köln-Pass gibt es Essen und Getränke an den eigenen Ständen zum Selbstkostenpreis.",
       "dates": [
         "2026-12-04..2026-12-06",
         "2026-12-11..2026-12-13",
-        "2026-12-18..2026-12-19"
+        "2026-12-18..2026-12-20"
       ],
       "closed": [],
-      "hours": "mo-fr:17-22; sa:16-22; so:14-20",
+      "hours": "fr:16-21; sa:12-21; so:12-20",
       "special": {},
       "entry": "frei",
       "features": [
         "100 % vegan",
+        "Seit 2022",
+        "Familienprogramm & Live-Performances",
+        "Kreativmarkt",
+        "Glühwein 4,50 €",
+        "Köln-Pass: Selbstkostenpreise",
         "2.–4. Adventswochenende"
       ],
       "accessibility": "unbekannt",
-      "website": null,
+      "website": "https://voodmarkt.de/",
       "illustration": "church",
       "images": [],
       "prices": null,
       "geo": {
         "lat": 50.942894,
         "lng": 7.009035
-      }
+      },
+      "websiteLabel": "voodmarkt.de",
+      "hoursNote": "Anreise: Bus 159/171 bis Steinmetzstraße (3 Min. Fußweg) oder U1/U9 bis Kalk Kapelle (6 Min.).",
+      "checked": "2026-12-03"
     },
     {
       "id": "kalk-brauwelt",
-      "name": "Wintermarkt in der BRAUWELT",
+      "name": "BRAUWELT Wintermarkt",
       "aka": [
         "Kalk",
         "Brauwelt"
@@ -1651,11 +1719,11 @@
         "nachhaltig"
       ],
       "district": "Kalk",
-      "address": "Kalker Hauptstraße 260, 51103 Köln",
+      "address": "BRAUWELT Köln, Kalker Hauptstraße 260/262, 51103 Köln",
       "q": "Kalker Hauptstraße 260, Köln",
       "size": "s",
-      "teaser": "Lokale Betriebe aus Kalk – jedes Wochenende.",
-      "description": "Lokale Betriebe aus Kalk und Umgebung präsentieren an jedem Freitag, Samstag und Sonntag ihre Stände.",
+      "teaser": "Auf dem historischen Gelände der Sünner Brauerei – jedes Adventswochenende.",
+      "description": "Gemütlicher Wintermarkt auf dem historischen Gelände der Sünner Brauerei, jeden Freitag, Samstag und Sonntag bis 20. Dezember: lokale Aussteller aus der Region, eine Kinder-Wichtel-Werkstatt mit Mitmachaktionen, saisonale Leckereien und hausgemachte Glüh-Spezialitäten aus der hauseigenen Brennerei.",
       "dates": [
         "2026-11-13..2026-12-20"
       ],
@@ -1664,7 +1732,10 @@
       "special": {},
       "entry": "unbekannt",
       "features": [
-        "Lokale Betriebe",
+        "Historisches Sünner-Gelände",
+        "Glüh-Spezialitäten aus eigener Brennerei",
+        "Kinder-Wichtel-Werkstatt",
+        "Lokale Aussteller",
         "Freitag bis Sonntag"
       ],
       "accessibility": "unbekannt",
@@ -1675,7 +1746,8 @@
       "geo": {
         "lat": 50.939008,
         "lng": 7.011079
-      }
+      },
+      "checked": "2026-12-03"
     },
     {
       "id": "lindenthal-adventstreff",
@@ -1690,8 +1762,8 @@
       "address": "Karl-Schwering-Platz, 50931 Köln",
       "q": "Karl-Schwering-Platz, Köln",
       "size": "m",
-      "teaser": "Täglicher Treffpunkt im Veedel.",
-      "description": "Der Lindenthaler Adventstreff auf dem Karl-Schwering-Platz ist täglich Treffpunkt für Nachbarn auf einen Glühwein.",
+      "teaser": "Sechs Hütten, Winzerglühwein und GlühGin – täglich im Veedel.",
+      "description": "Vom 19. November bis 23. Dezember öffnet der Lindenthaler Adventstreff auf dem Karl-Schwering-Platz täglich. Sechs Hütten und ein Lichtkonzept holen die Vielfalt aus Köln und der Region ins Veedel: In einer Rotationshütte wechseln die Händler, es gibt Reibekuchen, Crêpes und Grillwaren, eine große Glühweinhütte mit Winzerglühwein, heißem GlühGin, winterlichen Cocktails und dem heißen Biowinterapfel vom Biohof Nachtwey. Für Kinder dreht sich wieder das Karussell.",
       "dates": [
         "2026-11-19..2026-12-23"
       ],
@@ -1701,7 +1773,11 @@
       "entry": "frei",
       "features": [
         "Täglich geöffnet",
-        "Nachbarschaftstreff"
+        "Sechs Hütten",
+        "Wechselnde Händler in der Rotationshütte",
+        "Winzerglühwein & GlühGin",
+        "Kinderkarussell",
+        "Gruppenhütte reservierbar"
       ],
       "accessibility": "unbekannt",
       "website": null,
@@ -1711,7 +1787,8 @@
       "geo": {
         "lat": 50.933099,
         "lng": 6.917127
-      }
+      },
+      "checked": "2026-12-03"
     },
     {
       "id": "astoria",
@@ -1762,7 +1839,7 @@
       "category": "veedel",
       "tags": [],
       "district": "Lindweiler",
-      "address": "Marienberger Weg 19, 50767 Köln",
+      "address": "Kirchplatz / Marienberger Weg 19, 50767 Köln",
       "q": "Marienberger Weg 19, Köln",
       "size": "s",
       "teaser": "Veedels-Markt am 3. Adventswochenende.",
@@ -1775,7 +1852,8 @@
       "special": {},
       "entry": "frei",
       "features": [
-        "3. Adventswochenende"
+        "3. Adventswochenende",
+        "Veranstalter: Bürgerverein Lindweiler"
       ],
       "accessibility": "unbekannt",
       "website": null,
@@ -1785,7 +1863,9 @@
       "geo": {
         "lat": 51.00308,
         "lng": 6.889199
-      }
+      },
+      "dataNote": "Im Infoordner liegt nur der Flyer von 2023 (15.–17.12.2023, Fr 16–22, Sa 14:30–22, So 14:30–21 Uhr). Die Zeiten 2026 stammen aus der Stadtteil-Übersicht und folgen demselben Muster.",
+      "checked": "2026-12-03"
     },
     {
       "id": "merheim",
@@ -1801,7 +1881,7 @@
       "q": "Walnussweg 2, Köln",
       "size": "s",
       "teaser": "Ein Nachmittag auf dem Bauspielplatz.",
-      "description": "Am Samstag vor Nikolaus lädt der Bauspielplatz in Merheim zu seinem kleinen Weihnachtsmarkt ein.",
+      "description": "Am Samstag vor Nikolaus lädt der Bau- und Kreativspielplatz Merheimer Gärten e. V. zu seinem traditionellen kleinsten Weihnachtsmarkt ein – „… rein in die Weihnachtsstimmung!“: Stände mit Leckereien und heißen Getränken, Selbstgemachtes, Tombola, Brandmalerei zum Mitmachen und Kreativangebote. Der Nikolaus kommt auch vorbei.",
       "dates": [
         "2026-12-05"
       ],
@@ -1811,17 +1891,22 @@
       "entry": "frei",
       "features": [
         "Auf dem Bauspielplatz",
-        "Für Familien"
+        "Tombola",
+        "Brandmalerei & Geschenke selber machen",
+        "Der Nikolaus kommt"
       ],
       "accessibility": "unbekannt",
-      "website": null,
+      "website": "https://www.bauspielplatz-merheim.de/",
       "illustration": "village",
       "images": [],
       "prices": null,
       "geo": {
         "lat": 50.943268,
         "lng": 7.061086
-      }
+      },
+      "websiteLabel": "Bauspielplatz Merheim",
+      "hoursNote": "Angebote und Aktionen 13:30–17:30 Uhr, danach gemütliches Beisammensein.",
+      "checked": "2026-12-03"
     },
     {
       "id": "max-moritz",
@@ -1885,7 +1970,8 @@
         "Lokales Kunsthandwerk",
         "Keramik, Schmuck & Kerzen",
         "Gebrannte Mandeln",
-        "Kinderkarussell"
+        "Kinderkarussell",
+        "Bühnenprogramm"
       ],
       "accessibility": "unbekannt",
       "website": null,
@@ -1895,7 +1981,8 @@
       "geo": {
         "lat": 50.96625,
         "lng": 6.951519
-      }
+      },
+      "checked": "2026-12-03"
     },
     {
       "id": "nippes-luther",
@@ -1906,34 +1993,41 @@
         "Siebachstraße"
       ],
       "category": "veedel",
-      "tags": [],
+      "tags": [
+        "nachhaltig"
+      ],
       "district": "Nippes",
-      "address": "Lutherkirche Nippes, Siebachstraße 85, 50733 Köln",
+      "address": "Kirchgarten der Lutherkirche, Siebachstraße 85, 50733 Köln",
       "q": "Siebachstraße 85, Köln",
       "size": "s",
-      "teaser": "Stockbrot am Lagerfeuer und Kerzenwerkstatt.",
-      "description": "Duftende Leckereien, handgemachte Schätze und außergewöhnliche Ideen. Für Kinder gibt es Karussellfahrten, Stockbrot am Lagerfeuer und eine Kerzenwerkstatt zum Mitmachen. Der Sonntag startet mit einem Gottesdienst gemeinsam mit den Kitas der Gemeinde.",
+      "teaser": "Bio, vegetarisch, fair – mit Stockbrot am Lagerfeuer.",
+      "description": "Zum dritten Advent lockt der Weihnachtsmarkt der Evangelischen Kirchengemeinde rund um die Lutherkirche Nippes: heiße Leckereien, liebevoll Handgemachtes und ausgefallene Ideen. Bei den Ständen achtet die Gemeinde auf faire und ökologische Produkte, soziale Projekte und Regionalität – Glühwein, Kinderpunsch, Waffeln und Tannenbäume sind bio, alle Speisen vegetarisch. Für Kinder: Karussell, Stockbrot am Lagerfeuer und eine Kerzenwerkstatt. Der Sonntag beginnt mit einem Gottesdienst gemeinsam mit den Kitas der Gemeinde.",
       "dates": [
         "2026-12-12..2026-12-13"
       ],
       "closed": [],
-      "hours": "sa-so:12-23",
+      "hours": "sa-so:12-18",
       "special": {},
       "entry": "frei",
       "features": [
+        "Alles bio, alle Speisen vegetarisch",
+        "Faire & regionale Stände",
         "Stockbrot am Lagerfeuer",
         "Kerzenwerkstatt",
         "Kinderkarussell"
       ],
       "accessibility": "unbekannt",
-      "website": null,
+      "website": "https://www.lutherkirche-nippes.de/",
       "illustration": "church",
       "images": [],
       "prices": null,
       "geo": {
         "lat": 50.961625,
         "lng": 6.949032
-      }
+      },
+      "websiteLabel": "Lutherkirche Nippes",
+      "hoursNote": "Zugang von der Siebachstraße 85 oder der Merheimer Straße 112.",
+      "checked": "2026-12-03"
     },
     {
       "id": "butzweilerhof",
@@ -1960,12 +2054,14 @@
       "closed": [],
       "hours": "fr-so:14-22",
       "special": {},
-      "entry": "unbekannt",
+      "entry": "frei",
       "features": [
         "Historischer Flughafen",
         "Weihnachtsshow",
         "Kinderkarussell & Scooter",
-        "Tattoo Artist"
+        "Tattoo Artist",
+        "Hunde willkommen",
+        "Haltestelle „Alter Flughafen Butzweilerhof“"
       ],
       "accessibility": "unbekannt",
       "website": null,
@@ -1976,7 +2072,8 @@
         "lat": 50.977587,
         "lng": 6.897111
       },
-      "approx": true
+      "approx": true,
+      "checked": "2026-12-03"
     },
     {
       "id": "ostheim",
@@ -1992,7 +2089,7 @@
       "approx": true,
       "size": "s",
       "teaser": "Ein Samstag Advent in Ostheim.",
-      "description": "Kleiner Weihnachtsmarkt auf dem Vorplatz der ehemaligen Sparkasse in Ostheim.",
+      "description": "Kleiner Weihnachtsmarkt auf dem Vorplatz der ehemaligen Sparkasse in Ostheim, veranstaltet vom Veedel e. V. und dem Förderverein: Glühwein, Kölsch, Kakao, Reibekuchen, Bratwurst, Kuchen und Weihnachtsgeschenke.",
       "dates": [
         "2026-12-05"
       ],
@@ -2001,7 +2098,9 @@
       "special": {},
       "entry": "frei",
       "features": [
-        "Nur ein Tag"
+        "Nur ein Tag",
+        "Reibekuchen & Bratwurst",
+        "Weihnachtsgeschenke"
       ],
       "accessibility": "unbekannt",
       "website": null,
@@ -2011,7 +2110,8 @@
       "geo": {
         "lat": 50.931393,
         "lng": 7.045736
-      }
+      },
+      "checked": "2026-12-03"
     },
     {
       "id": "pesch",
@@ -2036,19 +2136,22 @@
       "special": {},
       "entry": "frei",
       "features": [
+        "42. Ausgabe",
         "In einer Scheune",
         "Gemeinsames Singen um 14 Uhr",
         "Handwerkskunst"
       ],
       "accessibility": "unbekannt",
-      "website": null,
+      "website": "https://www.bvpesch.de/",
       "illustration": "barn",
       "images": [],
       "prices": null,
       "geo": {
         "lat": 50.996475,
         "lng": 6.879132
-      }
+      },
+      "websiteLabel": "Bürgerverein Pesch",
+      "checked": "2026-12-03"
     },
     {
       "id": "leidenhausen",
@@ -2115,7 +2218,10 @@
       "features": [
         "Mittelalterliches Ambiente",
         "Handgefertigte Waren",
-        "Mitmachangebote für Kinder"
+        "Mitmachangebote für Kinder",
+        "Kerzenziehen aus Bienenwachs",
+        "Nikolaus am Samstag",
+        "Töpfer-, Korb- und Bürstenmacher"
       ],
       "accessibility": "unbekannt",
       "website": "https://www.alexianer-koeln.de/",
@@ -2125,7 +2231,8 @@
       "geo": {
         "lat": 50.898464,
         "lng": 7.042262
-      }
+      },
+      "checked": "2026-12-03"
     },
     {
       "id": "porz-city",
@@ -2143,17 +2250,19 @@
       "address": "City Center Porz, Josefstraße 12–14 / Hermannstraße 2, 51143 Köln",
       "q": "Josefstraße 12, 51143 Köln",
       "size": "s",
-      "teaser": "Weihnachtsmarkt mit Wunschbaum für Kinderwünsche.",
-      "description": "Weihnachtsmarkt im City Center Porz – mit Wunschbaum-Aktion, bei der Besucher Weihnachtswünsche erfüllen können.",
+      "teaser": "Drei Tage Weihnachtszauber mit Bühnenprogramm – und Wunschbaum.",
+      "description": "Der Porzer Weihnachtsmarkt lädt am dritten Adventswochenende ein: gebrannte Mandeln, Glühwein, weihnachtliche Angebote und ein abwechslungsreiches Bühnenprogramm. Mit Wunschbaum-Aktion, bei der Besucher Weihnachtswünsche erfüllen können. Am Sonntag ist zusätzlich verkaufsoffen.",
       "dates": [
         "2026-12-11..2026-12-13"
       ],
       "closed": [],
-      "hours": "fr-so:13-18",
+      "hours": "fr:13-22; sa:10-22; so:11-18",
       "special": {},
       "entry": "frei",
       "features": [
+        "Bühnenprogramm",
         "Wunschbaum-Aktion",
+        "Verkaufsoffener Sonntag",
         "3. Adventswochenende"
       ],
       "accessibility": "unbekannt",
@@ -2164,7 +2273,9 @@
       "geo": {
         "lat": 50.884598,
         "lng": 7.058192
-      }
+      },
+      "hoursNote": "Verkaufsoffener Sonntag: Die Porzer Geschäfte öffnen am 13.12. von 13 bis 18 Uhr.",
+      "checked": "2026-12-03"
     },
     {
       "id": "wahn",
@@ -2291,27 +2402,71 @@
       "address": "Maternusplatz, 50996 Köln",
       "q": "Maternusplatz, Köln",
       "size": "s",
-      "teaser": "Advent in Rodenkirchen am 2. Adventswochenende.",
-      "description": "Am zweiten Adventswochenende verwandelt sich der Maternusplatz in Rodenkirchen in einen kleinen Winterzauber.",
+      "teaser": "Drei Tage Winterzauber mit Bühnenprogramm und Nikolaus.",
+      "description": "Vom 4. bis 6. Dezember verwandelt sich der Maternusplatz in einen winterlichen Treffpunkt. Jeden Tag gibt es Bühnenprogramm: Am Samstag um 19 Uhr lädt der Rodenkirchener Sänger Stefan Knittler zum Christmas-Mitsingkonzert, am Sonntag um 16 Uhr kommt der Nikolaus mit seinen Engelchen. Veranstalter ist der Treffpunkt Rodenkirchen e. V. Anschließend geht es vom 7. bis 23. Dezember im Glühweindorf auf der Barbarastraße weiter.",
       "dates": [
         "2026-12-04..2026-12-06"
       ],
       "closed": [],
-      "hours": "fr-so:?",
+      "hours": "fr-sa:12-22; so:12-20",
       "special": {},
       "entry": "frei",
       "features": [
-        "2. Adventswochenende",
-        "Nahe am Rhein"
+        "Täglich Bühnenprogramm",
+        "Sa 19 Uhr: Mitsingkonzert mit Stefan Knittler",
+        "So 16 Uhr: Der Nikolaus kommt",
+        "Danach: Glühweindorf Barbarastraße"
       ],
       "accessibility": "unbekannt",
-      "website": null,
+      "website": "https://www.treffpunkt-rodenkirchen.de/",
       "illustration": "village",
       "images": [],
       "prices": null,
       "geo": {
         "lat": 50.892447,
         "lng": 6.994128
+      },
+      "websiteLabel": "Treffpunkt Rodenkirchen e. V.",
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "rodenkirchen-gluehweindorf",
+      "name": "Glühweindorf Barbarastraße",
+      "aka": [
+        "Rodenkirchen",
+        "Barbarastraße",
+        "Treffpunkt Rodenkirchen"
+      ],
+      "category": "veedel",
+      "tags": [],
+      "district": "Rodenkirchen",
+      "address": "Barbarastraße, 50996 Köln",
+      "q": "Barbarastraße, Rodenkirchen, Köln",
+      "size": "s",
+      "teaser": "Nach dem Winterzauber geht’s in Rodenkirchen bis 23. Dezember weiter.",
+      "description": "Im Anschluss an den Rodenkirchener Winterzauber auf dem Maternusplatz lädt das Glühweindorf auf der Barbarastraße vom 7. bis 23. Dezember zum Glühwein im Veedel ein.",
+      "dates": [
+        "2026-12-07..2026-12-23"
+      ],
+      "closed": [],
+      "hours": null,
+      "special": {},
+      "hoursNote": "Öffnungszeiten sind auf dem Plakat nicht angegeben – bitte beim Veranstalter (Treffpunkt Rodenkirchen e. V.) prüfen.",
+      "entry": "frei",
+      "features": [
+        "Glühweindorf",
+        "Bis 23. Dezember"
+      ],
+      "accessibility": "unbekannt",
+      "website": "https://www.treffpunkt-rodenkirchen.de/",
+      "websiteLabel": "Treffpunkt Rodenkirchen e. V.",
+      "illustration": "village",
+      "images": [],
+      "prices": null,
+      "checked": "2026-12-03",
+      "geo": {
+        "lat": 50.89356,
+        "lng": 6.995578
       }
     },
     {
@@ -2324,20 +2479,24 @@
       "category": "veedel",
       "tags": [],
       "district": "Roggendorf/Thenhoven",
-      "address": "Baptiststraße 35, 50769 Köln",
+      "address": "Vor der Kirche St. Johann Baptist, Baptiststraße 35, 50769 Köln",
       "q": "Baptiststraße 35, Köln",
       "size": "s",
-      "teaser": "Ein Abend Advent im Kölner Norden.",
-      "description": "Abendlicher Weihnachtsmarkt in Roggendorf/Thenhoven ab 18 Uhr.",
+      "teaser": "Kölsche Andacht, Eisstockturnier und Dorf-Weihnachtsbaum.",
+      "description": "Zwei Tage Weihnachtsmarkt vor der Kirche St. Johann Baptist: Am Freitag beginnt er um 17 Uhr mit einer kölschen Andacht und Eisstockschießen der Worringer Vereine. Am Samstag startet um 14:30 Uhr das Eisstockturnier, um 15 Uhr wird der Markt mit dem Spielmannszug eröffnet, es folgen Chöre, eine Circus-Show, das Illuminieren des Weihnachtsbaums, ein Bläserquintett und eine Zumba-Vorführung. Dazu Karussell, Dosenwerfen, Tombola, Nikolaus und Grünkohl mit Mettwurst.",
       "dates": [
-        "2026-11-28"
+        "2026-11-27..2026-11-28"
       ],
       "closed": [],
-      "hours": "sa:18-",
+      "hours": "fr:17-; sa:14:30-",
       "special": {},
       "entry": "frei",
       "features": [
-        "Nur ein Abend"
+        "Eisstockschießturnier",
+        "Illuminierung des Weihnachtsbaums",
+        "Nostalgisches Karussell",
+        "Nikolaus & Wunschzettel ans Christkind",
+        "Eigene Tasse mitbringen"
       ],
       "accessibility": "unbekannt",
       "website": null,
@@ -2347,7 +2506,9 @@
       "geo": {
         "lat": 51.046668,
         "lng": 6.850265
-      }
+      },
+      "hoursNote": "Bring aus Umweltgründen gern deine eigene Tasse mit.",
+      "checked": "2026-12-03"
     },
     {
       "id": "haus-vom-klaus",
@@ -2394,7 +2555,8 @@
       "aka": [
         "Südstadt",
         "Stollwerck",
-        "Fair Fashion"
+        "Fair Fashion",
+        "Der Super Markt"
       ],
       "category": "nachhaltig",
       "tags": [
@@ -2405,19 +2567,21 @@
       "q": "Dreikönigenstraße 23, Köln",
       "size": "s",
       "teaser": "Faire Mode, recycelter Schmuck – und die Macher persönlich.",
-      "description": "Faire Mode, recycelter Schmuck, Handgemachtes und innovatives Design – das könnt ihr am 2. Adventswochenende im Stollwerck entdecken. Das Besondere: Hier trefft ihr die kreativen Köpfe hinter den Produkten persönlich.",
+      "description": "Faire Mode, recycelter Schmuck, Handgemachtes und innovatives Design – am 2. Adventswochenende verwandelt sich das Bürgerhaus Stollwerck in den Super Weihnachtsmarkt. Unabhängige Designer*innen und kleine Labels stellen aus, dazu gibt es fairen Bio-Kaffee, veganes Essen und Glühwein. Das Besondere: Hier trefft ihr die kreativen Köpfe hinter den Produkten persönlich.",
       "dates": [
         "2026-12-05..2026-12-06"
       ],
       "closed": [],
-      "hours": "sa-so:12-22",
+      "hours": "sa-so:11-19",
       "special": {},
-      "entry": "frei",
+      "entry": "kostenpflichtig",
       "features": [
         "Faire Mode",
         "Recycelter Schmuck",
         "Innovatives Design",
-        "Indoor im Bürgerhaus"
+        "Indoor im Bürgerhaus",
+        "Veganes Essen",
+        "Fairer Bio-Kaffee"
       ],
       "accessibility": "unbekannt",
       "website": null,
@@ -2427,7 +2591,9 @@
       "geo": {
         "lat": 50.925261,
         "lng": 6.964478
-      }
+      },
+      "entryNote": "6 €",
+      "checked": "2026-12-03"
     },
     {
       "id": "suelz",
@@ -2444,7 +2610,7 @@
       "q": "Elisabeth-von-Mumm-Platz, Köln",
       "size": "m",
       "teaser": "Das Weihnachtsdorf im Veedel – täglich bis 23. Dezember.",
-      "description": "Das Sülzer Weihnachtsdorf auf dem Elisabeth-von-Mumm-Platz am Sülzgürtel ist bis kurz vor Heiligabend täglich geöffnet.",
+      "description": "Das Sülzer Weihnachtsdorf auf dem Elisabeth-von-Mumm-Platz am Sülzgürtel ist bis kurz vor Heiligabend täglich geöffnet: sieben Food-Hütten, drei Glühwein-Hütten, eine Hütte mit heißen Cocktails, zwei Shops mit wechselnden Händler*innen, vier Krippen, ein Kinderkarussell und eine Spendenhütte. Das Dorf ist komplett einwegfrei, bezahlt werden kann überall mit Karte. Gleich nebenan lädt die Ventana – eine umgebaute Kirche – mit Ausstellungen, Musik, einem warmen Platz und kostenlosen Toiletten ein.",
       "dates": [
         "2026-11-23..2026-12-23"
       ],
@@ -2454,7 +2620,13 @@
       "entry": "frei",
       "features": [
         "Täglich geöffnet",
-        "Weihnachtsdorf im Veedel"
+        "7 Food- und 3 Glühwein-Hütten",
+        "Hütte mit heißen Cocktails",
+        "Vier Krippen",
+        "Kinderkarussell & Spendenhütte",
+        "Komplett einwegfrei",
+        "Überall Kartenzahlung",
+        "Ventana nebenan: Kultur & Toiletten"
       ],
       "accessibility": "unbekannt",
       "website": null,
@@ -2464,7 +2636,8 @@
       "geo": {
         "lat": 50.915224,
         "lng": 6.918736
-      }
+      },
+      "checked": "2026-12-03"
     },
     {
       "id": "suerth",
@@ -2518,7 +2691,7 @@
       "approx": true,
       "size": "s",
       "teaser": "Kinderpunsch, Musik und Geschenkideen am 1. Advent.",
-      "description": "Ein stimmungsvolles Adventswochenende mit weihnachtlichen Leckereien, Glühwein, Kinderpunsch, Geschenkideen, Musik und Programm für Groß und Klein.",
+      "description": "Ein stimmungsvolles Adventswochenende auf dem Kirchplatz in Weiß, veranstaltet von der Dorfgemeinschaft Weiß: Bratwurst, Pommes, Waffeln, Vegetarisches, Glühwein und Kinderpunsch, dazu Schmuck, Firlefanz, Pattevugel und Köln-Produkte. Auf der Bühne: Beatbeben, der Schulchor der Grundschule, Hannah Jaksch und Reiner Reisdorf.",
       "dates": [
         "2026-11-27..2026-11-29"
       ],
@@ -2527,8 +2700,10 @@
       "special": {},
       "entry": "frei",
       "features": [
-        "Musik",
-        "Programm für Kinder"
+        "Freitag „Vorglühen“",
+        "Bühnenprogramm",
+        "Kinderattraktionen",
+        "Köln-Produkte & Schmuck"
       ],
       "accessibility": "unbekannt",
       "website": null,
@@ -2538,7 +2713,9 @@
       "geo": {
         "lat": 50.872782,
         "lng": 7.028846
-      }
+      },
+      "hoursNote": "Freitag „Vorglühen“: nur Getränke- und Imbissstände sowie einzelne Verkaufsstände. Samstag und Sonntag sind alle Stände geöffnet.",
+      "checked": "2026-12-03"
     },
     {
       "id": "worringen",
@@ -2604,7 +2781,10 @@
       "features": [
         "Für den Kinderhospizverein",
         "Tombola",
-        "Nikolaus & Kinderschminken"
+        "Nikolaus & Kinderschminken",
+        "Musikband „Die Coyoten“ & Tambourcorps",
+        "Zirkus Traber",
+        "Glühwein jetzt auch in Weiß"
       ],
       "accessibility": "unbekannt",
       "website": null,
@@ -2614,7 +2794,8 @@
       "geo": {
         "lat": 51.062467,
         "lng": 6.861601
-      }
+      },
+      "checked": "2026-12-03"
     },
     {
       "id": "zollstock",
@@ -2622,7 +2803,8 @@
       "aka": [
         "Zollstock",
         "Höninger Weg",
-        "Herthastraße"
+        "Herthastraße",
+        "Liebe dein Veedel"
       ],
       "category": "veedel",
       "tags": [],
@@ -2640,11 +2822,15 @@
       ],
       "hours": "mo-so:12-22",
       "special": {},
-      "hoursNote": "Außer Totensonntag.",
+      "hoursNote": "Außer Totensonntag. Veranstalter: Liebe dein Veedel e. V.",
       "entry": "frei",
       "features": [
         "Täglich geöffnet",
-        "Stadtbahn 12, Herthastraße"
+        "Stadtbahn 12, Herthastraße",
+        "Wechselnde Aussteller in den Hütten",
+        "Veedels-Lounge für Gruppen (17–22 Uhr, buchbar)",
+        "Hunde erlaubt",
+        "Kartenzahlung & Toiletten"
       ],
       "accessibility": "unbekannt",
       "website": null,
@@ -2654,7 +2840,8 @@
       "geo": {
         "lat": 50.912876,
         "lng": 6.942651
-      }
+      },
+      "checked": "2026-12-03"
     },
     {
       "id": "st-pius",
@@ -2666,11 +2853,11 @@
       "category": "veedel",
       "tags": [],
       "district": "Zollstock",
-      "address": "Gottesweg 14, 50969 Köln",
+      "address": "Gottesweg 14 / Irmgardstraße 13, 50969 Köln",
       "q": "Gottesweg 14, Köln",
       "size": "s",
       "teaser": "Gemeinde-Adventsmarkt am 2. Advent.",
-      "description": "Adventsmarkt der Gemeinde St. Pius in Zollstock am zweiten Adventswochenende.",
+      "description": "Adventsmarkt der katholischen Gemeinde St. Pius in Zollstock am zweiten Adventswochenende – „Vum Veedel för et Veedel“: Kunst & Handwerk, Essen, Trinken und hübsche Stände für Groß und Klein. Am Sonntag ab 16 Uhr spielt Philipp Godart live.",
       "dates": [
         "2026-12-05..2026-12-06"
       ],
@@ -2680,6 +2867,8 @@
       "entry": "frei",
       "features": [
         "Gemeinde-Markt",
+        "Kunst & Handwerk",
+        "So 6.12. ab 16 Uhr live: Philipp Godart",
         "2. Adventswochenende"
       ],
       "accessibility": "unbekannt",
@@ -2690,7 +2879,8 @@
       "geo": {
         "lat": 50.910876,
         "lng": 6.943272
-      }
+      },
+      "checked": "2026-12-03"
     }
   ]
 }

@@ -38,6 +38,11 @@
     'i-route': '<circle cx="6" cy="18" r="2.4" fill="currentColor"/><circle cx="18" cy="6" r="2.4" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8.4 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.6"/>',
     'i-share': '<circle cx="18" cy="5.5" r="2.5" fill="currentColor"/><circle cx="6" cy="12" r="2.5" fill="currentColor"/><circle cx="18" cy="18.5" r="2.5" fill="currentColor"/><path stroke="currentColor" stroke-width="1.9" d="M8.2 10.9 15.8 6.6M8.2 13.1l7.6 4.3"/>',
     'i-check': '<path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/>',
+    'i-plus': '<path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 5v14M5 12h14"/>',
+    'i-edit': '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4.5 19.5l1-4.2L15.8 5a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.7 18.5z"/><path stroke="currentColor" stroke-width="2" d="M13.8 7l3.2 3.2"/>',
+    'i-trash': '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.5h9.2L17.5 7M10.2 10.5v5.5M13.8 10.5v5.5"/>',
+    'i-download': '<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/>',
+    'i-upload': '<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 15.5V4.5M7.5 9 12 4.5 16.5 9M5 19.5h14"/>',
     'i-up': '<path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m-6 6 6-6 6 6"/>',
     'i-dn': '<path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-6-6 6 6 6-6"/>',
     'i-eq': '<path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 9.5h12M6 14.5h12"/>',
@@ -194,7 +199,7 @@
         ${ring}
         <svg x="11.5" y="15.5" width="17" height="17" viewBox="0 0 24 24" color="#fff">${ICONS['i-' + cat.icon]}</svg>
       </svg>
-      ${discovered ? '<span class="mk__found" title="entdeckt"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6l2.75 6.05 6.6.66-4.96 4.42 1.44 6.48L12 16.9l-5.83 3.3 1.44-6.48-4.96-4.42 6.6-.66z"/></svg></span>' : ''}
+      ${discovered ? '<span class="mk__found" title="besucht"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#123B2F" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M6.8 12.4l3.4 3.4 7-7.2"/></svg></span>' : ''}
     </div>`;
   }
   function clusterHtml(count, colors) {

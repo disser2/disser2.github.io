@@ -170,7 +170,7 @@
             let fn = null;
             if (o.note || o.derived) { notes.push({ o, n: notes.length + 1 }); fn = notes.length; }
             const own = srcsOf(o).includes('eigen');
-            const label = `${SHORT[mid]} ${y}: ${WW.euro(o.v)}${trend && trend !== 'eq' ? `, ${diff > 0 ? 'plus' : 'minus'} ${WW.euro(Math.abs(diff))} gegenüber ${all.filter((x) => x.m === mid && x.y < y).pop().y}` : ''}. Quelle: ${srcsOf(o).map(fmtSrc).join(', ')}`;
+            const label = `${SHORT[mid]} ${y}: ${WW.euro(o.v)}${trend && trend !== 'eq' ? `, ${diff > 0 ? 'plus' : 'minus'} ${WW.euro(Math.abs(diff))} gegenüber ${all.filter((x) => x.m === mid && x.y < y).pop().y}` : ''}. Quelle: ${srcsOf(o).map(fmtSrc).join(', ')}${o.seen ? ` (Besuch am ${WW.fmtDay(WW.parseDay(o.seen), { weekday: false, year: true })})` : ''}`;
             return el('td', { class: 'pm__cell' + (o.derived ? ' is-derived' : ''), style: { '--bg': RAMP[i], '--fg': INK_ON(i) }, title: label, tabindex: '0', 'aria-label': label },
               el('span', { class: 'pm__val', text: num(o.v, 2) }),
               trend && trend !== 'eq' ? icon(trend === 'up' ? 'i-up' : 'i-dn', 'ic pm__trend') : null,

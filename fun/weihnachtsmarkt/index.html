@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin>
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin>
-  <link rel="stylesheet" href="assets/css/app.css?v=12">
+  <link rel="stylesheet" href="assets/css/app.css?v=17">
 </head>
 <body>
   <a class="skip-link" href="#results">Zur Marktliste springen</a>
@@ -34,14 +34,17 @@
       <button class="tb-btn tb-btn--prices" id="btn-prices" type="button" aria-haspopup="dialog">
         <svg aria-hidden="true"><use href="#i-mug"/></svg><span class="tb-btn__label">Glühwein-Barometer</span>
       </button>
-      <button class="tb-btn tb-btn--pass" id="btn-pass" type="button" aria-haspopup="dialog" aria-describedby="pass-count-desc">
+      <button class="tb-btn tb-btn--days" id="btn-days" type="button" aria-haspopup="dialog" title="Öffnungstage aller Märkte">
+        <svg aria-hidden="true"><use href="#i-table"/></svg><span class="tb-btn__label">Öffnungstage</span>
+      </button>
+      <button class="tb-btn tb-btn--pass" id="btn-pass" title="Meine Besuche" type="button" aria-haspopup="dialog" aria-describedby="pass-count-desc">
         <span class="pass-ring" aria-hidden="true">
           <svg viewBox="0 0 36 36"><circle class="pass-ring__track" cx="18" cy="18" r="15.5"/><circle class="pass-ring__value" id="pass-ring" cx="18" cy="18" r="15.5"/></svg>
-          <svg class="pass-ring__icon"><use href="#i-star"/></svg>
+          <svg class="pass-ring__icon"><use href="#i-check"/></svg>
         </span>
         <span class="tb-btn__label"><b id="pass-count">0</b><span class="pass-of">/<span id="pass-total">0</span></span></span>
       </button>
-      <span class="sr-only" id="pass-count-desc">entdeckte Weihnachtsmärkte – öffnet deinen Entdecker-Pass</span>
+      <span class="sr-only" id="pass-count-desc">besuchte Weihnachtsmärkte – öffnet dein Besuchstagebuch</span>
       <button class="tb-btn tb-btn--icon" id="btn-snow" type="button" aria-pressed="true" title="Schneefall an/aus">
         <svg aria-hidden="true"><use href="#i-snow"/></svg><span class="sr-only">Schneefall</span>
       </button>
@@ -126,7 +129,13 @@
     <div class="overlay__panel overlay__panel--wide paper" id="prices-panel"></div>
   </div>
 
-  <!-- Entdecker-Pass -->
+  <!-- Öffnungstage-Übersicht -->
+  <div class="overlay" id="ov-days" role="dialog" aria-modal="true" aria-labelledby="days-title" hidden>
+    <div class="overlay__backdrop" data-close></div>
+    <div class="overlay__panel overlay__panel--xwide paper" id="days-panel"></div>
+  </div>
+
+  <!-- Besuchstagebuch -->
   <div class="overlay" id="ov-pass" role="dialog" aria-modal="true" aria-labelledby="pass-title" hidden>
     <div class="overlay__backdrop" data-close></div>
     <div class="overlay__panel paper" id="pass-panel"></div>
@@ -143,11 +152,11 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin></script>
-  <script src="data/data.js?v=12"></script>
-  <script src="assets/js/util.js?v=12"></script>
-  <script src="assets/js/art.js?v=12"></script>
-  <script src="assets/js/snow.js?v=12"></script>
-  <script src="assets/js/prices.js?v=12"></script>
-  <script src="assets/js/app.js?v=12"></script>
+  <script src="data/data.js?v=17"></script>
+  <script src="assets/js/util.js?v=17"></script>
+  <script src="assets/js/art.js?v=17"></script>
+  <script src="assets/js/snow.js?v=17"></script>
+  <script src="assets/js/prices.js?v=17"></script>
+  <script src="assets/js/app.js?v=17"></script>
 </body>
 </html>
