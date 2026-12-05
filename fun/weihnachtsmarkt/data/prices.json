@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Preise auf Kölner Weihnachtsmärkten",
-    "checked": "2026-12-03",
+    "checked": "2026-12-05",
     "currency": "EUR",
     "note": "Preise wie in Presse- und Veranstalterangaben genannt, ohne Pfand (außer Produkt „Tassenpfand“). Preise können je Stand abweichen. Leere Felder = kein belegter Wert, nicht „unverändert“.",
     "method": "Typischer Kölner Glühweinpreis: 2018–2022 Glühweinpreisindex (Ø beliebter Märkte je Stadt, ohne Pfand); ab 2023 Median der belegten Preise der großen Innenstadtmärkte."
@@ -213,6 +213,27 @@
     {
       "id": "backfisch",
       "label": "Backfisch im Brötchen",
+      "unit": "Stück",
+      "icon": "bowl",
+      "group": "more"
+    },
+    {
+      "id": "krustenbraten",
+      "label": "Krustenbraten",
+      "unit": "Portion",
+      "icon": "bowl",
+      "group": "more"
+    },
+    {
+      "id": "maronen",
+      "label": "Heiße Maronen",
+      "unit": "15 Stück",
+      "icon": "bowl",
+      "group": "more"
+    },
+    {
+      "id": "raclette",
+      "label": "Raclette-Baguette",
       "unit": "Stück",
       "icon": "bowl",
       "group": "more"
@@ -1147,7 +1168,9 @@
       "p": "flammlachs",
       "y": 2026,
       "v": 10,
-      "src": "eigen"
+      "src": "eigen",
+      "note": "Flammlachs im Brötchen",
+      "seen": "2026-12-05"
     },
     {
       "m": "altstadt",
@@ -1333,6 +1356,121 @@
       "v": 5.0,
       "src": "swm26",
       "note": "Pop-up-Restaurant, rot oder weiß"
+    },
+    {
+      "m": "altstadt",
+      "p": "kakao",
+      "y": 2026,
+      "v": 4.9,
+      "src": "eigen",
+      "note": "mit Sahne",
+      "seen": "2026-12-05"
+    },
+    {
+      "m": "altstadt",
+      "p": "gruenkohl",
+      "y": 2026,
+      "v": 10,
+      "src": "eigen",
+      "seen": "2026-12-05"
+    },
+    {
+      "m": "altstadt",
+      "p": "krustenbraten",
+      "y": 2026,
+      "v": 10,
+      "src": "eigen",
+      "seen": "2026-12-05"
+    },
+    {
+      "m": "altstadt",
+      "p": "maronen",
+      "y": 2026,
+      "v": 8,
+      "src": "eigen",
+      "seen": "2026-12-05"
+    },
+    {
+      "m": "altstadt",
+      "p": "waffel",
+      "y": 2026,
+      "v": 6,
+      "src": "eigen",
+      "note": "mit Sahne",
+      "seen": "2026-12-05"
+    },
+    {
+      "m": "altstadt",
+      "p": "raclette",
+      "y": 2026,
+      "v": 8,
+      "src": "eigen",
+      "seen": "2026-12-05"
+    },
+    {
+      "m": "altstadt",
+      "p": "mandeln",
+      "y": 2026,
+      "v": 5,
+      "src": "eigen",
+      "note": "Menge nicht notiert (2025: 100 g für 5 €)",
+      "seen": "2026-12-05"
+    },
+    {
+      "m": "altstadt",
+      "p": "crepe_nutella",
+      "y": 2026,
+      "v": 6.5,
+      "src": "eigen",
+      "seen": "2026-12-05"
+    },
+    {
+      "m": "altstadt",
+      "p": "spaetzle",
+      "y": 2026,
+      "v": 10,
+      "src": "eigen",
+      "seen": "2026-12-05"
+    },
+    {
+      "m": "altstadt",
+      "p": "handbrot",
+      "y": 2026,
+      "v": 8.5,
+      "src": "eigen",
+      "seen": "2026-12-05"
+    },
+    {
+      "m": "altstadt",
+      "p": "bratwurst",
+      "y": 2026,
+      "v": 4.9,
+      "src": "eigen",
+      "seen": "2026-12-05"
+    },
+    {
+      "m": "altstadt",
+      "p": "krakauer",
+      "y": 2026,
+      "v": 5.4,
+      "src": "eigen",
+      "seen": "2026-12-05"
+    },
+    {
+      "m": "altstadt",
+      "p": "muzen",
+      "y": 2026,
+      "v": 7,
+      "src": "eigen",
+      "seen": "2026-12-05"
+    },
+    {
+      "m": "altstadt",
+      "p": "chips",
+      "y": 2026,
+      "v": 6.5,
+      "src": "eigen",
+      "seen": "2026-12-05"
     }
   ],
   "citywide": [
