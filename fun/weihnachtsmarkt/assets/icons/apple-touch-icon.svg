@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <!-- Quelle für die Apple-Touch-Icons (PNG 152/167/180). iOS rundet die Ecken selbst ab – daher vollflächig. -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="70%">
+      <stop offset="0" stop-color="#1D5444"/>
+      <stop offset="1" stop-color="#123B2F"/>
+    </radialGradient>
+  </defs>
+  <rect width="180" height="180" fill="url(#bg)"/>
+
+  <!-- Schneeflocken -->
+  <g fill="#FFF6E8">
+    <circle cx="30" cy="38" r="2.6" opacity=".7"/>
+    <circle cx="150" cy="30" r="2.2" opacity=".6"/>
+    <circle cx="142" cy="78" r="2.8" opacity=".7"/>
+    <circle cx="36" cy="96" r="2" opacity=".55"/>
+    <circle cx="24" cy="146" r="2.4" opacity=".6"/>
+    <circle cx="156" cy="138" r="2" opacity=".55"/>
+  </g>
+
+  <!-- Tannenbaum -->
+  <g fill="#D6AD60" stroke="#D6AD60" stroke-width="7" stroke-linejoin="round">
+    <polygon points="90,50 68,82 112,82"/>
+    <polygon points="90,66 58,108 122,108"/>
+    <polygon points="90,90 48,138 132,138"/>
+  </g>
+  <rect x="82" y="140" width="16" height="13" rx="2" fill="#8A6420"/>
+
+  <!-- Kugeln -->
+  <g fill="#9E2935">
+    <circle cx="99" cy="77" r="5"/>
+    <circle cx="76" cy="102" r="5.5"/>
+    <circle cx="108" cy="122" r="6"/>
+    <circle cx="70" cy="130" r="5"/>
+  </g>
+
+  <!-- Stern -->
+  <path fill="#FFF6E8" d="M90 22l4.1 9.2 10 1-7.5 6.7 2.1 9.8L90 43.6l-8.7 5.1 2.1-9.8-7.5-6.7 10-1z"/>
+</svg>
