@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin>
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin>
-  <link rel="stylesheet" href="assets/css/app.css?v=21">
+  <link rel="stylesheet" href="assets/css/app.css?v=22">
 </head>
 <body>
   <a class="skip-link" href="#results">Zur Marktliste springen</a>
@@ -83,6 +83,9 @@
         </button>
         <button class="fab fab--round" id="btn-locate" type="button" title="Mein Standort">
           <svg aria-hidden="true"><use href="#i-locate"/></svg><span class="sr-only">Märkte in meiner Nähe</span>
+        </button>
+        <button class="fab fab--round fab--wreath" id="btn-bezirke" type="button" aria-pressed="false" title="Grenzen der 9 Stadtbezirke">
+          <svg aria-hidden="true"><use href="#i-wreath"/></svg><span class="sr-only">Grenzen der Stadtbezirke anzeigen</span>
         </button>
         <button class="fab fab--round" id="btn-legend" type="button" title="Legende" aria-expanded="false" aria-controls="legend">
           <svg aria-hidden="true"><use href="#i-info"/></svg><span class="sr-only">Legende</span>
@@ -158,11 +161,11 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin></script>
-  <script src="data/data.js?v=21"></script>
-  <script src="assets/js/util.js?v=21"></script>
-  <script src="assets/js/art.js?v=21"></script>
-  <script src="assets/js/snow.js?v=21"></script>
-  <script src="assets/js/prices.js?v=21"></script>
-  <script src="assets/js/app.js?v=21"></script>
+  <script src="data/data.js?v=22"></script>
+  <script src="assets/js/util.js?v=22"></script>
+  <script src="assets/js/art.js?v=22"></script>
+  <script src="assets/js/snow.js?v=22"></script>
+  <script src="assets/js/prices.js?v=22"></script>
+  <script src="assets/js/app.js?v=22"></script>
 </body>
 </html>

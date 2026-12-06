@@ -26,6 +26,7 @@
     visitForm: null,                              // { m, editId } – geöffnetes Formular in der Detailansicht
     favs: new Set(store.get('favs', [])),
     snow: store.get('snow', !WW.reducedMotion()),
+    bezirke: store.get('bezirke', false),
   };
   const mq = window.matchMedia('(max-width: 899px)');
   const isMobile = () => mq.matches;
@@ -130,6 +131,7 @@
     renderChips();
     renderList();
     renderMarkers();
+    updateBezirkCounts();
     if (fit && visible.length) fitTo(visible);
     store.set('filters', { cats: [...S.cats], when: S.when === 'date' ? 'all' : S.when, free: S.free, access: S.access, sort: S.sort });
   }
@@ -1145,6 +1147,123 @@
   }
 
   /* ---------------------------------------------------------
+     Stadtbezirke als Adventskranz
+     Die Grenzen (data/bezirke.js) werden erst beim ersten Einschalten geladen.
+     Jede Grenze besteht aus mehreren übereinanderliegenden Linien: Schatten,
+     Tannengrün, zwei Lagen „Nadeln“ (sehr kurze, breite Striche quer zur Linie),
+     rote Beeren und goldene Kugeln. Am Bezirk hängt eine Schleife mit Namen,
+     Anzahl der sichtbaren Märkte und den Kerzen des aktuellen Advents.
+     --------------------------------------------------------- */
+  const KRANZ = [
+    { color: '#F6C66B', weight: 22, opacity: 0.07 },                                            // warmer Schein
+    { color: '#04120C', weight: 13, opacity: 0.7 },                                             // Schatten
+    { color: '#1B4A31', weight: 10.5, opacity: 1 },                                             // Tannengrün
+    { color: '#123A25', weight: 13, opacity: 1, dashArray: '1.3 3.1', lineCap: 'butt' },        // dunkle Nadeln
+    { color: '#3D7A4C', weight: 9, opacity: 1, dashArray: '1.1 4.3', dashOffset: '2', lineCap: 'butt' }, // helle Nadeln
+    { color: '#7DB07A', weight: 4.5, opacity: 0.75, dashArray: '0.9 6.6', dashOffset: '4', lineCap: 'butt' }, // Nadelspitzen
+    { color: '#C22F3B', weight: 6, opacity: 1, dashArray: '0 38' },                             // Beeren
+    { color: '#E9C46A', weight: 4.6, opacity: 1, dashArray: '0 38', dashOffset: '19', className: 'kranz-gold' }, // Goldkugeln
+  ];
+  let bezirkeLayer = null, bezirkeLabels = [], bezirkeLoading = null, bezirkeBounds = null;
+
+  function adventCandles(d = now()) {
+    // 4. Advent = letzter Sonntag vor dem 25.12.
+    const xmas = new Date(d.getFullYear(), 11, 25);
+    const a4 = WW.addDays(xmas, -(((xmas.getDay() + 6) % 7) + 1));
+    const t = WW.startOfDay(d);
+    if (d.getMonth() === 0) return 4; // bis in den Januar brennt der ganze Kranz
+    return [3, 2, 1, 0].filter((w) => WW.addDays(a4, -7 * w) <= t).length;
+  }
+  function loadBezirke() {
+    if (window.WW_BEZIRKE) return Promise.resolve(window.WW_BEZIRKE);
+    if (!bezirkeLoading) {
+      bezirkeLoading = new Promise((resolve, reject) => {
+        const s = el('script', { src: 'data/bezirke.js?v=22' });
+        s.onload = () => (window.WW_BEZIRKE ? resolve(window.WW_BEZIRKE) : reject());
+        s.onerror = () => { bezirkeLoading = null; s.remove(); reject(); };
+        document.head.append(s);
+      });
+    }
+    return bezirkeLoading;
+  }
+  function inRing(lat, lng, ring) {
+    let c = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [yi, xi] = ring[i], [yj, xj] = ring[j];
+      if ((yi > lat) !== (yj > lat) && lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) c = !c;
+    }
+    return c;
+  }
+  function buildBezirke(data) {
+    const pane = map.createPane('bezirke');
+    pane.style.zIndex = 380; // unter den Ortsnamen (390) und den Märkten
+    pane.style.pointerEvents = 'none';
+    const lp = map.createPane('bezirkLabels');
+    lp.style.zIndex = 560;
+    lp.style.pointerEvents = 'none';
+    const renderer = L.svg({ pane: 'bezirke', padding: 0.5 });
+    const rings = data.flatMap((b) => b.rings);
+    bezirkeBounds = L.latLngBounds(rings.flat());
+    const lines = KRANZ.map((st) => L.polygon(rings, {
+      renderer, interactive: false, fill: false, lineJoin: 'round', lineCap: 'round', ...st, className: 'kranz ' + (st.className || ''),
+    }));
+    const lit = adventCandles();
+    bezirkeLabels = data.map((b) => {
+      const candles = el('span', { class: 'bz__candles', 'aria-hidden': 'true' },
+        ...[0, 1, 2, 3].map((i) => el('span', { class: 'bz__candle' + (i < lit ? ' is-lit' : ''), style: { '--i': i } })));
+      const count = el('span', { class: 'bz__count' });
+      const html = el('div', { class: 'bz' }, candles,
+        el('span', { class: 'bz__ribbon' }, el('span', { class: 'bz__name', text: b.name }), count));
+      const mk = L.marker(b.label, { pane: 'bezirkLabels', interactive: false, keyboard: false,
+        icon: L.divIcon({ className: 'bz-wrap', html, iconSize: [0, 0] }) });
+      return { b, mk, count };
+    });
+    bezirkeLayer = L.layerGroup([...lines, ...bezirkeLabels.map((x) => x.mk)]);
+    const scale = () => {
+      const z = map.getZoom(), f = z < 11 ? 0.6 : z < 12 ? 0.75 : z < 13 ? 0.88 : z < 15 ? 1 : 1.15;
+      lines.forEach((ln, i) => ln.setStyle({ weight: KRANZ[i].weight * f }));
+      map.getContainer().classList.toggle('bz-compact', z < 12);
+      map.getContainer().classList.toggle('bz-hide', z >= 15); // so nah dran stören die Schleifen nur
+    };
+    map.on('zoomend', scale);
+    scale();
+  }
+  function updateBezirkCounts() {
+    if (!bezirkeLabels.length) return;
+    bezirkeLabels.forEach(({ b, count }) => {
+      const n = visible.filter((m) => b.rings.some((r) => inRing(m.geo.lat, m.geo.lng, r))).length;
+      count.textContent = n === 0 ? 'keine Märkte' : `${n} ${n === 1 ? 'Markt' : 'Märkte'}`;
+    });
+  }
+  async function setBezirke(on, { announce = false } = {}) {
+    if (!map) return;
+    const btn = $('#btn-bezirke');
+    S.bezirke = on;
+    store.set('bezirke', on);
+    btn.setAttribute('aria-pressed', String(on));
+    if (!on) { if (bezirkeLayer) bezirkeLayer.remove(); return; }
+    try {
+      btn.classList.add('is-busy');
+      const data = await loadBezirke();
+      if (!bezirkeLayer) buildBezirke(data);
+      if (!S.bezirke) return; // inzwischen wieder ausgeschaltet
+      bezirkeLayer.addTo(map);
+      updateBezirkCounts();
+      if (announce) {
+        const lit = adventCandles();
+        toast(lit ? `9 Stadtbezirke · ${lit}. Advent – ${['eine Kerze brennt', 'zwei Kerzen brennen', 'drei Kerzen brennen', 'alle vier Kerzen brennen'][lit - 1]}` : '9 Stadtbezirke im Adventskranz', 'i-wreath');
+        if (map.getZoom() > 12) {
+          const pad = isMobile() ? { paddingTopLeft: [16, 170], paddingBottomRight: [16, sheetPeek() + 16] } : { padding: [40, 40] };
+          map.flyToBounds(bezirkeBounds, { ...pad, duration: WW.reducedMotion() ? 0 : 0.8 });
+        }
+      }
+    } catch (e) {
+      S.bezirke = false; btn.setAttribute('aria-pressed', 'false');
+      toast('Bezirksgrenzen konnten nicht geladen werden', 'i-info');
+    } finally { btn.classList.remove('is-busy'); }
+  }
+
+  /* ---------------------------------------------------------
      Datumsauswahl (Adventskalender)
      --------------------------------------------------------- */
   let dateMonth = null;
@@ -1293,6 +1412,8 @@
 
     $('#btn-random').addEventListener('click', () => surprise());
     $('#btn-locate').addEventListener('click', locate);
+    $('#btn-bezirke').addEventListener('click', () => setBezirke(!S.bezirke, { announce: !S.bezirke }));
+    if (S.bezirke) setBezirke(true);
     $('#btn-prices').addEventListener('click', () => openOverlay('prices'));
     $('#btn-pass').addEventListener('click', () => openOverlay('pass'));
     $('#btn-days').addEventListener('click', () => openOverlay('days'));

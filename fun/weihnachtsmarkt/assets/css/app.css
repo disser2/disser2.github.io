@@ -281,6 +281,35 @@ svg:not([class]) { width: 1.15em; height: 1.15em; }
 .fab--round svg { color: var(--green); }
 .fab.is-busy svg { animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+.fab--wreath svg { --flame: var(--gold-ink); }
+.fab--wreath[aria-pressed="true"] { background: var(--green); border-color: var(--gold); }
+.fab--wreath[aria-pressed="true"] svg { color: var(--cream); --flame: var(--gold-2); }
+.fab--wreath[aria-pressed="true"]:hover { background: #1A4A3B; }
+
+/* Stadtbezirke als Adventskranz */
+.kranz-gold { animation: kranzglow 2.6s ease-in-out infinite alternate; }
+@keyframes kranzglow { from { opacity: .55; } to { opacity: 1; } }
+.bz-wrap { background: none !important; border: 0 !important; }
+.bz { position: absolute; z-index: 0; left: 0; top: 0; transform: translate(-50%, -62%); display: flex; flex-direction: column; align-items: center; white-space: nowrap; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .45)); }
+.bz__candles { display: flex; align-items: flex-end; gap: 5px; height: 26px; margin-bottom: -2px; position: relative; z-index: 1; }
+/* Brennende Kerzen sind schon etwas heruntergebrannt – die erste am meisten */
+.bz__candle { position: relative; width: 7px; height: 15px; border-radius: 2px 2px 1px 1px; background: linear-gradient(90deg, #E04A56, #A62A36 70%, #85202B); }
+.bz__candle.is-lit { height: calc(9px + var(--i) * 1.6px); }
+.bz__candle::before { content: ""; position: absolute; left: 50%; top: -3px; width: 1.2px; height: 3px; margin-left: -.6px; background: #2A1D12; }
+.bz__candle.is-lit::after { content: ""; position: absolute; left: 50%; bottom: calc(100% + 1px); width: 7px; height: 11px; margin-left: -3.5px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(ellipse at 50% 72%, #FFFBE6 0 22%, #F6C66B 48%, rgba(230, 120, 40, .9) 78%, rgba(230, 120, 40, 0) 100%);
+  box-shadow: 0 0 10px 4px rgba(246, 198, 107, .45); transform-origin: 50% 100%; animation: flicker 1.7s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.43s); }
+@keyframes flicker { 0% { transform: scale(1, 1) rotate(-2deg); } 40% { transform: scale(.92, 1.08) rotate(2deg); } 70% { transform: scale(1.04, .94) rotate(-1deg); } 100% { transform: scale(.96, 1.04) rotate(1.5deg); } }
+.bz__ribbon { position: relative; display: flex; flex-direction: column; align-items: center; padding: 3px 13px 4px; border-radius: 4px; background: linear-gradient(180deg, #BC3441, #8E2430); border: 1px solid rgba(214, 173, 96, .9); color: var(--cream); }
+/* Schwalbenschwanz-Enden des Bandes */
+.bz__ribbon::before, .bz__ribbon::after { content: ""; position: absolute; z-index: -1; top: 7px; bottom: -6px; width: 16px; background: #741C26; }
+.bz__ribbon::before { left: -11px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 38% 50%); }
+.bz__ribbon::after { right: -11px; clip-path: polygon(0 0, 100% 0, 62% 50%, 100% 100%, 0 100%); }
+.bz__name { font-family: var(--font-serif); font-size: 14.5px; font-weight: 650; line-height: 1.15; letter-spacing: .01em; }
+.bz__count { font-size: 11px; font-weight: 600; line-height: 1.2; color: var(--gold-2); }
+.bz-compact .bz { transform: translate(-50%, -62%) scale(.72); }
+.bz-hide .bz { display: none; }
+.bz-compact .bz__count { display: none; }
 
 /* Legende */
 .legend { position: absolute; z-index: 645; right: 12px; bottom: calc(var(--peek) + 70px); width: min(320px, calc(100% - 24px)); padding: 14px 16px; border-radius: 18px; background: var(--cream); border: 1px solid rgba(214, 173, 96, .7); box-shadow: var(--shadow-2); }
