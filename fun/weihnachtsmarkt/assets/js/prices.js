@@ -4,7 +4,7 @@
   const WW = window.WW, P = window.WW_DATA.prices;
   const { el, icon } = WW;
 
-  const SHORT = { dom: 'Dom', altstadt: 'Altstadt (Heinzels)', neumarkt: 'Neumarkt (Engel)', rudolfplatz: 'Rudolfplatz', hafen: 'Hafen', stadtgarten: 'Stadtgarten', heavenue: 'Heavenue', aposteln: 'St. Aposteln', chlodwigplatz: 'Chlodwigplatz', mediapark: 'MediaPark' };
+  const SHORT = { dom: 'Dom', altstadt: 'Altstadt (Heinzels)', neumarkt: 'Neumarkt (Engel)', rudolfplatz: 'Rudolfplatz', hafen: 'Hafen', stadtgarten: 'Stadtgarten', heavenue: 'Heavenue', aposteln: 'St. Aposteln', chlodwigplatz: 'Chlodwigplatz', mediapark: 'MediaPark', suelz: 'Sülz', geisselmarkt: 'Geisselmarkt' };
   const SERIES = { gw: { label: 'Glühwein Köln', color: '#9E2935' }, cpi: { label: 'Verbraucherpreise', color: '#2466B8' } };
   const products = new Map(P.products.map((p) => [p.id, p]));
   const obs = (m, p) => P.observations.filter((o) => (m == null || o.m === m) && (p == null || o.p === p)).sort((a, b) => a.y - b.y);
@@ -21,8 +21,11 @@
   function typical() {
     return P.citywide.map((c) => {
       if (c.v === 'median') {
-        const vals = obs(null, 'gluehwein').filter((o) => o.y === c.y).map((o) => o.v);
-        return { y: c.y, v: median(vals), n: vals.length, method: c.method, srcs: [...new Set(obs(null, 'gluehwein').filter((o) => o.y === c.y).flatMap(srcsOf))] };
+        // nur die großen Innenstadtmärkte – Veedelsmärkte würden den Vergleich über die Jahre verzerren
+        const base = P.medianMarkets || P.priceMarkets;
+        const sel = obs(null, 'gluehwein').filter((o) => o.y === c.y && base.includes(o.m));
+        const vals = sel.map((o) => o.v);
+        return { y: c.y, v: median(vals), n: vals.length, method: c.method, srcs: [...new Set(sel.flatMap(srcsOf))] };
       }
       return { y: c.y, v: c.v, method: c.method, srcs: c.src ? [c.src] : [] };
     });
@@ -204,7 +207,9 @@
     const first = data.find((d) => d.price != null), last = data[data.length - 1];
     const gwPct = (last.price / first.price - 1) * 100;
     const cpiPct = (last.cpiRaw / data[0].cpiRaw - 1) * 100;
-    const pfand = obs(null, 'pfand').map((o) => o.v);
+    const pfandObs = obs(null, 'pfand'), pfand = pfandObs.map((o) => o.v);
+    const pfandYears = [...new Set(pfandObs.map((o) => o.y))];
+    const pfandSpan = pfandYears.length > 1 ? `${pfandYears[0]}–${String(pfandYears[pfandYears.length - 1]).slice(2)}` : String(pfandYears[0]);
 
     const chartBox = el('div', { class: 'chart-box' });
     const tableBox = el('div', { class: 'chart-table', hidden: true });
@@ -251,7 +256,7 @@
       el('div', { class: 'tiles' },
         tile('Glühwein 2026', WW.euro(last.price), 'typische Tasse (0,2 l), ohne Pfand'),
         tile(`Glühwein seit ${first.y}`, WW.pct(gwPct), `von ${WW.euro(first.price)} auf ${WW.euro(last.price)} – Inflation im selben Zeitraum: ${WW.pct(cpiPct)}`),
-        tile('Tassenpfand', `${num(Math.min(...pfand), 0)}–${num(Math.max(...pfand), 0)} €`, 'je nach Markt (2024/25) – Tasse zurückgeben oder als Andenken behalten')),
+        tile('Tassenpfand', `${num(Math.min(...pfand), 0)}–${num(Math.max(...pfand), 0)} €`, `je nach Markt (${pfandSpan}) – Tasse zurückgeben oder als Andenken behalten`)),
       el('section', { class: 'psec' },
         el('div', { class: 'psec__head' },
           el('div', {}, el('h3', { class: 'psec__title', text: 'Glühwein vs. Inflation' }), el('p', { class: 'psec__sub', text: `Index, ${first.y} = 100 · Glühwein ${WW.pct(gwPct)}, Verbraucherpreise ${WW.pct(cpiPct)}` })),

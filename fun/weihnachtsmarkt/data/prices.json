@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Preise auf Kölner Weihnachtsmärkten",
-    "checked": "2026-12-05",
+    "checked": "2026-12-06",
     "currency": "EUR",
     "note": "Preise wie in Presse- und Veranstalterangaben genannt, ohne Pfand (außer Produkt „Tassenpfand“). Preise können je Stand abweichen. Leere Felder = kein belegter Wert, nicht „unverändert“.",
     "method": "Typischer Kölner Glühweinpreis: 2018–2022 Glühweinpreisindex (Ø beliebter Märkte je Stadt, ohne Pfand); ab 2023 Median der belegten Preise der großen Innenstadtmärkte."
@@ -249,7 +249,9 @@
     "heavenue",
     "aposteln",
     "chlodwigplatz",
-    "mediapark"
+    "mediapark",
+    "suelz",
+    "geisselmarkt"
   ],
   "years": [
     2022,
@@ -1471,6 +1473,87 @@
       "v": 6.5,
       "src": "eigen",
       "seen": "2026-12-05"
+    },
+    {
+      "m": "suelz",
+      "p": "reibekuchen",
+      "y": 2026,
+      "v": 6.5,
+      "src": "eigen",
+      "note": "3 Stück mit Apfelmus"
+    },
+    {
+      "m": "suelz",
+      "p": "gluehwein",
+      "y": 2026,
+      "v": 4.9,
+      "src": "eigen"
+    },
+    {
+      "m": "suelz",
+      "p": "kakao",
+      "y": 2026,
+      "v": 5,
+      "src": "eigen",
+      "note": "mit Sahne"
+    },
+    {
+      "m": "suelz",
+      "p": "pfand",
+      "y": 2026,
+      "v": 5,
+      "src": "eigen"
+    },
+    {
+      "m": "geisselmarkt",
+      "p": "spaetzle",
+      "y": 2026,
+      "v": 8,
+      "src": "eigen"
+    },
+    {
+      "m": "geisselmarkt",
+      "p": "gruenkohl",
+      "y": 2026,
+      "v": 10,
+      "src": "eigen",
+      "note": "mit Mettwurst"
+    },
+    {
+      "m": "geisselmarkt",
+      "p": "bratwurst",
+      "y": 2026,
+      "v": 5,
+      "src": "eigen"
+    },
+    {
+      "m": "geisselmarkt",
+      "p": "gluehwein",
+      "y": 2026,
+      "v": 4.5,
+      "src": "eigen"
+    },
+    {
+      "m": "geisselmarkt",
+      "p": "schuss",
+      "y": 2026,
+      "v": 6,
+      "src": "eigen"
+    },
+    {
+      "m": "geisselmarkt",
+      "p": "pfand",
+      "y": 2026,
+      "v": 2,
+      "src": "eigen",
+      "note": "Glaspfand"
+    },
+    {
+      "m": "geisselmarkt",
+      "p": "crepe_nutella",
+      "y": 2026,
+      "v": 5,
+      "src": "eigen"
     }
   ],
   "citywide": [
@@ -1721,5 +1804,17 @@
       "date": "2026-12-03",
       "url": "https://www.bumannundsohn.de/"
     }
-  }
+  },
+  "medianMarkets": [
+    "dom",
+    "altstadt",
+    "neumarkt",
+    "rudolfplatz",
+    "hafen",
+    "stadtgarten",
+    "heavenue",
+    "aposteln",
+    "chlodwigplatz",
+    "mediapark"
+  ]
 }
