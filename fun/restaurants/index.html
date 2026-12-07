@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wat esse mer? · Köln</title>
+  <meta name="description" content="Meine Lokale in Köln: filtern, suchen und in Sekunden einen Vorschlag bekommen.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f2ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12100e" media="(prefers-color-scheme: dark)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Wat esse mer">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <!-- Icon-Sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 6h10M17 6h4M3 12h3M10 12h11M3 18h12M19 18h2"/><circle cx="15" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s-7-6.1-7-11.6a7 7 0 0 1 14 0c0 5.5-7 11.6-7 11.6Z"/><circle cx="12" cy="9.8" r="2.6"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4.5 3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2-6-2Z"/><path d="M9 4.5v13M15 6.5v13"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19.2 8.8a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.7" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4.5h6V7"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5 13.9 9l5.6 2-5.6 2L12 18.5 10.1 13l-5.6-2 5.6-2Z" fill="currentColor" stroke="none"/><path d="M19 3v3.5M17.25 4.75h3.5" /></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.2 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l8 8a1.5 1.5 0 0 1 0 2.1l-6 6a1.5 1.5 0 0 1-2.1 0Z"/><circle cx="8.2" cy="8.2" r="1.4"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+    <symbol id="i-euro" viewBox="0 0 24 24"><path d="M17.5 6.5A6.5 6.5 0 1 0 17.5 17.5M4 10.5h9M4 13.5h9"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.1"/></symbol>
+  </svg>
+
+  <div class="app">
+    <header class="hero">
+      <div class="hero__top">
+        <div>
+          <p class="eyebrow" id="eyebrow">Köln</p>
+          <h1>Wat esse mer<span class="accent">?</span></h1>
+        </div>
+        <button class="icon-btn" id="btn-menu" aria-label="Menü: hinzufügen, exportieren" aria-haspopup="dialog">
+          <svg class="i"><use href="#i-more"/></svg>
+        </button>
+      </div>
+
+      <div class="segmented" id="status-seg" role="radiogroup" aria-label="Neu oder bekannt?">
+        <button class="seg seg--neu" role="radio" data-status="neu" aria-checked="false">
+          <svg class="i i--sm seg__icon"><use href="#i-sparkle"/></svg><span>Neu</span><span class="seg__count"></span>
+        </button>
+        <button class="seg seg--bekannt" role="radio" data-status="bekannt" aria-checked="false">
+          <svg class="i i--sm seg__icon"><use href="#i-star"/></svg><span>Bekannt</span><span class="seg__count"></span>
+        </button>
+        <button class="seg" role="radio" data-status="alle" aria-checked="true">
+          <span>Egal</span><span class="seg__count"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="sticky" id="sticky">
+      <div class="sticky__row">
+        <label class="search">
+          <svg class="i search__icon"><use href="#i-search"/></svg>
+          <input type="search" id="q" placeholder="Name, Küche, Veedel …" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Suchen">
+          <button type="button" class="search__clear" id="q-clear" aria-label="Suche leeren" hidden>
+            <svg class="i i--sm"><use href="#i-x"/></svg>
+          </button>
+        </label>
+        <button class="square-btn" id="btn-filter" aria-label="Weitere Filter" aria-haspopup="dialog">
+          <svg class="i"><use href="#i-sliders"/></svg>
+          <span class="badge" id="filter-badge" hidden></span>
+        </button>
+      </div>
+    </div>
+
+    <section class="filters" aria-label="Schnellfilter">
+      <div class="chip-row" id="art-row" role="group" aria-label="Art"></div>
+      <div class="chip-row" id="kueche-row" role="group" aria-label="Küche"></div>
+    </section>
+
+    <div class="toolbar">
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+      <label class="sort">
+        <span class="visually-hidden">Sortierung</span>
+        <select id="sort">
+          <option value="bewertung">Beste zuerst</option>
+          <option value="kueche">Nach Küche</option>
+          <option value="name">A–Z</option>
+        </select>
+        <svg class="i i--sm"><use href="#i-chevron"/></svg>
+      </label>
+    </div>
+    <div class="active-filters" id="active-filters"></div>
+
+    <main class="list" id="list" aria-busy="true">
+      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+    </main>
+  </div>
+
+  <div class="fab-wrap">
+    <button class="fab" id="btn-suggest" disabled>
+      <svg class="i fab__icon"><use href="#i-dice"/></svg>
+      <span>Vorschlag</span>
+      <span class="fab__count" id="fab-count"></span>
+    </button>
+  </div>
+
+  <!-- Vorschlag -->
+  <dialog class="sheet sheet--suggest" id="sheet-suggest" aria-labelledby="sg-eyebrow">
+    <div class="sheet__grip" data-grip><span></span></div>
+    <div class="sheet__body">
+      <div class="sg">
+        <p class="eyebrow" id="sg-eyebrow" tabindex="-1" autofocus>Dein Vorschlag</p>
+        <p class="sg__context" id="sg-context"></p>
+        <div class="sg__card" id="sg-card">
+          <div class="sg__tile" id="sg-tile"></div>
+          <div class="sg__namebox">
+            <div class="reel" id="sg-reel" aria-hidden="true"><div class="reel__strip"></div></div>
+            <h2 class="sg__name" id="sg-name" aria-live="polite"></h2>
+          </div>
+          <p class="sg__meta" id="sg-meta"></p>
+          <div class="sg__badges" id="sg-badges"></div>
+        </div>
+      </div>
+    </div>
+    <div class="sheet__footer">
+      <div class="btn-row">
+        <a class="btn btn--primary" id="sg-maps" target="_blank" rel="noopener">
+          <svg class="i"><use href="#i-pin"/></svg>Karte
+        </a>
+        <button class="btn" id="sg-details">Details</button>
+      </div>
+      <button class="btn btn--ghost btn--block" id="sg-again">
+        <svg class="i"><use href="#i-dice"/></svg>Nochmal würfeln
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Details -->
+  <dialog class="sheet" id="sheet-detail" aria-labelledby="detail-name">
+    <div class="sheet__grip" data-grip><span></span></div>
+    <div class="sheet__body" id="detail-body"></div>
+    <div class="sheet__footer" id="detail-footer"></div>
+  </dialog>
+
+  <!-- Filter -->
+  <dialog class="sheet" id="sheet-filter" aria-labelledby="filter-title">
+    <div class="sheet__grip" data-grip><span></span></div>
+    <header class="sheet__header">
+      <h2 id="filter-title" tabindex="-1" autofocus>Filter</h2>
+      <button class="link-btn" id="filter-reset">Zurücksetzen</button>
+    </header>
+    <div class="sheet__body">
+      <section class="field">
+        <h3 class="field__label">Mindestbewertung</h3>
+        <div class="segmented segmented--rating" id="f-rating" role="radiogroup" aria-label="Mindestbewertung"></div>
+      </section>
+      <section class="field">
+        <h3 class="field__label">Veedel &amp; Ort</h3>
+        <div class="chip-wrap" id="f-veedel"></div>
+        <p class="hint" id="f-veedel-hint">Nur Lokale, bei denen ein Veedel hinterlegt ist.</p>
+      </section>
+      <section class="field">
+        <h3 class="field__label">Merkmale</h3>
+        <div class="chip-wrap" id="f-merkmale"></div>
+      </section>
+    </div>
+    <div class="sheet__footer">
+      <button class="btn btn--primary btn--block" id="filter-done">Fertig</button>
+    </div>
+  </dialog>
+
+  <!-- Bearbeiten / Hinzufügen -->
+  <dialog class="sheet" id="sheet-edit" aria-labelledby="edit-title">
+    <form class="sheet__form" id="edit-form" novalidate>
+      <div class="sheet__grip" data-grip><span></span></div>
+      <header class="sheet__header">
+        <h2 id="edit-title" tabindex="-1" autofocus>Lokal hinzufügen</h2>
+      </header>
+      <div class="sheet__body">
+        <div class="form">
+          <label class="input-field">
+            <span class="field__label">Name</span>
+            <input class="input" id="e-name" required autocomplete="off" placeholder="z. B. Pho Bar">
+            <span class="field__error" id="e-name-error" hidden>Bitte einen Namen eingeben.</span>
+          </label>
+          <div class="field">
+            <span class="field__label">Art</span>
+            <div class="chip-wrap" id="e-art"></div>
+          </div>
+          <label class="input-field">
+            <span class="field__label">Küche</span>
+            <input class="input" id="e-kueche" list="dl-kueche" autocomplete="off" placeholder="z. B. Vietnamesisch">
+          </label>
+          <div class="field">
+            <span class="field__label">Status</span>
+            <div class="segmented segmented--two" id="e-status" role="radiogroup" aria-label="Status">
+              <button type="button" class="seg seg--neu" role="radio" data-value="neu"><svg class="i i--sm seg__icon"><use href="#i-sparkle"/></svg>Noch nicht probiert</button>
+              <button type="button" class="seg seg--bekannt" role="radio" data-value="bekannt"><svg class="i i--sm seg__icon"><use href="#i-star"/></svg>Schon dort gewesen</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field__label">Bewertung <output class="rating-out" id="e-rating-out"></output></span>
+            <input type="range" class="range" id="e-rating" min="0" max="5" step="0.5" value="0" aria-label="Bewertung">
+            <div class="range-scale" aria-hidden="true"><span>keine</span><span>★ 5</span></div>
+          </div>
+          <div class="grid-2">
+            <label class="input-field">
+              <span class="field__label">Veedel</span>
+              <input class="input" id="e-veedel" list="dl-veedel" autocomplete="off" placeholder="z. B. Ehrenfeld" aria-describedby="e-veedel-hint">
+            </label>
+            <label class="input-field">
+              <span class="field__label">Stadt</span>
+              <input class="input" id="e-stadt" autocomplete="off" placeholder="Köln">
+            </label>
+            <p class="hint field__hint" id="e-veedel-hint">Mehrere Filialen: Veedel mit Komma trennen.</p>
+          </div>
+          <label class="input-field">
+            <span class="field__label">Adresse</span>
+            <textarea class="input input--short" id="e-adresse" rows="2" autocomplete="off" placeholder="z. B. Venloer Str. 241" aria-describedby="e-adresse-hint"></textarea>
+            <span class="hint field__hint" id="e-adresse-hint">Eine Adresse pro Zeile. Der „Karte“-Button findet das Lokal damit genauer.</span>
+          </label>
+          <div class="field">
+            <span class="field__label">Merkmale</span>
+            <div class="chip-wrap" id="e-merkmale"></div>
+            <input class="input input--sm" id="e-merkmale-extra" autocomplete="off" placeholder="Weitere, mit Komma getrennt">
+          </div>
+          <div class="field">
+            <span class="field__label">Ruhetage</span>
+            <div class="chip-wrap" id="e-ruhetage"></div>
+          </div>
+          <label class="input-field">
+            <span class="field__label">Preis</span>
+            <input class="input" id="e-preis" autocomplete="off" placeholder="z. B. 2 € pro Kugel">
+          </label>
+          <label class="input-field">
+            <span class="field__label">Link (Website, Instagram …)</span>
+            <input class="input" id="e-link" type="url" inputmode="url" autocomplete="off" placeholder="https://">
+          </label>
+          <label class="input-field">
+            <span class="field__label">Notiz</span>
+            <textarea class="input" id="e-notiz" rows="3" placeholder="Was bestellt man hier? Worauf achten?"></textarea>
+          </label>
+          <p class="hint hint--box"><svg class="i i--sm"><use href="#i-info"/></svg><span>Änderungen werden auf diesem Gerät gespeichert. Über das Menü <b>⋯</b> exportierst du die komplette Liste als JSON fürs Repo.</span></p>
+        </div>
+      </div>
+      <div class="sheet__footer">
+        <div class="btn-row">
+          <button type="button" class="btn" data-close>Abbrechen</button>
+          <button type="submit" class="btn btn--primary"><svg class="i"><use href="#i-check"/></svg>Speichern</button>
+        </div>
+        <button type="button" class="btn btn--danger btn--block" id="e-delete"><svg class="i"><use href="#i-trash"/></svg>Lokal löschen</button>
+      </div>
+    </form>
+    <datalist id="dl-kueche"></datalist>
+    <datalist id="dl-veedel"></datalist>
+  </dialog>
+
+  <!-- Menü -->
+  <dialog class="sheet" id="sheet-menu" aria-labelledby="menu-title">
+    <div class="sheet__grip" data-grip><span></span></div>
+    <header class="sheet__header">
+      <h2 id="menu-title" tabindex="-1" autofocus>Deine Liste</h2>
+    </header>
+    <div class="sheet__body">
+      <nav class="menu">
+        <button class="menu-item" data-action="add">
+          <span class="menu-item__icon"><svg class="i"><use href="#i-plus"/></svg></span>
+          <span>Lokal hinzufügen<small>Neues Lokal oder neuen Tipp anlegen</small></span>
+        </button>
+        <p class="menu-note" id="menu-local-note"></p>
+        <button class="menu-item" data-action="download">
+          <span class="menu-item__icon"><svg class="i"><use href="#i-download"/></svg></span>
+          <span>Liste als JSON herunterladen<small>Ersetzt <code>data/restaurants.json</code> im Repo</small></span>
+        </button>
+        <button class="menu-item" data-action="copy">
+          <span class="menu-item__icon"><svg class="i"><use href="#i-copy"/></svg></span>
+          <span>JSON in Zwischenablage<small>Zum Einfügen im GitHub-Editor</small></span>
+        </button>
+        <a class="menu-item" id="menu-github" target="_blank" rel="noopener" hidden>
+          <span class="menu-item__icon"><svg class="i"><use href="#i-code"/></svg></span>
+          <span>Datei auf GitHub bearbeiten<small>Öffnet <code>data/restaurants.json</code></small></span>
+        </a>
+        <button class="menu-item menu-item--danger" data-action="discard" id="menu-discard">
+          <span class="menu-item__icon"><svg class="i"><use href="#i-undo"/></svg></span>
+          <span>Lokale Änderungen verwerfen<small>Zurück zum Stand aus dem Repo</small></span>
+        </button>
+      </nav>
+      <p class="menu-foot" id="menu-foot"></p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" popover="manual"></div>
+</body>
+</html>
