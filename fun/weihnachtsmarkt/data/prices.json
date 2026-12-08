@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Preise auf Kölner Weihnachtsmärkten",
-    "checked": "2026-12-06",
+    "checked": "2026-12-08",
     "currency": "EUR",
     "note": "Preise wie in Presse- und Veranstalterangaben genannt, ohne Pfand (außer Produkt „Tassenpfand“). Preise können je Stand abweichen. Leere Felder = kein belegter Wert, nicht „unverändert“.",
     "method": "Typischer Kölner Glühweinpreis: 2018–2022 Glühweinpreisindex (Ø beliebter Märkte je Stadt, ohne Pfand); ab 2023 Median der belegten Preise der großen Innenstadtmärkte."
@@ -237,6 +237,27 @@
       "unit": "Stück",
       "icon": "bowl",
       "group": "more"
+    },
+    {
+      "id": "currywurst",
+      "label": "Currywurst mit Pommes",
+      "unit": "Portion",
+      "icon": "sausage",
+      "group": "more"
+    },
+    {
+      "id": "spiessbraten",
+      "label": "Spießbraten im Brötchen",
+      "unit": "Stück",
+      "icon": "bowl",
+      "group": "more"
+    },
+    {
+      "id": "churros",
+      "label": "Churros",
+      "unit": "Portion",
+      "icon": "bowl",
+      "group": "more"
     }
   ],
   "priceMarkets": [
@@ -251,7 +272,9 @@
     "chlodwigplatz",
     "mediapark",
     "suelz",
-    "geisselmarkt"
+    "geisselmarkt",
+    "bumann",
+    "herbrands"
   ],
   "years": [
     2022,
@@ -1551,6 +1574,133 @@
     {
       "m": "geisselmarkt",
       "p": "crepe_nutella",
+      "y": 2026,
+      "v": 5,
+      "src": "eigen"
+    },
+    {
+      "m": "bumann",
+      "p": "bratwurst",
+      "y": 2026,
+      "v": 5,
+      "src": "eigen"
+    },
+    {
+      "m": "bumann",
+      "p": "gruenkohl",
+      "y": 2026,
+      "v": 8.5,
+      "src": "eigen",
+      "note": "mit Mettwurst"
+    },
+    {
+      "m": "bumann",
+      "p": "crepe_nutella",
+      "y": 2026,
+      "v": 5.4,
+      "src": "eigen"
+    },
+    {
+      "m": "bumann",
+      "p": "gluehwein",
+      "y": 2026,
+      "v": 4.4,
+      "src": [
+        "bus26",
+        "eigen"
+      ],
+      "note": "Bio-Glühwein"
+    },
+    {
+      "m": "bumann",
+      "p": "kinderpunsch",
+      "y": 2026,
+      "v": 3.6,
+      "src": [
+        "bus26",
+        "eigen"
+      ]
+    },
+    {
+      "m": "bumann",
+      "p": "pfand",
+      "y": 2026,
+      "v": 2.5,
+      "src": [
+        "bus26",
+        "eigen"
+      ]
+    },
+    {
+      "m": "herbrands",
+      "p": "bratwurst",
+      "y": 2026,
+      "v": 5,
+      "src": "eigen"
+    },
+    {
+      "m": "herbrands",
+      "p": "currywurst",
+      "y": 2026,
+      "v": 9,
+      "src": "eigen"
+    },
+    {
+      "m": "herbrands",
+      "p": "spiessbraten",
+      "y": 2026,
+      "v": 6.5,
+      "src": "eigen",
+      "note": "mit Brötchen"
+    },
+    {
+      "m": "herbrands",
+      "p": "gluehwein",
+      "y": 2026,
+      "v": 4.5,
+      "src": "eigen"
+    },
+    {
+      "m": "herbrands",
+      "p": "schuss",
+      "y": 2026,
+      "v": 6,
+      "src": "eigen"
+    },
+    {
+      "m": "herbrands",
+      "p": "kakao",
+      "y": 2026,
+      "v": 4.5,
+      "src": "eigen",
+      "note": "mit Sahne"
+    },
+    {
+      "m": "herbrands",
+      "p": "pfand",
+      "y": 2026,
+      "v": 1,
+      "src": "eigen",
+      "note": "Glaspfand"
+    },
+    {
+      "m": "herbrands",
+      "p": "mandeln",
+      "y": 2026,
+      "v": 3.5,
+      "src": "eigen",
+      "note": "Menge nicht notiert"
+    },
+    {
+      "m": "herbrands",
+      "p": "champignons",
+      "y": 2026,
+      "v": 5,
+      "src": "eigen"
+    },
+    {
+      "m": "herbrands",
+      "p": "churros",
       "y": 2026,
       "v": 5,
       "src": "eigen"

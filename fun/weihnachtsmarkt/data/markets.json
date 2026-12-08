@@ -1187,7 +1187,7 @@
       "website": "https://ehrenfelder-weihnachtsmarkt.de/",
       "illustration": "factory",
       "images": [],
-      "prices": null,
+      "prices": "bumann",
       "geo": {
         "lat": 50.952128,
         "lng": 6.917987
@@ -1226,7 +1226,7 @@
       "website": "https://herbrands.de/",
       "illustration": "factory",
       "images": [],
-      "prices": null,
+      "prices": "herbrands",
       "geo": {
         "lat": 50.95135,
         "lng": 6.910303
@@ -1321,21 +1321,25 @@
       "address": "Club Bahnhof Ehrenfeld, Bartholomäus-Schink-Str. 65, 50825 Köln",
       "q": "Club Bahnhof Ehrenfeld, Köln",
       "size": "s",
-      "teaser": "Kunst, Streetfood und Musik unter den Bahnbögen – bis Mitternacht.",
+      "teaser": "Streetfood, Drinks und DJ-Sets unter den Bahnbögen – Mi bis So bis Mitternacht.",
       "description": "Künstler*innen, lokale Aussteller*innen, Initiativen und Partner*innen kommen im Club Bahnhof Ehrenfeld zusammen, um gemeinsam die Winterzeit zu genießen. Zwischen Glühwein, Streetfood, guter Musik und handgemachten Produkten geht es vor allem um ein gemütliches Zusammenkommen – zum Feierabend, am Wochenende, mit Freund:innen oder Familie.",
       "dates": [
         "2026-11-16..2026-12-23"
       ],
       "closed": [],
-      "hours": "mo-fr:17-24; sa-so:14-24",
+      "hours": "mi-fr:17-24; sa-so:14-24",
       "special": {},
       "entry": "frei",
       "features": [
         "Club-Location",
         "Unter den Bahnbögen",
+        "Streetfood & Drinks",
+        "Glühwein",
+        "DJ-Sets",
+        "Familienfreundlich",
+        "Latin-Woche",
         "Lokale Aussteller & Initiativen",
-        "Streetfood & Musik",
-        "Täglich bis Mitternacht"
+        "Bis Mitternacht"
       ],
       "accessibility": "unbekannt",
       "website": null,
@@ -1346,7 +1350,7 @@
         "lat": 50.951688,
         "lng": 6.915989
       },
-      "checked": "2026-12-03"
+      "checked": "2026-12-08"
     },
     {
       "id": "bickendorf-basar",

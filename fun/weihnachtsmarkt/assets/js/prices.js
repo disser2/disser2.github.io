@@ -4,7 +4,7 @@
   const WW = window.WW, P = window.WW_DATA.prices;
   const { el, icon } = WW;
 
-  const SHORT = { dom: 'Dom', altstadt: 'Altstadt (Heinzels)', neumarkt: 'Neumarkt (Engel)', rudolfplatz: 'Rudolfplatz', hafen: 'Hafen', stadtgarten: 'Stadtgarten', heavenue: 'Heavenue', aposteln: 'St. Aposteln', chlodwigplatz: 'Chlodwigplatz', mediapark: 'MediaPark', suelz: 'Sülz', geisselmarkt: 'Geisselmarkt' };
+  const SHORT = { dom: 'Dom', altstadt: 'Altstadt (Heinzels)', neumarkt: 'Neumarkt (Engel)', rudolfplatz: 'Rudolfplatz', hafen: 'Hafen', stadtgarten: 'Stadtgarten', heavenue: 'Heavenue', aposteln: 'St. Aposteln', chlodwigplatz: 'Chlodwigplatz', mediapark: 'MediaPark', suelz: 'Sülz', geisselmarkt: 'Geisselmarkt', bumann: 'Bumann & Sohn', herbrands: 'Herbrand’s' };
   const SERIES = { gw: { label: 'Glühwein Köln', color: '#9E2935' }, cpi: { label: 'Verbraucherpreise', color: '#2466B8' } };
   const products = new Map(P.products.map((p) => [p.id, p]));
   const obs = (m, p) => P.observations.filter((o) => (m == null || o.m === m) && (p == null || o.p === p)).sort((a, b) => a.y - b.y);
