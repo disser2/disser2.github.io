@@ -10,9 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="ICE Taufnamen">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23d22'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23fff' font-family='Helvetica' font-weight='bold'%3EICE%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23e8121f'/%3E%3Crect x='14' y='36' width='72' height='9' rx='4.5' fill='%23fff'/%3E%3Crect x='39' y='56' width='47' height='9' rx='4.5' fill='%23fff'/%3E%3C/svg%3E">
 <!-- Home-Bildschirm-Icon (iOS/iPadOS); erzeugt von tools/make_icons.py -->
 <link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="apple-touch-icon" sizes="120x120" href="icons/icon-120.png">
 <link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
 <link rel="apple-touch-icon" sizes="167x167" href="icons/icon-167.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
@@ -23,10 +24,15 @@
 <header class="topbar">
   <div class="topbar-row">
     <h1>ICE&nbsp;Taufnamen</h1>
+    <div class="topbar-actions">
+    <button class="round-btn" id="mapBtn" aria-label="Karte nach Bundesland" title="Karte nach Bundesland">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M15 4.1 9 2 3 4.3v17.6l6-2.3 6 2.1 6-2.3V1.8zM10 4.6l4 1.4v13.4l-4-1.4zM5 5.7l3-1.1v13.3l-3 1.1zm14 12.6-3 1.1V6l3-1.1z"/></svg>
+    </button>
     <button class="pill-btn" id="statsBtn" aria-label="Statistiken">
       <span id="headerCount">0/0</span>
       <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M5 9h3v11H5zM10.5 4h3v16h-3zM16 13h3v7h-3z"/></svg>
     </button>
+    </div>
   </div>
   <div class="searchwrap">
     <svg class="searchicon" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
@@ -74,6 +80,17 @@
   </button>
 </div>
 
+<!-- Karten-Sheet (Bundeslaender) -->
+<div class="sheet-backdrop" id="mapBackdrop" hidden></div>
+<div class="sheet sheet-tall" id="mapSheet" hidden>
+  <div class="sheet-handle"></div>
+  <div class="sheet-head">
+    <h2>Nach Bundesland</h2>
+    <button class="close-btn" id="mapClose">&times;</button>
+  </div>
+  <div class="sheet-content" id="mapContent"></div>
+</div>
+
 <!-- Detail-Sheet -->
 <div class="sheet-backdrop" id="detailBackdrop" hidden></div>
 <div class="sheet" id="detailSheet" hidden>
@@ -102,6 +119,7 @@
 </div>
 
 <script src="data.js"></script>
+<script src="laender.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

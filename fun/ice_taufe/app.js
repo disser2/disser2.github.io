@@ -228,6 +228,7 @@
     function apply(fn) {
       fn(); saveSeen(); renderList();
       if (currentDetail === id && !$("detailSheet").hidden) openDetail(id); // offenes Sheet aktualisieren
+      if (!$("mapSheet").hidden) renderMap();
     }
     if (seen[id]) {
       var e = TRAINS.find(function (t) { return t.id === id; });
@@ -273,6 +274,7 @@
       kv("Triebzug", e.tz ? "Tz " + e.tz : "–") +
       kv("Taufdatum", fmtDate(e.taufdatum)) +
       kv("Taufort", e.taufort || "–") +
+      kv(landKey(e).indexOf("A:") === 0 ? "Land" : "Bundesland", landName(landKey(e))) +
       kv("Status", e.aktiv ? "Name aktuell vergeben" : "Name nicht mehr vergeben") +
       '</div>';
     if (e.history.length > 1) {
@@ -292,7 +294,10 @@
     var dateInput = $("detailSeenDate");
     if (dateInput) {
       dateInput.addEventListener("change", function () {
-        if (seen[id] && this.value) { seen[id].d = this.value; saveSeen(); renderList(); }
+        if (seen[id] && this.value) {
+          seen[id].d = this.value; saveSeen(); renderList();
+          if (!$("mapSheet").hidden) renderMap();
+        }
       });
     }
     showSheet("detailSheet", "detailBackdrop");
@@ -387,6 +392,129 @@
       '<div class="bar"><div style="width:' + p.toFixed(1) + '%"></div></div>' +
       '<span class="bn">' + n + '/' + total + '</span></div>';
   }
+
+  // ---------- Karte nach Bundesland ----------
+  var mapSel = null; // Schluessel des ausgewaehlten Landes ("BY", "A:CH", "X") oder null
+  function landKey(e) { return (typeof LAND_OF !== "undefined" && LAND_OF[e.id]) || "X"; }
+  function landName(k) {
+    if (k === "X") return "Überregional";
+    if (k.indexOf("A:") === 0) return AUSLAND[k.slice(2)] || k.slice(2);
+    for (var i = 0; i < LAENDER_MAP.laender.length; i++) {
+      if (LAENDER_MAP.laender[i].code === k) return LAENDER_MAP.laender[i].name;
+    }
+    return k;
+  }
+  function landStats() {
+    var m = {};
+    TRAINS.forEach(function (e) {
+      var k = landKey(e);
+      var v = m[k] || (m[k] = { total: 0, seen: 0, items: [] });
+      v.total++; v.items.push(e);
+      if (seen[e.id]) v.seen++;
+    });
+    return m;
+  }
+  // Sequentielle Einfaerbung: eine Farbe (Akzent), heller -> dunkler mit dem Anteil
+  function landFill(v) {
+    if (!v || !v.seen) return "var(--chipbg)";
+    var p = Math.round(28 + 72 * v.seen / v.total);
+    return "color-mix(in srgb, var(--accent) " + p + "%, var(--chipbg))";
+  }
+
+  function renderMap() {
+    var st = landStats();
+    var M = LAENDER_MAP;
+    var started = M.laender.filter(function (l) { return st[l.code] && st[l.code].seen; }).length;
+    var html = '<div class="map-lead">In <b>' + started + '</b> von 16 Bundesländern gesammelt</div>';
+
+    html += '<div class="map-wrap"><svg class="de-map" viewBox="0 0 ' + M.w + ' ' + M.h + '" role="img" aria-label="Deutschlandkarte: Sichtungen pro Bundesland">';
+    M.laender.forEach(function (l) {
+      var v = st[l.code] || { seen: 0, total: 0 };
+      html += '<path class="land' + (mapSel === l.code ? " sel" : "") + '" data-land="' + l.code + '" d="' + l.d +
+        '" style="fill:' + landFill(v) + '"><title>' + esc(l.name) + ': ' + v.seen + ' von ' + v.total + ' gesehen</title></path>';
+    });
+    // ausgewaehltes Land nochmals obendrauf, damit die Kontur nicht verdeckt wird
+    M.laender.forEach(function (l) {
+      if (l.code === mapSel) html += '<path class="land-outline" d="' + l.d + '"/>';
+    });
+    M.laender.forEach(function (l) {
+      var v = st[l.code] || { seen: 0, total: 0 };
+      if (l.ax != null) {
+        html += '<line class="lead" x1="' + l.ax + '" y1="' + l.ay + '" x2="' + l.lx + '" y2="' + l.ly + '"/>' +
+          '<circle class="lead-dot" cx="' + l.ax + '" cy="' + l.ay + '" r="1.8"/>';
+      }
+      html += '<text class="mlabel' + (l.ax != null ? " out" : "") + '" data-land="' + l.code + '" x="' + l.lx + '" y="' + l.ly + '">' +
+        '<tspan class="ml-code" x="' + l.lx + '" dy="-2">' + l.code + '</tspan>' +
+        '<tspan class="ml-n" x="' + l.lx + '" dy="12">' + v.seen + '/' + v.total + '</tspan></text>';
+    });
+    html += '</svg></div>';
+
+    html += '<div class="map-legend"><span>keine</span><span class="ml-sw" style="background:var(--chipbg)"></span>' +
+      '<span class="ml-grad"></span><span>alle gesehen</span></div>';
+
+    // Ausgewaehltes Land: Liste der Taufnamen
+    if (mapSel && st[mapSel]) {
+      var sv = st[mapSel];
+      var items = sv.items.slice().sort(function (a, b) {
+        var sa = seen[a.id] ? 0 : 1, sb = seen[b.id] ? 0 : 1;
+        return sa !== sb ? sa - sb : a.name.localeCompare(b.name, "de");
+      });
+      html += '<div class="land-detail"><div class="ld-head"><span class="ld-name">' + esc(landName(mapSel)) + '</span>' +
+        '<span class="ld-n">' + sv.seen + '/' + sv.total + '</span>' +
+        '<button class="ld-close" data-land-close aria-label="Auswahl aufheben">&times;</button></div>';
+      items.forEach(function (e) {
+        var s = seen[e.id];
+        html += '<button class="ld-item' + (s ? " seen" : "") + '" data-open="' + e.id + '">' +
+          '<span class="ld-check">' + (s ? "✓" : "") + '</span>' +
+          '<span class="ld-iname">' + esc(e.name) + '</span>' +
+          (s ? '<span class="ld-date">' + fmtDate(s.d) + '</span>' : (!e.aktiv ? '<span class="ld-date">ehemalig</span>' : "")) +
+          '</button>';
+      });
+      html += '</div>';
+    }
+
+    // Rangliste: Bundeslaender, dann Ausland und Ueberregional
+    function rows(keys) {
+      keys.sort(function (a, b) {
+        var va = st[a], vb = st[b];
+        if (va.seen !== vb.seen) return vb.seen - va.seen;
+        if (va.total !== vb.total) return vb.total - va.total;
+        return landName(a).localeCompare(landName(b), "de");
+      });
+      return keys.map(function (k) {
+        var v = st[k];
+        var p = v.seen ? Math.max(v.seen / v.total * 100, 1.5) : 0;
+        return '<button class="land-row' + (mapSel === k ? " sel" : "") + '" data-land="' + k + '">' +
+          '<span class="lr-name">' + esc(landName(k)) + '</span>' +
+          '<span class="bar"><span style="width:' + p.toFixed(1) + '%"></span></span>' +
+          '<span class="lr-n">' + v.seen + '/' + v.total + '</span></button>';
+      }).join("");
+    }
+    var de = Object.keys(st).filter(function (k) { return k !== "X" && k.indexOf("A:") !== 0; });
+    var ausl = Object.keys(st).filter(function (k) { return k.indexOf("A:") === 0; });
+    html += '<div class="stat-section">Bundesländer</div><div class="statcard">' + rows(de) + '</div>';
+    if (ausl.length) html += '<div class="stat-section">Ausland</div><div class="statcard">' + rows(ausl) + '</div>';
+    if (st.X) html += '<div class="stat-section">Ohne Bundesland</div><div class="statcard">' + rows(["X"]) + '</div>';
+
+    $("mapContent").innerHTML = html;
+  }
+
+  $("mapContent").addEventListener("click", function (ev) {
+    var o = ev.target.closest("[data-open]");
+    if (o) { openDetail(o.dataset.open); return; }
+    if (ev.target.closest("[data-land-close]")) { mapSel = null; renderMap(); return; }
+    var l = ev.target.closest("[data-land]");
+    if (!l) return;
+    var k = l.getAttribute("data-land");
+    var fromList = !!l.closest(".statcard");
+    mapSel = mapSel === k ? null : k;
+    renderMap();
+    // bei Auswahl aus der Liste nach oben zur Karte/Namensliste scrollen
+    if (mapSel && fromList) {
+      var d = document.querySelector(".land-detail");
+      if (d) d.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
 
   function doExport() {
     var data = JSON.stringify(seen);
@@ -495,6 +623,9 @@
     });
   });
 
+  $("mapBtn").addEventListener("click", function () { renderMap(); showSheet("mapSheet", "mapBackdrop"); });
+  $("mapClose").addEventListener("click", function () { hideSheet("mapSheet", "mapBackdrop"); });
+  $("mapBackdrop").addEventListener("click", function () { hideSheet("mapSheet", "mapBackdrop"); });
   $("statsBtn").addEventListener("click", function () { renderStats(); showSheet("statsSheet", "statsBackdrop"); });
   $("statsClose").addEventListener("click", function () { hideSheet("statsSheet", "statsBackdrop"); });
   $("statsBackdrop").addEventListener("click", function () { hideSheet("statsSheet", "statsBackdrop"); });
@@ -508,11 +639,13 @@
     if (openAlert) { openAlert(); return; }
     if (!$("lightbox").hidden) { closeLightbox(); return; }
     if (!$("detailSheet").hidden) { hideSheet("detailSheet", "detailBackdrop"); return; }
-    if (!$("statsSheet").hidden) { hideSheet("statsSheet", "statsBackdrop"); }
+    if (!$("statsSheet").hidden) { hideSheet("statsSheet", "statsBackdrop"); return; }
+    if (!$("mapSheet").hidden) { hideSheet("mapSheet", "mapBackdrop"); }
   });
 
   // Swipe-down zum Schließen der Sheets
-  ["detailSheet", "statsSheet"].forEach(function (id) {
+  var BACKDROP = { detailSheet: "detailBackdrop", statsSheet: "statsBackdrop", mapSheet: "mapBackdrop" };
+  ["detailSheet", "statsSheet", "mapSheet"].forEach(function (id) {
     var startY = null, el = $(id);
     el.addEventListener("touchstart", function (ev) {
       var content = el.querySelector(".sheet-content");
@@ -524,7 +657,7 @@
       var dy = ev.touches[0].clientY - startY;
       if (dy > 70) {
         startY = null;
-        hideSheet(id, id === "detailSheet" ? "detailBackdrop" : "statsBackdrop");
+        hideSheet(id, BACKDROP[id]);
       }
     }, { passive: true });
   });

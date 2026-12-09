@@ -49,6 +49,12 @@ body {
 }
 .topbar-row { display: flex; align-items: center; justify-content: space-between; }
 .topbar h1 { font-size: 22px; font-weight: 800; margin: 0; letter-spacing: -.3px; }
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
+.round-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 33px; height: 33px; border-radius: 50%; border: none; padding: 0;
+  background: var(--chipbg); color: var(--accent); cursor: pointer;
+}
 .pill-btn {
   display: flex; align-items: center; gap: 6px;
   background: var(--accent); color: #fff; border: none;
@@ -277,6 +283,75 @@ main { padding: 4px 16px 0; max-width: 640px; margin: 0 auto; }
   font-size: 15px; font-weight: 600; cursor: pointer;
 }
 .io-row button.danger { color: #ff3b30; }
+
+/* Karte nach Bundesland */
+#detailBackdrop { z-index: 32; }     /* Detail kann ueber dem Karten-Sheet aufgehen */
+#detailSheet { z-index: 33; }
+.map-lead { color: var(--text2); font-size: 14px; text-align: center; margin: 2px 0 6px; }
+.map-lead b { color: var(--text); }
+.map-wrap { max-width: 400px; margin: 0 auto; }
+.de-map { display: block; width: 100%; height: auto; }
+.de-map .land {
+  stroke: var(--sheet); stroke-width: 1.2; stroke-linejoin: round;
+  cursor: pointer; transition: fill .2s;
+}
+.de-map .land:hover { filter: brightness(.94); }
+.de-map .land-outline { fill: none; stroke: var(--text); stroke-width: 2.2; stroke-linejoin: round; pointer-events: none; }
+.de-map .mlabel {
+  text-anchor: middle; fill: var(--text); pointer-events: none;
+  paint-order: stroke; stroke: var(--sheet); stroke-width: 3px; stroke-linejoin: round;
+  font-family: inherit;
+}
+.de-map .mlabel.out { pointer-events: auto; cursor: pointer; }
+.de-map .ml-code { font-size: 9.5px; font-weight: 700; fill: var(--text2); letter-spacing: .3px; }
+.de-map .ml-n { font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.de-map .lead { stroke: var(--text2); stroke-width: 1; }
+.de-map .lead-dot { fill: var(--text2); }
+.map-legend {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  font-size: 12px; color: var(--text2); margin: 8px 0 2px;
+}
+.map-legend .ml-sw { width: 14px; height: 10px; border-radius: 3px; }
+.map-legend .ml-grad {
+  width: 110px; height: 10px; border-radius: 3px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 28%, var(--chipbg)), var(--accent));
+}
+
+.land-detail { background: var(--bg); border-radius: 13px; margin-top: 14px; overflow: hidden; scroll-margin-top: 8px; }
+.ld-head { display: flex; align-items: center; gap: 10px; padding: 11px 10px 9px 14px; border-bottom: .5px solid var(--sep); }
+.ld-name { flex: 1 1 auto; font-weight: 800; font-size: 16.5px; }
+.ld-n { color: var(--text2); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ld-close {
+  border: none; background: var(--chipbg); color: var(--text2);
+  width: 26px; height: 26px; border-radius: 50%; font-size: 17px; line-height: 1; cursor: pointer; padding: 0;
+}
+.ld-item {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  border: none; background: transparent; color: var(--text); text-align: left;
+  padding: 9px 14px; font-size: 15px; font-family: inherit; cursor: pointer;
+  border-bottom: .5px solid var(--sep);
+}
+.ld-item:last-child { border-bottom: none; }
+.ld-check {
+  flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%;
+  border: 1.5px solid var(--text2); color: #fff; font-size: 11px;
+  display: flex; align-items: center; justify-content: center;
+}
+.ld-item.seen .ld-check { background: var(--green); border-color: var(--green); }
+.ld-iname { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.ld-item:not(.seen) .ld-iname { font-weight: 500; }
+.ld-date { flex: 0 0 auto; color: var(--text2); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+
+.land-row {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  border: none; background: transparent; color: var(--text); text-align: left;
+  padding: 7px 0; font-family: inherit; cursor: pointer;
+}
+.land-row .lr-name { flex: 0 0 132px; font-size: 13.5px; font-weight: 600; line-height: 1.2; }
+.land-row .bar { flex: 1 1 auto; height: 14px; background: var(--chipbg); border-radius: 7px; overflow: hidden; }
+.land-row .bar > span { display: block; height: 100%; background: var(--accent); border-radius: 7px; }
+.land-row .lr-n { flex: 0 0 50px; text-align: right; font-size: 13px; color: var(--text2); font-variant-numeric: tabular-nums; }
+.land-row.sel .lr-name { color: var(--accent); }
 
 /* ---------- Wappen-Lightbox ---------- */
 .wappen-zoom {

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Baut standalone.html: eine einzelne HTML-Datei (Artifact-tauglich) aus
-index.html + style.css + app.js. Die Wappen-Data-URIs werden aus der
+index.html + style.css + laender.js + app.js. Die Wappen-Data-URIs werden aus der
 vorhandenen standalone.html uebernommen (Zeile `const TRAINS = [...]`)."""
 import io, os, re, sys
 
@@ -36,7 +36,7 @@ html = (
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
     "<style>\n" + css + "</style>\n\n\n" +
     body + "\n\n"
-    "<script>\n" + trains_line + "\n" + read("app.js") + "</script>\n"
+    "<script>\n" + trains_line + "\n" + read("laender.js") + read("app.js") + "</script>\n"
 )
 io.open(os.path.join(root, "standalone.html"), "w", encoding="utf-8", newline="\n").write(html)
 print("standalone.html geschrieben (%.1f MB)" % (len(html.encode("utf-8")) / 1048576.0))
