@@ -969,6 +969,7 @@
      --------------------------------------------------------- */
   const DAYS_START = '2026-10-26', DAYS_END = '2027-01-10';
   let daysSort = 'start';
+  let daysHide = { visited: false, over: false, ...store.get('daysHide', {}) };
   function daysRange() {
     const out = [];
     for (let d = WW.parseDay(DAYS_START), end = WW.parseDay(DAYS_END); d <= end; d = WW.addDays(d, 1)) out.push(d);
@@ -985,6 +986,14 @@
     let rows = markets.filter((m) => passes(m));
     S.when = w;
     const filtered = rows.length !== markets.length;
+    // Eigene Ausblende-Optionen der Übersicht (gemerkt)
+    const seasonOver = (m) => m._ranges.length > 0 && m._ranges.every((r) => r.to < today);
+    const nVisited = rows.filter((m) => isVisited(m.id)).length;
+    const nOver = rows.filter(seasonOver).length;
+    const before = rows.length;
+    rows = rows.filter((m) => !(daysHide.visited && isVisited(m.id)) && !(daysHide.over && seasonOver(m)));
+    const hidden = before - rows.length;
+    const setHide = (key) => { daysHide = { ...daysHide, [key]: !daysHide[key] }; store.set('daysHide', daysHide); renderDays(); };
     const SORTS = {
       start: (a, b) => (a._start - b._start) || (a._end - b._end) || a.name.localeCompare(b.name, 'de'),
       name: (a, b) => a.name.localeCompare(b.name, 'de'),
@@ -1063,9 +1072,13 @@
           el('p', { class: 'ov-sub', text: 'Jede Zeile ein Markt, jede Spalte ein Tag. Die farbigen Felder zeigen, wann ein Markt geöffnet hat.' }))),
       el('div', { class: 'days-tools' },
         el('label', { class: 'days-tools__sort' }, el('span', { text: 'Sortierung' }), sortSel),
+        el('div', { class: 'days-hide', role: 'group', 'aria-label': 'Märkte ausblenden' },
+          chip({ label: 'Besuchte ausblenden', ic: 'i-check', pressed: daysHide.visited, count: nVisited || null, title: 'Märkte ausblenden, die du schon als besucht eingetragen hast', onClick: () => setHide('visited') }),
+          chip({ label: 'Beendete ausblenden', ic: 'i-calendar', pressed: daysHide.over, count: nOver || null, title: 'Märkte ausblenden, deren Saison schon vorbei ist', onClick: () => setHide('over') })),
         el('p', { class: 'days-tools__info' }, el('b', { text: String(rows.length) }), ` von ${markets.length} Märkten`,
+          hidden ? ` · ${hidden} ausgeblendet` : null,
           filtered ? el('span', {}, ' (gefiltert) · ', el('button', { type: 'button', class: 'linkish', onclick: () => { resetFilters(); renderDays(); } }, 'Filter zurücksetzen')) : null)),
-      rows.length ? scroller : el('p', { class: 'muted', text: 'Keine Märkte für die aktuelle Filterauswahl.' }),
+      rows.length ? scroller : el('p', { class: 'muted', text: hidden ? 'Alle passenden Märkte sind ausgeblendet.' : 'Keine Märkte für die aktuelle Filterauswahl.' }),
       rows.length ? readout : null,
       el('ul', { class: 'days-legend', 'aria-label': 'Legende' },
         el('li', {}, el('span', { class: 'sw sw--open' }), 'geöffnet (Farbe = Marktart)'),

@@ -4,7 +4,7 @@
   const WW = window.WW, P = window.WW_DATA.prices;
   const { el, icon } = WW;
 
-  const SHORT = { dom: 'Dom', altstadt: 'Altstadt (Heinzels)', neumarkt: 'Neumarkt (Engel)', rudolfplatz: 'Rudolfplatz', hafen: 'Hafen', stadtgarten: 'Stadtgarten', heavenue: 'Heavenue', aposteln: 'St. Aposteln', chlodwigplatz: 'Chlodwigplatz', mediapark: 'MediaPark', suelz: 'Sülz', geisselmarkt: 'Geisselmarkt', bumann: 'Bumann & Sohn', herbrands: 'Herbrand’s' };
+  const SHORT = { dom: 'Dom', altstadt: 'Altstadt (Heinzels)', neumarkt: 'Neumarkt (Engel)', rudolfplatz: 'Rudolfplatz', hafen: 'Hafen', stadtgarten: 'Stadtgarten', heavenue: 'Heavenue', aposteln: 'St. Aposteln', chlodwigplatz: 'Chlodwigplatz', mediapark: 'MediaPark', suelz: 'Sülz', geisselmarkt: 'Geisselmarkt', bumann: 'Bumann & Sohn', herbrands: 'Herbrand’s', 'max-moritz': 'Max & Moritz' };
   const SERIES = { gw: { label: 'Glühwein Köln', color: '#9E2935' }, cpi: { label: 'Verbraucherpreise', color: '#2466B8' } };
   const products = new Map(P.products.map((p) => [p.id, p]));
   const obs = (m, p) => P.observations.filter((o) => (m == null || o.m === m) && (p == null || o.p === p)).sort((a, b) => a.y - b.y);
@@ -306,7 +306,7 @@
       return el('tr', { class: idx >= LIMIT ? 'is-extra' : null, hidden: idx >= LIMIT ? true : null },
         el('th', { scope: 'row' }, el('svg', { class: 'mprices__art', viewBox: '0 0 64 64', 'aria-hidden': 'true', html: `<use href="#art-${p.icon}"/>` }),
           el('span', {}, p.label, el('small', { text: p.unit }))),
-        el('td', {}, el('b', { text: WW.euro(last.v) }), el('small', { text: String(last.y) })),
+        el('td', {}, el('b', { text: p.id === 'pfand' && last.v === 0 ? 'kein Pfand' : WW.euro(last.v) }), el('small', { text: String(last.y) })),
         el('td', { class: 'mprices__trend' }, first
           ? [icon(diff > 0 ? 'i-up' : diff < 0 ? 'i-dn' : 'i-eq', 'ic'), el('span', { text: diff ? `${WW.euro(diff, { sign: true })} seit ${first.y}` : `stabil seit ${first.y}` })]
           : el('span', { class: 'muted', text: 'erster Wert' })));
