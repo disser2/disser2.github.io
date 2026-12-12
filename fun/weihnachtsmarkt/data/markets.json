@@ -1618,7 +1618,7 @@
       "websiteLabel": "KD Köln-Düsseldorfer",
       "illustration": "ship",
       "images": [],
-      "prices": null,
+      "prices": "kd-winterdeck",
       "geo": {
         "lat": 50.938546,
         "lng": 6.963037

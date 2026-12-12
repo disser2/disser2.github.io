@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Preise auf Kölner Weihnachtsmärkten",
-    "checked": "2026-12-09",
+    "checked": "2026-12-12",
     "currency": "EUR",
     "note": "Preise wie in Presse- und Veranstalterangaben genannt, ohne Pfand (außer Produkt „Tassenpfand“). Preise können je Stand abweichen. Leere Felder = kein belegter Wert, nicht „unverändert“.",
     "method": "Typischer Kölner Glühweinpreis: 2018–2022 Glühweinpreisindex (Ø beliebter Märkte je Stadt, ohne Pfand); ab 2023 Median der belegten Preise der großen Innenstadtmärkte."
@@ -265,6 +265,20 @@
       "unit": "Stück",
       "icon": "bowl",
       "group": "more"
+    },
+    {
+      "id": "currywurst_pur",
+      "label": "Currywurst",
+      "unit": "Stück (ohne Pommes)",
+      "icon": "sausage",
+      "group": "more"
+    },
+    {
+      "id": "maronen_7",
+      "label": "Maronen, kleine Tüte",
+      "unit": "7 Stück",
+      "icon": "bowl",
+      "group": "more"
     }
   ],
   "priceMarkets": [
@@ -282,7 +296,8 @@
     "geisselmarkt",
     "bumann",
     "herbrands",
-    "max-moritz"
+    "max-moritz",
+    "kd-winterdeck"
   ],
   "years": [
     2022,
@@ -1947,6 +1962,279 @@
       "y": 2026,
       "v": 8.5,
       "src": "eigen"
+    },
+    {
+      "m": "kd-winterdeck",
+      "p": "gluehwein",
+      "y": 2026,
+      "v": 4.9,
+      "src": "eigen",
+      "note": "Glühwein Rot"
+    },
+    {
+      "m": "kd-winterdeck",
+      "p": "schuss",
+      "y": 2026,
+      "v": 6.9,
+      "src": "eigen"
+    },
+    {
+      "m": "kd-winterdeck",
+      "p": "kakao",
+      "y": 2026,
+      "v": 4.5,
+      "src": "eigen",
+      "note": "„Hot Chocolate“"
+    },
+    {
+      "m": "kd-winterdeck",
+      "p": "bratwurst",
+      "y": 2026,
+      "v": 5.5,
+      "src": "eigen"
+    },
+    {
+      "m": "hafen",
+      "p": "langosch",
+      "y": 2026,
+      "v": 8,
+      "src": "eigen"
+    },
+    {
+      "m": "hafen",
+      "p": "raclette",
+      "y": 2026,
+      "v": 8,
+      "src": "eigen"
+    },
+    {
+      "m": "hafen",
+      "p": "waffel",
+      "y": 2026,
+      "v": 6,
+      "src": "eigen",
+      "note": "mit Sahne"
+    },
+    {
+      "m": "hafen",
+      "p": "kakao",
+      "y": 2026,
+      "v": 4.5,
+      "src": "eigen",
+      "note": "mit Sahne"
+    },
+    {
+      "m": "hafen",
+      "p": "crepe_nutella",
+      "y": 2026,
+      "v": 6,
+      "src": "eigen"
+    },
+    {
+      "m": "hafen",
+      "p": "bratwurst",
+      "y": 2026,
+      "v": 4.9,
+      "src": "eigen"
+    },
+    {
+      "m": "hafen",
+      "p": "currywurst_pur",
+      "y": 2026,
+      "v": 5.5,
+      "src": "eigen"
+    },
+    {
+      "m": "hafen",
+      "p": "pommes",
+      "y": 2026,
+      "v": 4.5,
+      "src": "eigen"
+    },
+    {
+      "m": "hafen",
+      "p": "flammlachs",
+      "y": 2026,
+      "v": 10,
+      "src": "eigen"
+    },
+    {
+      "m": "hafen",
+      "p": "champignons",
+      "y": 2026,
+      "v": 7,
+      "src": "eigen"
+    },
+    {
+      "m": "hafen",
+      "p": "kinderpunsch",
+      "y": 2026,
+      "v": 4,
+      "src": "eigen"
+    },
+    {
+      "m": "hafen",
+      "p": "schuss",
+      "y": 2026,
+      "v": 7,
+      "src": "eigen",
+      "derived": true,
+      "note": "berechnet: 5 € + Schuss 2 €"
+    },
+    {
+      "m": "hafen",
+      "p": "pfand",
+      "y": 2026,
+      "v": 5,
+      "src": "eigen"
+    },
+    {
+      "m": "hafen",
+      "p": "chips",
+      "y": 2026,
+      "v": 6.5,
+      "src": "eigen"
+    },
+    {
+      "m": "hafen",
+      "p": "backfisch",
+      "y": 2026,
+      "v": 10,
+      "src": "eigen"
+    },
+    {
+      "m": "hafen",
+      "p": "churros",
+      "y": 2026,
+      "v": 7,
+      "src": "eigen"
+    },
+    {
+      "m": "hafen",
+      "p": "reibekuchen",
+      "y": 2026,
+      "v": 7,
+      "src": "eigen",
+      "note": "3 Stück"
+    },
+    {
+      "m": "hafen",
+      "p": "gluehwein",
+      "y": 2026,
+      "v": 5,
+      "src": "eigen"
+    },
+    {
+      "m": "hafen",
+      "p": "maronen_7",
+      "y": 2026,
+      "v": 4,
+      "src": "eigen"
+    },
+    {
+      "m": "aposteln",
+      "p": "gluehwein",
+      "y": 2026,
+      "v": 5,
+      "src": "eigen"
+    },
+    {
+      "m": "aposteln",
+      "p": "schuss",
+      "y": 2026,
+      "v": 6,
+      "src": "eigen",
+      "derived": true,
+      "note": "berechnet: 5 € + Schuss 1 €"
+    },
+    {
+      "m": "aposteln",
+      "p": "kinderpunsch",
+      "y": 2026,
+      "v": 6,
+      "src": "eigen"
+    },
+    {
+      "m": "aposteln",
+      "p": "kakao",
+      "y": 2026,
+      "v": 6,
+      "src": "eigen",
+      "note": "mit Sahne"
+    },
+    {
+      "m": "aposteln",
+      "p": "gruenkohl",
+      "y": 2026,
+      "v": 10,
+      "src": "eigen",
+      "note": "mit Mettwurst"
+    },
+    {
+      "m": "aposteln",
+      "p": "bratwurst",
+      "y": 2026,
+      "v": 5,
+      "src": "eigen"
+    },
+    {
+      "m": "aposteln",
+      "p": "currywurst",
+      "y": 2026,
+      "v": 11,
+      "src": "eigen"
+    },
+    {
+      "m": "aposteln",
+      "p": "krakauer",
+      "y": 2026,
+      "v": 6,
+      "src": "eigen"
+    },
+    {
+      "m": "aposteln",
+      "p": "waffel",
+      "y": 2026,
+      "v": 5,
+      "src": "eigen",
+      "note": "mit Sahne"
+    },
+    {
+      "m": "aposteln",
+      "p": "dampfnudel",
+      "y": 2026,
+      "v": 7,
+      "src": "eigen"
+    },
+    {
+      "m": "aposteln",
+      "p": "crepe_nutella",
+      "y": 2026,
+      "v": 5,
+      "src": "eigen"
+    },
+    {
+      "m": "aposteln",
+      "p": "mandeln",
+      "y": 2026,
+      "v": 5,
+      "src": "eigen",
+      "note": "100 g"
+    },
+    {
+      "m": "aposteln",
+      "p": "schokobanane",
+      "y": 2026,
+      "v": 4.5,
+      "src": "eigen"
+    },
+    {
+      "m": "aposteln",
+      "p": "reibekuchen",
+      "y": 2026,
+      "v": 6,
+      "src": "eigen",
+      "note": "3 Stück mit Apfelmus"
     }
   ],
   "citywide": [
