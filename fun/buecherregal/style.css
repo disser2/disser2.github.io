@@ -36,6 +36,9 @@
   --t-audio: #e0703c;
   --t-other: #0a9a84;
   --viz-1: #5b4bc4;
+  /* Themen je Lesejahr: Kategorienfarben in fester Reihenfolge (farbenblind-geprüft), Rest grau */
+  --g-1: #257de0; --g-2: #f47230; --g-3: #00b894; --g-4: #f2a600;
+  --g-5: #ee7fac; --g-6: #008a17; --g-7: #6a4ce2; --g-8: #ec4647; --g-other: #a39a8f;
   --hm-0: #f1e9df;
   --hm-1: #e6e1fa;
   --hm-2: #cbc1f4;
@@ -87,6 +90,8 @@
     --t-audio: #d4622c;
     --t-other: #0e8f7c;
     --viz-1: #7f70e6;
+    --g-1: #338ced; --g-2: #e76624; --g-3: #00a888; --g-4: #d28e05;
+    --g-5: #e24d8b; --g-6: #0aac23; --g-7: #9887ef; --g-8: #eb6263; --g-other: #6f6788;
     --hm-0: #2a2446;
     --hm-1: #362e5e;
     --hm-2: #463c80;
@@ -130,6 +135,8 @@
   --t-audio: #d4622c;
   --t-other: #0e8f7c;
   --viz-1: #7f70e6;
+  --g-1: #338ced; --g-2: #e76624; --g-3: #00a888; --g-4: #d28e05;
+  --g-5: #e24d8b; --g-6: #0aac23; --g-7: #9887ef; --g-8: #eb6263; --g-other: #6f6788;
   --hm-0: #2a2446;
   --hm-1: #362e5e;
   --hm-2: #463c80;
@@ -931,6 +938,28 @@ kbd { border-bottom: 2px solid var(--chip-2); }
 .vc__plot { height: 150px; }
 .vc__bar { display: block; width: min(24px, 76%); background: var(--viz-1); border-radius: 4px 4px 0 0; transition: height 0.55s var(--ease-out); min-height: 0; }
 .vc__col.is-sel .vc__bar { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--viz-1); }
+/* Themen je Lesejahr */
+.gy__plot { position: relative; height: 230px; margin-left: 40px; margin-top: 16px; }
+.gy__cols { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; }
+.gy__col { position: relative; display: flex; justify-content: center; align-items: flex-end; height: 100%; }
+.gy__stack {
+  width: min(34px, 72%);
+  display: flex; flex-direction: column-reverse; gap: 2px;
+  border-radius: 4px 4px 0 0; overflow: hidden;
+  transition: height 0.55s var(--ease-out);
+}
+.gy__seg {
+  flex: 1 1 0; min-height: 2px; border: 0; padding: 0; cursor: pointer;
+  transition: flex-grow 0.55s var(--ease-out), opacity 0.3s, filter 0.2s;
+}
+.gy__seg:hover, .gy__seg:focus-visible { filter: brightness(1.15) saturate(1.1); outline: none; }
+.gy__seg.is-dim, .gy__key.is-dim { opacity: 0.3; }
+.gy__val { position: absolute; left: 0; right: 0; transform: translateY(-3px); text-align: center; font-size: 11px; color: var(--ink-2); font-variant-numeric: tabular-nums; line-height: 1; transition: bottom 0.55s var(--ease-out); }
+.gy__axis { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; margin-left: 40px; padding-top: 6px; font-size: 11px; color: var(--ink-3); text-align: center; font-variant-numeric: tabular-nums; }
+.gy__key { border: 0; background: none; padding: 2px 0; color: inherit; font: inherit; cursor: pointer; transition: opacity 0.3s; }
+.gy__key[aria-pressed="true"] span { font-weight: 600; color: var(--ink); }
+.vcard--full { grid-column: 1 / -1; }
+
 .vlegend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: 12.5px; color: var(--ink-2); }
 .vlegend__item { display: inline-flex; align-items: center; gap: 6px; }
 .vlegend i { width: 12px; height: 12px; border-radius: 3px; }
@@ -1302,17 +1331,52 @@ kbd { border-bottom: 2px solid var(--chip-2); }
   .hero__cards { justify-content: center; }
 }
 @media (max-width: 720px) {
-  .hero__panel { grid-template-columns: minmax(0, 1fr); padding: 30px 20px 0; border-radius: 24px 24px 0 0; gap: 10px; min-height: 0; }
-  .hero__dots { left: auto; right: 20px; top: 22px; }
-  .hero__stage { min-height: 280px; }
-  .hero__book { height: 230px; width: calc(230px * var(--ratio)); }
-  .hero__cards { overflow-x: auto; justify-content: flex-start; padding: 10px 2px 0; margin: 0 -20px; padding-left: 20px; padding-right: 20px; scrollbar-width: none; }
-  .hcard { width: 136px; height: 196px; }
-  .hcard__vlabel { margin-bottom: 50px; }
-  .hcard__photo { width: 108px; height: 108px; }
+  /* Kompakter Hero: Titel in einer Zeile, Suche steckt in der Werkzeugleiste darunter,
+     Buch + Karten in einer niedrigen Zeile – damit das Regal schon im ersten Bildschirm steht */
+  .topbar { padding-top: 10px; padding-bottom: 8px; }
+  .hero__panel {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    padding: 20px 16px 0; border-radius: 22px 22px 0 0; gap: 4px 10px; min-height: 0;
+  }
+  .hero__dots { left: auto; right: 18px; top: 18px; grid-template-columns: repeat(3, 5px); gap: 6px; }
+  .hero__dots i { width: 5px; height: 5px; }
+  .hero__intro { grid-column: 1 / -1; padding: 0 0 8px; }
+  .hero__title { font-size: clamp(30px, 9vw, 40px); margin-bottom: 6px; }
+  .hero__title br { display: none; }
+  .hero__lead { margin: 0; font-size: 13.5px; }
+  .hero__intro .searchpill, .hero__hint { display: none; }
+  .hero__stage { min-height: 0; height: auto; gap: 6px; padding-top: 14px; }
+  .hero__circle { top: 0; width: 124px; }
+  .hero__book { height: 148px; width: calc(148px * var(--ratio)); }
+  .hero__booklabel { margin-bottom: 16px; gap: 6px; font-size: 12.5px; }
+  .hero__booklabel strong { font-size: 15px; }
+  .hero__cards {
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+    justify-content: flex-start; gap: 10px;
+    margin: 0 -16px 0 0; padding: 14px 16px 0 0; scrollbar-width: none;
+  }
+  .hero__cards::-webkit-scrollbar { display: none; }
+  .hcard-wrap { gap: 5px; scroll-snap-align: start; flex: none; }
+  .hcard__vlabel { margin-bottom: 16px; font-size: 12.5px; }
+  .hcard { width: 108px; height: 152px; border-radius: 18px; padding: 12px 8px 0; }
+  .hcard__name { font-size: 13px; }
+  .hcard__meta { font-size: 11px; }
+  .hcard__photo { width: 76px; height: 76px; bottom: -8px; }
+  .hcard__photo::before { font-size: 28px; margin-top: -8px; }
+  .hcard--year { padding-bottom: 8px; }
+  .hcard--year .hcard__meta { display: none; }
+  .hcard__goal { font-size: 10.5px; }
+  .ring { width: 50px; height: 50px; }
+  .ring__n { font-size: 16px; }
+  .months { height: 16px; padding: 0 2px; gap: 2px; }
+  .months span { height: calc(2px + var(--v) * 14px); }
+  .hero__board { height: 18px; }
   .toolbar { top: 6px; margin-top: 18px; }
   .toolbar__inner { gap: 6px; padding: 6px; border-radius: 18px; }
-  .tsearch { flex-basis: 100%; order: -2; }
+  /* zwei Zeilen statt drei: Suche + Knöpfe, darunter Ansicht, Bretter, Sortierung */
+  .tsearch { flex: 1 1 150px; order: -2; }
+  .toolbar__actions { order: -1; }
   .seg button span, .sel__label { display: none; }
   .seg button { padding: 6px 8px; }
   .toolbar__actions { margin-left: auto; }
@@ -1329,9 +1393,16 @@ kbd { border-bottom: 2px solid var(--chip-2); }
   .shelf-head { padding-top: 22px; }
   .foot__keys { display: none; }
 }
-@media (max-width: 400px) {
-  .sel select { max-width: 104px; }
-  .sortgrp .sel { max-width: 120px; }
+@media (max-width: 430px) {
+  .toolbar__inner { gap: 5px; }
+  .seg button { padding: 6px 6px; }
+  .sel { padding-left: 7px; }
+  .sel select { max-width: 94px; padding-right: 20px; }
+  .sortgrp { gap: 3px; }
+  .sortgrp .sel { max-width: 100px; }
+  .dirbtn { width: 32px; }
+  .shelf-head__title { font-size: 23px; }
+  .shelf-head { padding-top: 16px; }
 }
 
 /* ---------- Weniger Bewegung ---------- */

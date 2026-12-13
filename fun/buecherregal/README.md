@@ -101,8 +101,10 @@ erzeugen* im Regal geht weiterhin, kennt aber nur Open Library und keine lokalen
   Sterne, Rezension (Spoiler verschwommen) und „Mehr von …“. `←`/`→` blättern
   zum nächsten Buch, `Esc` stellt es zurück ins Regal.
 * **Statistik** (Taste `s`): Kennzahlen (inkl. Regalmeter), Lesejahre als
-  Bücherstapel (Bücher oder Seiten, nach Buchtyp), Lesemonate als Heatmap,
-  Themen, Seitenzahl, Erscheinungsjahrzehnt, „Meine Sterne vs. Goodreads“ mit
+  Bücherstapel (Bücher oder Seiten, nach Buchtyp), Themen je Lesejahr als
+  gestapelte Säulen (absolut oder als Anteil; das Hauptthema jedes Buchs, zu acht
+  Themenfeldern zusammengefasst, Zuordnung in `FIELDS` in `js/stats.js`),
+  Lesemonate als Heatmap, Themen, Seitenzahl, Erscheinungsjahrzehnt, „Meine Sterne vs. Goodreads“ mit
   Korrelation und die meistgelesenen Autor:innen. Die Diagramme filtern beim
   Anklicken mit (Crossfilter), jede Karte hat eine Tabellenansicht.
 * `r` schlägt ein Zufallsbuch auf. Die Leselampe oben rechts schaltet auf das
@@ -112,6 +114,9 @@ erzeugen* im Regal geht weiterhin, kennt aber nur Open Library und keine lokalen
   einen Knopf *Stopp* (und danach *Fortsetzen*). Dauerhaft aus: *Daten → Cover
   von Open Library laden*. Der Zustand steckt in der URL (`#g=genre&q=…`) und lässt
   sich so teilen.
+* **Als App aufs iPhone:** in Safari *Teilen → Zum Home-Bildschirm*. Das Icon
+  kommt aus `icons/apple-touch-icon.png`, Name und Farben aus
+  `manifest.webmanifest`; die Seite startet dann ohne Browserleiste.
 
 ## Dateien
 
@@ -132,6 +137,8 @@ erzeugen* im Regal geht weiterhin, kennt aber nur Open Library und keine lokalen
 | `data/covers/` | Cover als `<Book Id>.jpg` |
 | `data/themen.csv` | Themen von Hand je Buch |
 | `tools/build_books.py` | CSV → `books.js`, `covers/` und `themen.csv` (Open Library + DNB) |
+| `icons/`, `manifest.webmanifest` | Homescreen-Icons (iPhone/Android) und Web-App-Angaben |
+| `tools/make_icons.py` | zeichnet die Icons neu (Pillow) |
 
 Lokal testen: `python3 -m http.server` im Repo-Wurzelverzeichnis und
 `http://localhost:8000/fun/buecherregal/` öffnen. Über `file://` funktioniert

@@ -11,6 +11,7 @@
   const cards = {};
   const tableMode = {};
   let metric = U.store.get("bs.stats.metric", "count"); // count | pages
+  let gyMode = U.store.get("bs.stats.gymode", "abs"); // abs | rel
 
   // ---------- Tooltip ----------
   function showTip(e, lines) {
@@ -56,7 +57,7 @@
       tbtn.textContent = tableMode[id] ? "Diagramm" : "Tabelle";
       update();
     });
-    const el = U.el("section", { class: "vcard vcard--" + id + (opts.wide ? " vcard--wide" : ""), "aria-labelledby": "vc-" + id },
+    const el = U.el("section", { class: "vcard vcard--" + id + (opts.wide ? " vcard--wide" : "") + (opts.full ? " vcard--full" : ""), "aria-labelledby": "vc-" + id },
       U.el("header", { class: "vcard__head" },
         U.el("div", null, U.el("h3", { class: "vcard__title", id: "vc-" + id, text: title }), subEl),
         U.el("div", { class: "vcard__tools" }, ctrl, tbtn)),
@@ -211,6 +212,121 @@
     setTable(c, ["Jahr", "Bücher", "Seiten"].concat(M.TYPES.map((t) => t.label)),
       cols.map((col) => [String(col.y), U.fmt(col.books.length), U.fmt(col.pages)]
         .concat(M.TYPES.map((t) => U.fmt(col.books.filter((b) => b.type === t.key).length)))));
+  }
+
+  // ---------- Themen je Lesejahr (gestapelt, absolut oder Anteil) ----------
+  // Je Buch zählt nur das Hauptthema, damit sich die Stapel zur Buchzahl bzw. zu 100 % summieren.
+  // 29 Themen sind zu viele Farben: Sie werden zu 8 Themenfeldern mit festen Farben zusammengefasst
+  // (die Farbe folgt dem Feld, nicht dem Rang im Filter); „Sachbuch“ und „Unsortiert“ gehen grau an „Andere“.
+  const FIELDS = [
+    { key: "f-gesellschaft", label: "Politik & Gesellschaft", genres: ["politik", "gesellschaft", "feminismus"] },
+    { key: "f-wirtschaft", label: "Wirtschaft & Business", genres: ["wirtschaft", "business"] },
+    { key: "f-geschichte", label: "Geschichte, Welt & Kultur", genres: ["geschichte", "welt", "anthropologie"] },
+    { key: "f-wissen", label: "Wissenschaft & KI", genres: ["wissenschaft", "ki"] },
+    { key: "f-natur", label: "Natur & Medizin", genres: ["natur", "medizin"] },
+    { key: "f-psyche", label: "Psychologie & Philosophie", genres: ["psychologie", "ratgeber", "philosophie"] },
+    { key: "f-bio", label: "Biografie", genres: ["biografie"] },
+    { key: "f-fiktion", label: "Belletristik", genres: ["roman", "klassiker", "historisch", "krimi", "scifi", "fantasy",
+      "horror", "romance", "jugend", "comic", "lyrik", "humor"] },
+  ].map((f, i) => Object.assign(f, { color: "var(--g-" + (i + 1) + ")" }));
+  const OTHER_FIELD = { key: "f-other", label: "Andere", genres: ["sachbuch", "none"], color: "var(--g-other)" };
+  const FIELD_OF = {};
+  FIELDS.concat([OTHER_FIELD]).forEach((f) => f.genres.forEach((g) => (FIELD_OF[g] = f)));
+  const fieldOf = (b) => FIELD_OF[b.themes[0] || "none"] || OTHER_FIELD;
+
+  function genreYearsChart() {
+    const c = cards.genreyears;
+    const books = app.slice("genres").filter((b) => b.status === "read" && b.readYear != null);
+    const sel = app.filters.genres;
+    if (!books.length) {
+      c.body.replaceChildren(U.el("p", { class: "vempty", text: "Keine Bücher mit Lesedatum im aktuellen Filter." }));
+      setTable(c, ["Jahr"], []);
+      return;
+    }
+    const series = FIELDS.concat([OTHER_FIELD]);
+    const ys = books.map((b) => b.readYear);
+    const y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const cols = [];
+    for (let y = y0; y <= y1; y++) cols.push({ y, total: 0, n: {}, g: {} });
+    books.forEach((b) => {
+      const col = cols[b.readYear - y0];
+      const f = fieldOf(b).key, k = b.themes[0] || "none";
+      col.n[f] = (col.n[f] || 0) + 1;
+      const gm = (col.g[f] = col.g[f] || {});
+      gm[k] = (gm[k] || 0) + 1;
+      col.total++;
+    });
+    const rel = gyMode === "rel";
+    const ticks = rel ? [0, 25, 50, 75, 100] : niceTicks(Math.max(...cols.map((x) => x.total)), 4);
+    const top = ticks[ticks.length - 1] || 1;
+    const isSel = (s) => s.genres.some((g) => sel.has(g));
+    const anySel = sel.size > 0;
+    const toggle = (s) => app.toggleFacets("genres", s.genres.filter((g) => g !== "none"));
+    const pct = (v, t) => (t ? Math.round((v / t) * 100) : 0) + " %";
+    const breakdown = (m) => Object.keys(m).sort((a, b) => m[b] - m[a])
+      .map((k) => ({ text: M.GENRE[k].label + ": " + m[k] }));
+    c.subEl.textContent = (rel ? "Anteil der Themenfelder" : "Bücher je Themenfeld") + " pro Lesejahr · gezählt wird das Hauptthema";
+
+    let wrap = c.body.querySelector(".gy");
+    if (!wrap) {
+      wrap = U.el("div", { class: "gy" }, U.el("div", { class: "gy__plot" }, U.el("div", { class: "gy__cols" })), U.el("div", { class: "gy__axis" }));
+      c.body.replaceChildren(wrap, U.el("div", { class: "vlegend gy__legend" }));
+    }
+    const plot = wrap.firstChild, axis = wrap.lastChild;
+    const g = grid(ticks, rel ? (t) => t + " %" : null);
+    const old = plot.querySelector(".vgrid");
+    old ? old.replaceWith(g) : plot.prepend(g);
+    const colsEl = plot.querySelector(".gy__cols");
+    colsEl.style.setProperty("--n", cols.length);
+    U.reconcile(colsEl, cols, (x) => x.y,
+      () => U.el("div", { class: "gy__col" }, U.el("span", { class: "gy__val" }), U.el("span", { class: "gy__stack" })),
+      (n, col) => {
+        n.firstChild.textContent = !rel && col.total ? col.total : "";
+        n.firstChild.style.bottom = (col.total / top) * 100 + "%";
+        const stack = n.lastChild;
+        stack.style.height = (rel ? (col.total ? 100 : 0) : (col.total / top) * 100) + "%";
+        U.reconcile(stack, series.filter((s) => col.n[s.key]), (s) => s.key,
+          () => {
+            const seg = U.el("button", { type: "button", class: "gy__seg" });
+            seg.addEventListener("click", () => toggle(seg._s));
+            return seg;
+          },
+          (seg, s) => {
+            const v = col.n[s.key];
+            seg._s = s;
+            seg.style.flexGrow = v;
+            seg.style.background = s.color;
+            seg.classList.toggle("is-dim", anySel && !isSel(s));
+            seg.setAttribute("aria-label", col.y + ", " + s.label + ": " + v + (v === 1 ? " Buch" : " Bücher") + " (" + pct(v, col.total) + ")");
+            bindTip(seg, () => [{ text: s.label, key: s.color },
+              { text: col.y + ": " + v + (v === 1 ? " Buch" : " Bücher") + " · " + pct(v, col.total) + " von " + col.total }]
+              .concat(s.genres.length > 1 ? breakdown(col.g[s.key]) : []));
+          });
+      });
+    const step = cols.length > 16 ? 2 : 1;
+    U.reconcile(axis, cols, (x) => x.y, () => U.el("span"), (n, col) => {
+      n.textContent = (col.y - y0) % step === 0 ? (cols.length > 10 ? "’" + String(col.y).slice(2) : String(col.y)) : "";
+    });
+    axis.style.setProperty("--n", cols.length);
+    // Legende in Stapelreihenfolge (unten = zuerst), klickbar wie die Segmente
+    const shown = series.filter((s) => cols.some((col) => col.n[s.key]));
+    U.reconcile(c.body.querySelector(".gy__legend"), shown, (s) => s.key, () => {
+      const b = U.el("button", { type: "button", class: "vlegend__item gy__key" }, U.el("i"), U.el("span"));
+      b.addEventListener("click", () => toggle(b._s));
+      return b;
+    }, (b, s) => {
+      b._s = s;
+      b.firstChild.style.background = s.color;
+      b.lastChild.textContent = s.label;
+      b.classList.toggle("is-dim", anySel && !isSel(s));
+      b.setAttribute("aria-pressed", String(isSel(s)));
+      b.title = s.genres.filter((g) => g !== "none").map((g) => M.GENRE[g].label).join(" · ");
+    });
+    setTable(c, ["Jahr"].concat(shown.map((s) => s.label)).concat(["Summe"]),
+      cols.map((col) => [String(col.y)].concat(shown.map((s) => {
+        const v = col.n[s.key] || 0;
+        return rel ? pct(v, col.total) : U.fmt(v);
+      })).concat([U.fmt(col.total)])));
   }
 
   function legend(types) {
@@ -527,6 +643,17 @@
       update();
     });
     card("years", "Lesejahre", "", { wide: true }).ctrl.append(seg);
+    const gySeg = U.el("div", { class: "seg seg--sm seg--gy", role: "group", "aria-label": "Darstellung" },
+      U.el("button", { type: "button", "data-m": "abs", text: "Absolut" }),
+      U.el("button", { type: "button", "data-m": "rel", text: "Anteil" }));
+    gySeg.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      gyMode = b.dataset.m;
+      U.store.set("bs.stats.gymode", gyMode);
+      update();
+    });
+    card("genreyears", "Themen je Lesejahr", "", { full: true }).ctrl.append(gySeg);
     card("types", "Buchtypen", "Gebunden, Taschenbuch, E-Book oder Hörbuch");
     card("months", "Lesemonate", "Klick auf ein Feld sucht nach diesem Monat", { wide: true });
     card("genres", "Themen", "");
@@ -535,7 +662,7 @@
     card("rating", "Meine Sterne vs. Goodreads", "");
     card("authors", "Meistgelesene Autor:innen", "Klick filtert nach Autor:in");
     root.append(U.el("div", { class: "kpis" }), U.el("div", { class: "vgridcards" },
-      ["years", "types", "months", "genres", "pages", "pub", "rating", "authors"].map((id) => cards[id].el)));
+      ["years", "types", "genreyears", "months", "genres", "pages", "pub", "rating", "authors"].map((id) => cards[id].el)));
     root.addEventListener("scroll", hideTip, { passive: true });
     window.addEventListener("scroll", hideTip, { passive: true });
   }
@@ -545,9 +672,11 @@
     hideTip();
     const seg = U.$(".seg--sm", cards.years.el);
     U.$$("button", seg).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.m === metric)));
+    U.$$(".seg--gy button", cards.genreyears.el).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.m === gyMode)));
     kpis(app.slice(null));
     yearsChart();
     typesChart();
+    genreYearsChart();
     monthsChart();
     genresChart();
     pagesChart();

@@ -7,7 +7,14 @@
 <meta name="description" content="Interaktives Bücherregal aus dem Goodreads-Export: sortieren, filtern, suchen, nach Lesejahr ins Regal stellen und Bücher aufschlagen.">
 <meta name="theme-color" content="#f4ece1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1b1730" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f4ece1'/%3E%3Crect x='12' y='14' width='9' height='38' rx='2' fill='%235b4bc4'/%3E%3Crect x='22' y='10' width='11' height='42' rx='2' fill='%23d4507f'/%3E%3Crect x='34' y='16' width='8' height='36' rx='2' fill='%232f8f83'/%3E%3Crect x='44' y='18' width='8' height='34' rx='2' fill='%23e3a857' transform='rotate(-10 44 52)'/%3E%3Crect x='8' y='52' width='48' height='4' rx='2' fill='%23b48a63'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f4ece1'/%3E%3Crect x='12' y='14' width='9' height='38' rx='2' fill='%235b4bc4'/%3E%3Crect x='22' y='10' width='11' height='42' rx='2' fill='%23d4507f'/%3E%3Crect x='34' y='16' width='8' height='36' rx='2' fill='%232f8f83'/%3E%3Crect x='48' y='18' width='8' height='34' rx='2' fill='%23e3a857' transform='rotate(-10 48 52)'/%3E%3Crect x='8' y='52' width='48' height='4' rx='2' fill='%23b48a63'/%3E%3C/svg%3E">
+<!-- Homescreen-Icon & Web-App (iPhone: Teilen → Zum Home-Bildschirm); Icons aus tools/make_icons.py -->
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bücherregal">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,400..600&family=Oswald:wght@400..600&display=swap">
@@ -54,7 +61,7 @@
   <div class="hero__panel">
     <div class="hero__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="hero__intro">
-      <h1 class="hero__title">Mein<br>Bücherregal</h1>
+      <h1 class="hero__title">Mein <br>Bücherregal</h1>
       <p class="hero__lead" id="heroLead">&nbsp;</p>
       <label class="searchpill">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>

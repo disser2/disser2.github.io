@@ -117,7 +117,9 @@
     return sizeChanged;
   }
 
-  const scaleFor = (W) => U.clamp(W / 1000, 0.74, 1);
+  // Cover dürfen auf dem Handy kleiner werden als Rücken (sonst passen nur 3 aufs Brett);
+  // Rücken bleiben ab 0,74 lesbar
+  const scaleFor = (W) => U.clamp(W / 1000, mode === "cover" ? 0.5 : 0.74, 1);
   const widthOf = (b, k) =>
     mode === "cover" ? b.vis.h * COVER_SCALE * b.vis.ratio * k + GAP.cover * k : b.vis.w * k + GAP.spine;
 

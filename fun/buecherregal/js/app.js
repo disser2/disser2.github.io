@@ -177,6 +177,14 @@
     set.has(value) ? set.delete(value) : set.add(value);
     apply();
   }
+  // Mehrere Werte auf einmal: sind schon alle gesetzt, werden alle gelöst, sonst alle gesetzt
+  function toggleFacets(kind, values) {
+    const set = state.filters[kind];
+    if (!set || !values.length) return;
+    const all = values.every((v) => set.has(String(v)));
+    values.forEach((v) => (all ? set.delete(String(v)) : set.add(String(v))));
+    apply();
+  }
   function setRange(kind, lo, hi) {
     state.filters[kind] = [lo, hi];
     apply();
@@ -736,7 +744,7 @@
     statusDefault: () => statusDefault,
     // Bücher unter allen Filtern außer `skip` (für Facetten-Zähler und Diagramme)
     slice: (skip) => books.filter(M.makeFilter(state.filters, skip)),
-    toggleFacet, setRange, setRating, setQuery, resetFilters, resetStatus, setSort, setGroup, setView, openBook,
+    toggleFacet, toggleFacets, setRange, setRating, setQuery, resetFilters, resetStatus, setSort, setGroup, setView, openBook,
   };
   BS.app = api;
 
