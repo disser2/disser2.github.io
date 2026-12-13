@@ -686,9 +686,12 @@
   }
   function ratingView(r, { small = false } = {}) {
     if (!r) return null;
-    return el('span', { class: 'rating' + (small ? ' rating--sm' : ''), role: 'img', 'aria-label': `${r} von 5 Sternen` },
-      ...[1, 2, 3, 4, 5].map((i) => icon('i-star', 'ic' + (i <= r ? ' is-on' : ''))));
+    const label = Number.isInteger(r) ? String(r) : r.toFixed(1).replace('.', ',');
+    return el('span', { class: 'rating' + (small ? ' rating--sm' : ''), role: 'img', 'aria-label': `${label} von 5 Sternen` },
+      ...[1, 2, 3, 4, 5].map((i) => icon('i-star-r', 'ic' + (i <= Math.round(r) ? ' is-on' : ''))),
+      el('span', { class: 'rating__num', 'aria-hidden': 'true', text: `${label}/5` }));
   }
+  const RATING_WORDS = ['Noch keine Bewertung', 'Naja', 'Ganz okay', 'Gut', 'Sehr gut', 'Großartig'];
   function visitSection(m) {
     const vs = visitsOf(m.id);
     const sec = el('section', { class: 'dsec dsec--visit', id: 'visit-sec', 'aria-labelledby': 'visit-h' },
@@ -738,15 +741,29 @@
     };
     dateIn.addEventListener('input', checkDate);
     const stars = el('div', { class: 'star-input', role: 'radiogroup', 'aria-labelledby': 'visit-rate-l' });
-    const paint = () => [...stars.children].forEach((b, i) => { b.classList.toggle('is-on', i < rating); b.setAttribute('aria-checked', String(i + 1 === rating)); b.tabIndex = (rating ? i + 1 === rating : i === 0) ? 0 : -1; });
+    const rateText = el('span', { class: 'star-input__text', 'aria-hidden': 'true' });
+    let hover = 0;
+    const paint = () => {
+      const shown = hover || rating;
+      [...stars.children].forEach((b, i) => {
+        b.classList.toggle('is-on', !hover && i < rating);
+        b.classList.toggle('is-preview', !!hover && i < hover);
+        b.setAttribute('aria-checked', String(i + 1 === rating));
+        b.tabIndex = (rating ? i + 1 === rating : i === 0) ? 0 : -1;
+      });
+      rateText.textContent = shown ? `${shown}/5 · ${RATING_WORDS[shown]}` : RATING_WORDS[0];
+      rateText.classList.toggle('is-empty', !shown);
+    };
+    stars.addEventListener('pointerleave', () => { hover = 0; paint(); });
     [1, 2, 3, 4, 5].forEach((i) => stars.append(el('button', {
-      type: 'button', role: 'radio', class: 'star-input__btn', 'aria-label': `${i} ${i === 1 ? 'Stern' : 'Sterne'}`,
-      onclick: () => { rating = rating === i ? 0 : i; paint(); },
+      type: 'button', role: 'radio', class: 'star-input__btn', 'aria-label': `${i} ${i === 1 ? 'Stern' : 'Sterne'} – ${RATING_WORDS[i]}`,
+      onclick: () => { rating = rating === i ? 0 : i; hover = 0; paint(); },
+      onpointerenter: (e) => { if (e.pointerType === 'mouse') { hover = i; paint(); } },
       onkeydown: (e) => {
         if (['ArrowRight', 'ArrowUp'].includes(e.key)) { e.preventDefault(); rating = Math.min(5, rating + 1); paint(); stars.children[rating - 1].focus(); }
         if (['ArrowLeft', 'ArrowDown'].includes(e.key)) { e.preventDefault(); rating = Math.max(1, rating - 1); paint(); stars.children[rating - 1].focus(); }
       },
-    }, icon('i-star'))));
+    }, icon('i-star-r'))));
     paint();
     const note = el('textarea', { id: 'visit-note', class: 'input', rows: '3', maxlength: '280', placeholder: 'z. B. „Reibekuchen top, Glühwein 5 €, sehr voll ab 18 Uhr“' });
     note.value = editing ? editing.n : '';
@@ -759,7 +776,7 @@
       el('p', { class: 'visit-form__title', text: editing ? 'Besuch bearbeiten' : 'Neuer Besuch' }),
       el('div', { class: 'visit-form__row' },
         el('label', { class: 'field' }, el('span', { class: 'field__label', text: 'Datum' }), dateIn),
-        el('div', { class: 'field' }, el('span', { class: 'field__label', id: 'visit-rate-l', text: 'Bewertung (optional)' }), stars)),
+        el('div', { class: 'field' }, el('span', { class: 'field__label', id: 'visit-rate-l', text: 'Bewertung (optional)' }), el('div', { class: 'star-input__wrap' }, stars, rateText))),
       hint,
       el('label', { class: 'field' }, el('span', { class: 'field__label', text: 'Notiz (optional)' }), note),
       el('div', { class: 'btn-row' },

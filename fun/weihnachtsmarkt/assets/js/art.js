@@ -13,6 +13,8 @@
      ========================================================= */
   const ICONS = {
     'i-star': '<path fill="currentColor" d="M12 2.6l2.75 6.05 6.6.66-4.96 4.42 1.44 6.48L12 16.9l-5.83 3.3 1.44-6.48-4.96-4.42 6.6-.66z"/>',
+    /* Bewertungsstern: Füllung und Kontur kommen per CSS (leer = Umriss, vergeben = gefüllt) */
+    'i-star-r': '<path stroke-linejoin="round" d="M12 2.6l2.75 6.05 6.6.66-4.96 4.42 1.44 6.48L12 16.9l-5.83 3.3 1.44-6.48-4.96-4.42 6.6-.66z"/>',
     'i-house': '<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M4 11.5 12 5l8 6.5V20H4z"/><path fill="currentColor" d="M10 14h4v6h-4z"/>',
     'i-music': '<path fill="currentColor" d="M9 18.5a2.5 2.5 0 1 1-2.5-2.5c.55 0 1.05.17 1.5.45V5.5l11-2.5v12.5a2.5 2.5 0 1 1-2.5-2.5c.55 0 1.05.17 1.5.45V6.2L10 8.1v10.4z"/>',
     'i-leaf': '<path fill="currentColor" d="M20 3.5C11 3.5 5 8 5 14.5c0 1.6.5 3 1.3 4.1L4 21l1.4 1.2 2.3-2.4c1.2.8 2.7 1.2 4.3 1.2 6.5 0 8-8 8-17.5zm-8 13.7l-.9-1.4c2.4-1.6 4.3-4.1 5.4-7.3l1.6.5c-1.2 3.6-3.4 6.4-6.1 8.2z"/>',

@@ -1649,7 +1649,8 @@
       "hours": "mo-do:16-22; fr:16-23; sa:14-23; so:14-22",
       "special": {},
       "hoursNote": "Zugang über den linken Fahrstuhl in die 14. Etage.",
-      "entry": "unbekannt",
+      "entry": "kostenpflichtig",
+      "entryNote": "Kein Eintrittsgeld, aber Mindestverzehr: ein Glühwein oder Kinderpunsch.",
       "features": [
         "Über den Dächern Kölns",
         "Strandfeeling",
