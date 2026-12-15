@@ -1117,6 +1117,8 @@
       "aka": [
         "Ehrenfeld",
         "The Max",
+        "the MĀX",
+        "Glühgarten",
         "Eisstockschießen"
       ],
       "category": "alternativ",
@@ -1125,23 +1127,29 @@
       "address": "The MAX, Widdersdorfer Str. 198, 50825 Köln",
       "q": "Widdersdorfer Straße 198, Köln",
       "size": "s",
-      "teaser": "Drinks, Food, Events, Musik & Eisstockschießen.",
-      "description": "Auf dem Gelände von The MAX in Ehrenfeld wartet der Glühgarten mit Drinks, Food, Events, Musik und Eisstockschießen.",
+      "teaser": "Eisstockbahnen, Feuertonnen und Glühwein zwischen alten Industriegebäuden.",
+      "description": "Seit dem 7. November gibt es im Glühgarten auf dem Gelände von the MĀX in Ehrenfeld Eisstockbahnen und Glühwein. Zwischen Bäumen und alten Industriegebäuden wird gespielt, gegessen und an knisternden Feuertonnen gesessen. Neben verschiedenen heißen Getränken gibt es auch vegetarisches und veganes Essen. Willkommen sind Freunde, Familien und Kollegen, auch ohne gebuchte Eisstockbahn oder Reservierung.",
       "dates": [
         "2026-11-07.."
       ],
       "closed": [],
       "hours": "di-fr:17-22; sa:14-22; so:14-20",
       "special": {},
-      "hoursNote": "Montags geschlossen. Ende der Saison laut Veranstalter.",
-      "entry": "unbekannt",
+      "hoursNote": "Montags Ruhetag, exklusive Gruppenevents montags auf Anfrage.",
+      "entry": "frei",
       "features": [
         "Eisstockschießen",
-        "Events & Musik",
-        "Seit 7. November"
+        "Feuertonnen",
+        "Zwischen Bäumen & Industriegebäuden",
+        "Vegetarisch & vegan",
+        "Verschiedene heiße Getränke",
+        "Ohne Reservierung",
+        "Gruppenevents auf Anfrage",
+        "Eingang schräg gegenüber vom REWE"
       ],
       "accessibility": "unbekannt",
-      "website": null,
+      "website": "https://www.gluehgarten-koeln.de/",
+      "websiteLabel": "gluehgarten-koeln.de",
       "illustration": "factory",
       "images": [],
       "prices": null,
@@ -1149,7 +1157,8 @@
         "lat": 50.94571,
         "lng": 6.90299
       },
-      "approx": true
+      "approx": true,
+      "checked": "2026-12-15"
     },
     {
       "id": "bumann",
@@ -1234,11 +1243,15 @@
     },
     {
       "id": "holywood",
-      "name": "Holywood – Weihnachtsmarkt an den Garagen",
+      "name": "Holy Hood – Weihnachtsmarkt an den Garagen",
       "aka": [
         "Ehrenfeld",
+        "Garagen",
         "Garagen Club",
-        "Holywood"
+        "Holywood",
+        "Afro Xmas Market",
+        "African Weekend",
+        "Zobo"
       ],
       "category": "alternativ",
       "tags": [],
@@ -1246,29 +1259,40 @@
       "address": "Garagen Club, Oskar-Jäger-Straße 179, 50825 Köln",
       "q": "Oskar-Jäger-Straße 179, Köln",
       "size": "s",
-      "teaser": "Die Garagen Ehrenfeld als alternativer Weihnachtsmarkt.",
-      "description": "Vom 26. November bis 20. Dezember verwandeln sich die Garagen in Ehrenfeld in einen alternativen Weihnachtsmarkt.",
+      "teaser": "Weihnachtsmarkt mal anders – bunt, kreativ, mit African Weekend und Queerem Wochenende.",
+      "description": "Vom 26. November bis 20. Dezember wird Holy Hood an den Garagen in Ehrenfeld zum Treffpunkt für alle, die Lust auf etwas anderes als den klassischen Weihnachtsmarkt haben: Streetfood, ausgewählte Stände, Musik und besondere Aktionen. Auf dem Programm stehen ein Queeres Wochenende, gemeinsames Weihnachtssingen, Weihnachts-Yoga und donnerstags das Afterwork „Glüh dich glücklich“ mit Musik und Glühwein. Zum African Weekend kommt der Afro Xmas Market zum zweiten Mal nach Köln, mit afrikanischem Essen, DJs und Livemusik, Geschenken und Mode, Glühwein und Zobo, dem westafrikanischen Hibiskusgetränk.",
       "dates": [
         "2026-11-26..2026-12-20"
       ],
       "closed": [],
-      "hours": "do-fr:16-22; sa-so:12-22",
-      "special": {},
-      "hoursNote": "Montag bis Mittwoch geschlossen.",
-      "entry": "unbekannt",
+      "hours": "do-fr:17-22; sa-so:15-22",
+      "special": {
+        "2026-12-05": "14-22"
+      },
+      "hoursNote": "Montag bis Mittwoch geschlossen. Afro Xmas Market: Fr 4.12. 18–22, Sa 5.12. 14–22, So 6.12. 15–22 Uhr.",
+      "entry": "frei",
+      "entryNote": "An regulären Markttagen frei, nicht beim Donnerstags-Afterwork",
       "features": [
-        "Alternativer Weihnachtsmarkt",
-        "Club-Gelände"
+        "Club-Gelände",
+        "Streetfood & ausgewählte Stände",
+        "Musik & Aktionen",
+        "Queeres Wochenende (28./29.11.)",
+        "African Weekend mit Afro Xmas Market (4.–6.12.)",
+        "Weihnachtssingen & Weihnachts-Yoga",
+        "Do-Afterwork „Glüh dich glücklich“"
       ],
       "accessibility": "unbekannt",
-      "website": null,
+      "website": "https://www.garagenclub.de/kopie-von-start",
+      "websiteLabel": "garagenclub.de",
       "illustration": "factory",
       "images": [],
       "prices": null,
       "geo": {
         "lat": 50.949714,
         "lng": 6.907233
-      }
+      },
+      "dataNote": "Holy Hood nennt für das African Weekend den 5. und 6.12., die Seite des Afro Xmas Market den 4. bis 6.12.",
+      "checked": "2026-12-15"
     },
     {
       "id": "koernerstrasse",
