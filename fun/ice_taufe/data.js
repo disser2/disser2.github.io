@@ -1,5 +1,5 @@
 // Automatisch generiert aus der Wikipedia-Liste benannter IC/ICE-Fahrzeuge
-// Stand: 2026-08-31 | Quelle: https://de.wikipedia.org/wiki/Liste_benannter_IC/ICE-Fahrzeuge
+// Stand: 2026-12-18 | Quelle: https://de.wikipedia.org/wiki/Liste_benannter_IC/ICE-Fahrzeuge
 const TRAINS = [
  {
   "id": "aachen",
@@ -198,10 +198,10 @@ const TRAINS = [
   "nr": 47,
   "taufdatum": "2003-03-20",
   "taufort": "Bahnhof Arnhem",
-  "baureihe": "406",
-  "typ": "ICE 3M",
-  "tz": "4652",
-  "aktiv": false,
+  "baureihe": "408",
+  "typ": "ICE 3",
+  "tz": "8035",
+  "aktiv": true,
   "wappen": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Coat_of_arms_of_Arnhem.svg/250px-Coat_of_arms_of_Arnhem.svg.png",
   "history": [
    {
@@ -210,6 +210,13 @@ const TRAINS = [
     "baureihe": "406",
     "typ": "ICE 3M",
     "tz": "4652"
+   },
+   {
+    "von": "2026-12-15",
+    "bis": null,
+    "baureihe": "408",
+    "typ": "ICE 3",
+    "tz": "8035"
    }
   ]
  },
@@ -505,10 +512,10 @@ const TRAINS = [
   "nr": 148,
   "taufdatum": "2005-07-09",
   "taufort": "Bahnhof Bergen auf Rügen",
-  "baureihe": "402",
-  "typ": "ICE 2",
-  "tz": "217",
-  "aktiv": false,
+  "baureihe": "412",
+  "typ": "ICE 4",
+  "tz": "9047",
+  "aktiv": true,
   "wappen": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/DEU_Bergen_auf_Ruegen_COA.svg/250px-DEU_Bergen_auf_Ruegen_COA.svg.png",
   "history": [
    {
@@ -517,6 +524,13 @@ const TRAINS = [
     "baureihe": "402",
     "typ": "ICE 2",
     "tz": "217"
+   },
+   {
+    "von": "2026-11-25",
+    "bis": null,
+    "baureihe": "412",
+    "typ": "ICE 4",
+    "tz": "9047"
    }
   ]
  },
@@ -666,9 +680,9 @@ const TRAINS = [
   "nr": 197,
   "taufdatum": "2009-07-25",
   "taufort": "Bahnhof Bitterfeld",
-  "baureihe": "402",
-  "typ": "ICE 2",
-  "tz": "215",
+  "baureihe": "412",
+  "typ": "ICE 4",
+  "tz": "9231",
   "aktiv": true,
   "wappen": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/DE-ST_15-0-82-015_Bitterfeld-Wolfen_COA.png/250px-DE-ST_15-0-82-015_Bitterfeld-Wolfen_COA.png",
   "history": [
@@ -681,10 +695,17 @@ const TRAINS = [
    },
    {
     "von": "2009-07-25",
-    "bis": null,
+    "bis": "2026-01-01",
     "baureihe": "402",
     "typ": "ICE 2",
     "tz": "215"
+   },
+   {
+    "von": "2026-12-01",
+    "bis": null,
+    "baureihe": "412",
+    "typ": "ICE 4",
+    "tz": "9231"
    }
   ]
  },
@@ -1140,10 +1161,10 @@ const TRAINS = [
   "nr": 27,
   "taufdatum": "2002-12-12",
   "taufort": "Dessau Hauptbahnhof",
-  "baureihe": "402",
-  "typ": "ICE 2",
-  "tz": "216",
-  "aktiv": false,
+  "baureihe": "412",
+  "typ": "ICE 4",
+  "tz": "9206",
+  "aktiv": true,
   "wappen": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Wappen_Dessau.svg/250px-Wappen_Dessau.svg.png",
   "history": [
    {
@@ -1152,6 +1173,13 @@ const TRAINS = [
     "baureihe": "402",
     "typ": "ICE 2",
     "tz": "216"
+   },
+   {
+    "von": "2026-09-21",
+    "bis": null,
+    "baureihe": "412",
+    "typ": "ICE 4",
+    "tz": "9206"
    }
   ]
  },
@@ -1508,7 +1536,7 @@ const TRAINS = [
   "taufort": "Bahnhof Brüssel Süd",
   "baureihe": "408",
   "typ": "ICE 3neo",
-  "tz": "8029",
+  "tz": "8055",
   "aktiv": true,
   "wappen": null,
   "history": [
@@ -1521,10 +1549,17 @@ const TRAINS = [
    },
    {
     "von": "2024-09-05",
-    "bis": null,
+    "bis": "2026-05-11",
     "baureihe": "408",
     "typ": "ICE 3neo",
     "tz": "8029"
+   },
+   {
+    "von": "2026-05-11",
+    "bis": null,
+    "baureihe": "408",
+    "typ": "ICE 3neo",
+    "tz": "8055"
    }
   ]
  },
@@ -2039,10 +2074,10 @@ const TRAINS = [
   "nr": 51,
   "taufdatum": "2003-04-28",
   "taufort": "Bahnhof Gotha",
-  "baureihe": "415",
-  "typ": "ICE T",
-  "tz": "1520",
-  "aktiv": false,
+  "baureihe": "412",
+  "typ": "ICE 4",
+  "tz": "9235",
+  "aktiv": true,
   "wappen": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/DEU_Gotha_COA.svg/250px-DEU_Gotha_COA.svg.png",
   "history": [
    {
@@ -2058,6 +2093,13 @@ const TRAINS = [
     "baureihe": "415",
     "typ": "ICE T",
     "tz": "1520"
+   },
+   {
+    "von": "2026-09-10",
+    "bis": null,
+    "baureihe": "412",
+    "typ": "ICE 4",
+    "tz": "9235"
    }
   ]
  },
@@ -2090,18 +2132,25 @@ const TRAINS = [
   "nr": 102,
   "taufdatum": "2003-12-03",
   "taufort": "Bahnhof Dresden-Neustadt",
-  "baureihe": "402",
-  "typ": "ICE 2",
-  "tz": "235",
+  "baureihe": "412",
+  "typ": "ICE 4",
+  "tz": "9477",
   "aktiv": true,
   "wappen": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Wappen_Goerlitz_vector.svg/250px-Wappen_Goerlitz_vector.svg.png",
   "history": [
    {
     "von": "2003-12-03",
-    "bis": null,
+    "bis": "2026-08-01",
     "baureihe": "402",
     "typ": "ICE 2",
     "tz": "235"
+   },
+   {
+    "von": "2026-11-03",
+    "bis": null,
+    "baureihe": "412",
+    "typ": "ICE 4",
+    "tz": "9477"
    }
   ]
  },
@@ -2181,12 +2230,12 @@ const TRAINS = [
   "baureihe": "402",
   "typ": "ICE 2",
   "tz": "219",
-  "aktiv": true,
+  "aktiv": false,
   "wappen": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/DEU_Hagen_COA.svg/250px-DEU_Hagen_COA.svg.png",
   "history": [
    {
     "von": "2003-07-19",
-    "bis": null,
+    "bis": "2026-07-01",
     "baureihe": "402",
     "typ": "ICE 2",
     "tz": "219"
@@ -2637,10 +2686,10 @@ const TRAINS = [
   "nr": 69,
   "taufdatum": "2003-07-09",
   "taufort": "Homburg (Saar) Hauptbahnhof",
-  "baureihe": "415",
-  "typ": "ICE T",
-  "tz": "1521",
-  "aktiv": false,
+  "baureihe": "412",
+  "typ": "ICE 4",
+  "tz": "9224",
+  "aktiv": true,
   "wappen": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/DEU_Homburg_COA.svg/250px-DEU_Homburg_COA.svg.png",
   "history": [
    {
@@ -2656,6 +2705,13 @@ const TRAINS = [
     "baureihe": "415",
     "typ": "ICE T",
     "tz": "1521"
+   },
+   {
+    "von": "2026-11-25",
+    "bis": null,
+    "baureihe": "412",
+    "typ": "ICE 4",
+    "tz": "9224"
    }
   ]
  },
@@ -2785,7 +2841,7 @@ const TRAINS = [
   "taufort": "Bahnhof Itzehoe",
   "baureihe": "401",
   "typ": "ICE 1",
-  "tz": "106",
+  "tz": "164",
   "aktiv": true,
   "wappen": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/DEU_Itzehoe_COA.svg/250px-DEU_Itzehoe_COA.svg.png",
   "history": [
@@ -2802,6 +2858,13 @@ const TRAINS = [
     "baureihe": "401",
     "typ": "ICE 1",
     "tz": "106"
+   },
+   {
+    "von": "2026-09-12",
+    "bis": null,
+    "baureihe": "401",
+    "typ": "ICE 1",
+    "tz": "164"
    }
   ]
  },
@@ -2943,18 +3006,25 @@ const TRAINS = [
   "nr": 31,
   "taufdatum": "2002-12-17",
   "taufort": "Kassel Hauptbahnhof",
-  "baureihe": "415",
-  "typ": "ICE T",
-  "tz": "1506",
+  "baureihe": "412",
+  "typ": "ICE 4",
+  "tz": "9230",
   "aktiv": true,
   "wappen": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/DEU_Kassel_COA.svg/250px-DEU_Kassel_COA.svg.png",
   "history": [
    {
     "von": "2002-12-17",
-    "bis": null,
+    "bis": "2025-06-14",
     "baureihe": "415",
     "typ": "ICE T",
     "tz": "1506"
+   },
+   {
+    "von": "2026-09-11",
+    "bis": null,
+    "baureihe": "412",
+    "typ": "ICE 4",
+    "tz": "9230"
    }
   ]
  },
@@ -3009,10 +3079,10 @@ const TRAINS = [
   "nr": 50,
   "taufdatum": "2003-03-29",
   "taufort": "Koblenz Hauptbahnhof",
-  "baureihe": "402",
-  "typ": "ICE 2",
-  "tz": "244",
-  "aktiv": false,
+  "baureihe": "412",
+  "typ": "ICE 4",
+  "tz": "9210",
+  "aktiv": true,
   "wappen": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/DEU_Koblenz_COA.svg/250px-DEU_Koblenz_COA.svg.png",
   "history": [
    {
@@ -3021,6 +3091,13 @@ const TRAINS = [
     "baureihe": "402",
     "typ": "ICE 2",
     "tz": "244"
+   },
+   {
+    "von": "2026-10-02",
+    "bis": null,
+    "baureihe": "412",
+    "typ": "ICE 4",
+    "tz": "9210"
    }
   ]
  },
@@ -3265,10 +3342,10 @@ const TRAINS = [
   "nr": 104,
   "taufdatum": "2004-01-24",
   "taufort": "Bahnhof Limburg Süd",
-  "baureihe": "406",
-  "typ": "ICE 3MF",
-  "tz": "4683",
-  "aktiv": false,
+  "baureihe": "408",
+  "typ": "ICE 3",
+  "tz": "8059",
+  "aktiv": true,
   "wappen": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/DEU_Limburg_an_der_Lahn_COA.svg/250px-DEU_Limburg_an_der_Lahn_COA.svg.png",
   "history": [
    {
@@ -3284,6 +3361,13 @@ const TRAINS = [
     "baureihe": "406",
     "typ": "ICE 3MF",
     "tz": "4683"
+   },
+   {
+    "von": "2026-12-12",
+    "bis": null,
+    "baureihe": "408",
+    "typ": "ICE 3",
+    "tz": "8059"
    }
   ]
  },
@@ -3564,10 +3648,10 @@ const TRAINS = [
   "nr": 56,
   "taufdatum": "2003-06-05",
   "taufort": "Bahnhof Marburg (Lahn)",
-  "baureihe": "415",
-  "typ": "ICE T",
-  "tz": "1505",
-  "aktiv": false,
+  "baureihe": "412",
+  "typ": "ICE 4",
+  "tz": "9204",
+  "aktiv": true,
   "wappen": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/DEU_Marburg_COA.svg/250px-DEU_Marburg_COA.svg.png",
   "history": [
    {
@@ -3590,6 +3674,13 @@ const TRAINS = [
     "baureihe": "415",
     "typ": "ICE T",
     "tz": "1505"
+   },
+   {
+    "von": "2026-12-01",
+    "bis": null,
+    "baureihe": "412",
+    "typ": "ICE 4",
+    "tz": "9204"
    }
   ]
  },
@@ -4864,10 +4955,10 @@ const TRAINS = [
   "nr": 46,
   "taufdatum": "2003-03-19",
   "taufort": "Potsdam Hauptbahnhof",
-  "baureihe": "402",
-  "typ": "ICE 2",
-  "tz": "212",
-  "aktiv": false,
+  "baureihe": "412",
+  "typ": "ICE 4",
+  "tz": "9228",
+  "aktiv": true,
   "wappen": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/DEU_Potsdam_COA.svg/250px-DEU_Potsdam_COA.svg.png",
   "history": [
    {
@@ -4876,6 +4967,13 @@ const TRAINS = [
     "baureihe": "402",
     "typ": "ICE 2",
     "tz": "212"
+   },
+   {
+    "von": "2026-09-21",
+    "bis": null,
+    "baureihe": "412",
+    "typ": "ICE 4",
+    "tz": "9228"
    }
   ]
  },
@@ -4908,10 +5006,10 @@ const TRAINS = [
   "nr": 113,
   "taufdatum": "2004-05-04",
   "taufort": "Magdeburg Hauptbahnhof",
-  "baureihe": "402",
-  "typ": "ICE 2",
-  "tz": "242",
-  "aktiv": false,
+  "baureihe": "412",
+  "typ": "ICE 4",
+  "tz": "9222",
+  "aktiv": true,
   "wappen": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/DE-ST_15-0-85-235_Quedlinburg_COA.svg/250px-DE-ST_15-0-85-235_Quedlinburg_COA.svg.png",
   "history": [
    {
@@ -4920,6 +5018,13 @@ const TRAINS = [
     "baureihe": "402",
     "typ": "ICE 2",
     "tz": "242"
+   },
+   {
+    "von": "2026-11-03",
+    "bis": null,
+    "baureihe": "412",
+    "typ": "ICE 4",
+    "tz": "9222"
    }
   ]
  },
@@ -5312,12 +5417,12 @@ const TRAINS = [
   "baureihe": "402",
   "typ": "ICE 2",
   "tz": "224",
-  "aktiv": true,
+  "aktiv": false,
   "wappen": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/DEU_Saalfeld_COA.svg/250px-DEU_Saalfeld_COA.svg.png",
   "history": [
    {
     "von": "2004-06-19",
-    "bis": null,
+    "bis": "2026-09-01",
     "baureihe": "402",
     "typ": "ICE 2",
     "tz": "224"
@@ -5463,10 +5568,10 @@ const TRAINS = [
   "nr": 135,
   "taufdatum": "2004-09-16",
   "taufort": "Bahnhof Schwäbisch Hall-Hessental",
-  "baureihe": "406",
-  "typ": "ICE 3MF",
-  "tz": "4685",
-  "aktiv": false,
+  "baureihe": "412",
+  "typ": "ICE 4",
+  "tz": "9226",
+  "aktiv": true,
   "wappen": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Wappen_Schwaebisch_Hall.svg/250px-Wappen_Schwaebisch_Hall.svg.png",
   "history": [
    {
@@ -5482,6 +5587,13 @@ const TRAINS = [
     "baureihe": "406",
     "typ": "ICE 3MF",
     "tz": "4685"
+   },
+   {
+    "von": "2026-09-22",
+    "bis": null,
+    "baureihe": "412",
+    "typ": "ICE 4",
+    "tz": "9226"
    }
   ]
  },

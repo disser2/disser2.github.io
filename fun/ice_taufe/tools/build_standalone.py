@@ -1,19 +1,30 @@
 # -*- coding: utf-8 -*-
 """Baut standalone.html: eine einzelne HTML-Datei (Artifact-tauglich) aus
-index.html + style.css + laender.js + app.js. Die Wappen-Data-URIs werden aus der
+index.html + style.css + data.js + laender.js + app.js. Die Wappen-Data-URIs werden aus der
 vorhandenen standalone.html uebernommen (Zeile `const TRAINS = [...]`)."""
-import io, os, re, sys
+import io, json, os, re, sys
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def read(name):
     return io.open(os.path.join(root, name), encoding="utf-8").read()
 
-# 1) TRAINS-Zeile mit eingebetteten Wappen aus der bestehenden Datei holen
+# 1) Daten aus data.js, eingebettete Wappen (Data-URIs) aus der bestehenden Datei
 old = read("standalone.html")
-m = re.search(r"^const TRAINS = .*$", old, re.M)
+m = re.search(r"^const TRAINS = (.*);$", old, re.M)
 if not m:
     sys.exit("standalone.html enthaelt keine TRAINS-Zeile - bitte aus data.js neu einbetten.")
-trains_line = m.group(0)
+old_wappen = {t["id"]: t["wappen"] for t in json.loads(m.group(1))}
+dj = read("data.js")
+trains = json.loads(dj[dj.index("["):dj.rstrip().rindex("]") + 1])
+fehlend = []
+for t in trains:
+    if t["id"] in old_wappen:
+        t["wappen"] = old_wappen[t["id"]]
+    elif t["wappen"]:
+        fehlend.append(t["id"])   # neuer Eintrag: Wappen bleibt als URL (braucht Internet)
+if fehlend:
+    print("Wappen nicht eingebettet (neu):", ", ".join(fehlend))
+trains_line = "const TRAINS = " + json.dumps(trains, ensure_ascii=False, separators=(",", ":")) + ";"
 
 # 2) CSS: Dark Mode zusaetzlich ueber data-theme ansteuerbar machen (Artifact-Themes)
 css = read("style.css")

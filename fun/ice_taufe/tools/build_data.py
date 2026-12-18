@@ -43,7 +43,7 @@ for e in entries:
 
 out.sort(key=lambda x: x["name"].lower())
 js = ("// Automatisch generiert aus der Wikipedia-Liste benannter IC/ICE-Fahrzeuge\n"
-      "// Stand: 2026-08-31 | Quelle: https://de.wikipedia.org/wiki/Liste_benannter_IC/ICE-Fahrzeuge\n"
+      "// Stand: 2026-12-18 | Quelle: https://de.wikipedia.org/wiki/Liste_benannter_IC/ICE-Fahrzeuge\n"
       "const TRAINS = " + json.dumps(out, ensure_ascii=False, indent=1) + ";\n")
 open("../data.js", "w", encoding="utf-8").write(js)
 print("entries:", len(out))

@@ -4,8 +4,26 @@
     {
       "name": "weihnachtswelt",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8775", "--bind", "127.0.0.1"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8775",
+        "--bind",
+        "127.0.0.1"
+      ],
       "port": 8775
+    },
+    {
+      "name": "weihnachtswelt-2",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8776",
+        "--bind",
+        "127.0.0.1"
+      ],
+      "port": 8776
     }
   ]
 }

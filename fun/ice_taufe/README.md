@@ -19,7 +19,7 @@ Kennzeichen-Sammel-App (siehe `kennzeichen/`).
 
 ## Features
 
-- 269 Taufnamen (232 Städte/Gemeinden, 37 Regionen), Stand 08/2026
+- 269 Taufnamen (232 Städte/Gemeinden, 37 Regionen), Stand 12/2026
 - Wappen von Wikimedia Commons (243 Einträge; Regionen ohne Wappen bekommen einen Platzhalter-Schild)
 - Gesehen-Toggle mit Datum (nachträglich änderbar), Speicherung in `localStorage`;
   das Entfernen einer Sichtung muss bestätigt werden

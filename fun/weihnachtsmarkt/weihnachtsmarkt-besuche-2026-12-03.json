@@ -1,0 +1,34 @@
+{
+  "app": "Kölner Weihnachtswelt",
+  "version": 1,
+  "exported": "2026-12-03T16:39:35.685Z",
+  "visits": [
+    {
+      "id": "mx7s4p1huooc",
+      "m": "neumarkt",
+      "d": "2026-12-02",
+      "r": 5,
+      "n": "",
+      "t": 1796315938757,
+      "name": "Markt der Engel"
+    },
+    {
+      "id": "mx7s4yot8goc",
+      "m": "dom",
+      "d": "2026-12-01",
+      "r": 4,
+      "n": "",
+      "t": 1796315951261,
+      "name": "Weihnachtsmarkt am Kölner Dom"
+    },
+    {
+      "id": "mx7s58gd5985",
+      "m": "rudolfplatz",
+      "d": "2026-11-29",
+      "r": 3,
+      "n": "",
+      "t": 1796315963917,
+      "name": "Nikolausdorf am Rudolfplatz"
+    }
+  ]
+}

@@ -10,6 +10,7 @@ ALIAS = {
     "Oberursel": "Oberursel (Taunus)",
     "Rüdesheim": "Rüdesheim am Rhein",
     "Marburg/Lahn": "Marburg",
+    "Bitterfeld–Wolfen": "Bitterfeld-Wolfen",
 }
 
 def norm(name):
