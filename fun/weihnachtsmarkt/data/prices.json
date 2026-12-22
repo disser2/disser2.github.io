@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Preise auf Kölner Weihnachtsmärkten",
-    "checked": "2026-12-12",
+    "checked": "2026-12-22",
     "currency": "EUR",
     "note": "Preise wie in Presse- und Veranstalterangaben genannt, ohne Pfand (außer Produkt „Tassenpfand“). Preise können je Stand abweichen. Leere Felder = kein belegter Wert, nicht „unverändert“.",
     "method": "Typischer Kölner Glühweinpreis: 2018–2022 Glühweinpreisindex (Ø beliebter Märkte je Stadt, ohne Pfand); ab 2023 Median der belegten Preise der großen Innenstadtmärkte."
@@ -136,6 +136,13 @@
     {
       "id": "waffel",
       "label": "Waffel mit Sahne",
+      "unit": "Stück",
+      "icon": "bowl",
+      "group": "more"
+    },
+    {
+      "id": "waffel_puder",
+      "label": "Waffel mit Puderzucker",
       "unit": "Stück",
       "icon": "bowl",
       "group": "more"
@@ -297,7 +304,11 @@
     "bumann",
     "herbrands",
     "max-moritz",
-    "kd-winterdeck"
+    "kd-winterdeck",
+    "lindenthal-adventstreff",
+    "lindenthal-see",
+    "braunsfeld-stadtwald",
+    "the-max"
   ],
   "years": [
     2022,
@@ -2252,6 +2263,282 @@
       "v": 6,
       "src": "eigen",
       "note": "3 Stück mit Apfelmus"
+    },
+    {
+      "m": "lindenthal-adventstreff",
+      "p": "bratwurst",
+      "y": 2026,
+      "v": 4.5,
+      "src": "eigen"
+    },
+    {
+      "m": "lindenthal-adventstreff",
+      "p": "krakauer",
+      "y": 2026,
+      "v": 6,
+      "src": "eigen"
+    },
+    {
+      "m": "lindenthal-adventstreff",
+      "p": "currywurst_pur",
+      "y": 2026,
+      "v": 5,
+      "src": "eigen"
+    },
+    {
+      "m": "lindenthal-adventstreff",
+      "p": "waffel",
+      "y": 2026,
+      "v": 5,
+      "src": "eigen",
+      "note": "mit Sahne"
+    },
+    {
+      "m": "lindenthal-adventstreff",
+      "p": "crepe_nutella",
+      "y": 2026,
+      "v": 5,
+      "src": "eigen"
+    },
+    {
+      "m": "lindenthal-adventstreff",
+      "p": "dampfnudel",
+      "y": 2026,
+      "v": 5.5,
+      "src": "eigen"
+    },
+    {
+      "m": "lindenthal-adventstreff",
+      "p": "schokobanane",
+      "y": 2026,
+      "v": 4.5,
+      "src": "eigen"
+    },
+    {
+      "m": "lindenthal-adventstreff",
+      "p": "champignons",
+      "y": 2026,
+      "v": 7,
+      "src": "eigen"
+    },
+    {
+      "m": "lindenthal-adventstreff",
+      "p": "reibekuchen",
+      "y": 2026,
+      "v": 5.5,
+      "src": "eigen",
+      "note": "3 Stück mit Apfelmus"
+    },
+    {
+      "m": "lindenthal-adventstreff",
+      "p": "backfisch",
+      "y": 2026,
+      "v": 8.5,
+      "src": "eigen",
+      "note": "ob im Brötchen, ist nicht notiert"
+    },
+    {
+      "m": "lindenthal-adventstreff",
+      "p": "gluehwein",
+      "y": 2026,
+      "v": 5,
+      "src": "eigen"
+    },
+    {
+      "m": "lindenthal-adventstreff",
+      "p": "kakao",
+      "y": 2026,
+      "v": 5,
+      "src": "eigen",
+      "note": "mit Sahne"
+    },
+    {
+      "m": "lindenthal-adventstreff",
+      "p": "kinderpunsch",
+      "y": 2026,
+      "v": 4.5,
+      "src": "eigen"
+    },
+    {
+      "m": "lindenthal-adventstreff",
+      "p": "schuss",
+      "y": 2026,
+      "v": 6.5,
+      "src": "eigen",
+      "derived": true,
+      "note": "berechnet: 5 € + Schuss 1,50 €"
+    },
+    {
+      "m": "lindenthal-see",
+      "p": "crepe_nutella",
+      "y": 2026,
+      "v": 5,
+      "src": "eigen"
+    },
+    {
+      "m": "lindenthal-see",
+      "p": "waffel_puder",
+      "y": 2026,
+      "v": 4,
+      "src": "eigen"
+    },
+    {
+      "m": "lindenthal-see",
+      "p": "gluehwein",
+      "y": 2026,
+      "v": 4.5,
+      "src": "eigen"
+    },
+    {
+      "m": "lindenthal-see",
+      "p": "schuss",
+      "y": 2026,
+      "v": 6.5,
+      "src": "eigen"
+    },
+    {
+      "m": "lindenthal-see",
+      "p": "kinderpunsch",
+      "y": 2026,
+      "v": 3.5,
+      "src": "eigen"
+    },
+    {
+      "m": "lindenthal-see",
+      "p": "kakao",
+      "y": 2026,
+      "v": 3.5,
+      "src": "eigen"
+    },
+    {
+      "m": "lindenthal-see",
+      "p": "pfand",
+      "y": 2026,
+      "v": 2,
+      "src": "eigen"
+    },
+    {
+      "m": "lindenthal-see",
+      "p": "bratwurst",
+      "y": 2026,
+      "v": 4,
+      "src": "eigen"
+    },
+    {
+      "m": "lindenthal-see",
+      "p": "krakauer",
+      "y": 2026,
+      "v": 6,
+      "src": "eigen"
+    },
+    {
+      "m": "lindenthal-see",
+      "p": "backfisch",
+      "y": 2026,
+      "v": 8.5,
+      "src": "eigen"
+    },
+    {
+      "m": "lindenthal-see",
+      "p": "currywurst_pur",
+      "y": 2026,
+      "v": 5,
+      "src": "eigen"
+    },
+    {
+      "m": "lindenthal-see",
+      "p": "currywurst",
+      "y": 2026,
+      "v": 8,
+      "src": "eigen"
+    },
+    {
+      "m": "braunsfeld-stadtwald",
+      "p": "bratwurst",
+      "y": 2026,
+      "v": 4,
+      "src": "eigen",
+      "note": "als „Wurst“ notiert"
+    },
+    {
+      "m": "braunsfeld-stadtwald",
+      "p": "pommes",
+      "y": 2026,
+      "v": 4,
+      "src": "eigen"
+    },
+    {
+      "m": "braunsfeld-stadtwald",
+      "p": "crepe_nutella",
+      "y": 2026,
+      "v": 5,
+      "src": "eigen"
+    },
+    {
+      "m": "braunsfeld-stadtwald",
+      "p": "waffel",
+      "y": 2026,
+      "v": 6,
+      "src": "eigen",
+      "note": "mit Sahne"
+    },
+    {
+      "m": "braunsfeld-stadtwald",
+      "p": "gluehwein",
+      "y": 2026,
+      "v": 4.5,
+      "src": "eigen"
+    },
+    {
+      "m": "braunsfeld-stadtwald",
+      "p": "schuss",
+      "y": 2026,
+      "v": 6.5,
+      "src": "eigen"
+    },
+    {
+      "m": "braunsfeld-stadtwald",
+      "p": "kinderpunsch",
+      "y": 2026,
+      "v": 3.5,
+      "src": "eigen"
+    },
+    {
+      "m": "braunsfeld-stadtwald",
+      "p": "kakao",
+      "y": 2026,
+      "v": 3.5,
+      "src": "eigen"
+    },
+    {
+      "m": "the-max",
+      "p": "krakauer",
+      "y": 2026,
+      "v": 6,
+      "src": "eigen"
+    },
+    {
+      "m": "the-max",
+      "p": "gluehwein",
+      "y": 2026,
+      "v": 4,
+      "src": "eigen"
+    },
+    {
+      "m": "the-max",
+      "p": "kinderpunsch",
+      "y": 2026,
+      "v": 3,
+      "src": "eigen"
+    },
+    {
+      "m": "the-max",
+      "p": "schuss",
+      "y": 2026,
+      "v": 5.5,
+      "src": "eigen",
+      "derived": true,
+      "note": "berechnet: 4 € + Schuss 1,50 €"
     }
   ],
   "citywide": [

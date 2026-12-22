@@ -775,10 +775,10 @@
       "website": null,
       "illustration": "forest",
       "images": [],
-      "prices": null,
+      "prices": "braunsfeld-stadtwald",
       "geo": {
-        "lat": 50.935664,
-        "lng": 6.906561
+        "lat": 50.93688,
+        "lng": 6.90779
       }
     },
     {
@@ -816,7 +816,7 @@
       "website": null,
       "illustration": "lake",
       "images": [],
-      "prices": null,
+      "prices": "lindenthal-see",
       "geo": {
         "lat": 50.927345,
         "lng": 6.90355
@@ -1119,7 +1119,8 @@
         "The Max",
         "the MĀX",
         "Glühgarten",
-        "Eisstockschießen"
+        "Eisstockschießen",
+        "The Maxx"
       ],
       "category": "alternativ",
       "tags": [],
@@ -1152,7 +1153,7 @@
       "websiteLabel": "gluehgarten-koeln.de",
       "illustration": "factory",
       "images": [],
-      "prices": null,
+      "prices": "the-max",
       "geo": {
         "lat": 50.94571,
         "lng": 6.90299
@@ -1791,7 +1792,7 @@
       "category": "veedel",
       "tags": [],
       "district": "Lindenthal",
-      "address": "Karl-Schwering-Platz, 50931 Köln",
+      "address": "Karl-Schwering-Platz / Ecke Dürener Straße, 50931 Köln",
       "q": "Karl-Schwering-Platz, Köln",
       "size": "m",
       "teaser": "Sechs Hütten, Winzerglühwein und GlühGin – täglich im Veedel.",
@@ -1815,10 +1816,10 @@
       "website": null,
       "illustration": "village",
       "images": [],
-      "prices": null,
+      "prices": "lindenthal-adventstreff",
       "geo": {
-        "lat": 50.933099,
-        "lng": 6.917127
+        "lat": 50.93155,
+        "lng": 6.91805
       },
       "checked": "2026-12-03"
     },
