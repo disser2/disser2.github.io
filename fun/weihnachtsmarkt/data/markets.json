@@ -772,7 +772,7 @@
         "Direkt am Stadtwald"
       ],
       "accessibility": "unbekannt",
-      "website": null,
+      "website": "http://www.schulteundschulte.de/events/winterzauber-am-stadtwald-neu/",
       "illustration": "forest",
       "images": [],
       "prices": "braunsfeld-stadtwald",
@@ -801,9 +801,15 @@
       "dates": [
         "2026-11-20..2026-12-27"
       ],
-      "closed": [],
+      "closed": [
+        "2026-11-22",
+        "2026-12-24",
+        "2026-12-25"
+      ],
       "hours": "mo-do:15-21; fr:15-22; sa:13-22; so:11-21",
-      "special": {},
+      "special": {
+        "2026-12-26": "11-20"
+      },
       "entry": "frei",
       "features": [
         "Am Stadtwaldweiher",
@@ -813,14 +819,15 @@
         "Bis 27. Dezember"
       ],
       "accessibility": "unbekannt",
-      "website": null,
+      "website": "http://www.schulteundschulte.de/events/winterzauber-am-see-stadtwald/",
       "illustration": "lake",
       "images": [],
       "prices": "lindenthal-see",
       "geo": {
         "lat": 50.927345,
         "lng": 6.90355
-      }
+      },
+      "checked": "2026-12-25"
     },
     {
       "id": "chorweiler-beach",
@@ -2439,7 +2446,7 @@
       "q": "Maternusplatz, Köln",
       "size": "s",
       "teaser": "Drei Tage Winterzauber mit Bühnenprogramm und Nikolaus.",
-      "description": "Vom 4. bis 6. Dezember verwandelt sich der Maternusplatz in einen winterlichen Treffpunkt. Jeden Tag gibt es Bühnenprogramm: Am Samstag um 19 Uhr lädt der Rodenkirchener Sänger Stefan Knittler zum Christmas-Mitsingkonzert, am Sonntag um 16 Uhr kommt der Nikolaus mit seinen Engelchen. Veranstalter ist der Treffpunkt Rodenkirchen e. V. Anschließend geht es vom 7. bis 23. Dezember im Glühweindorf auf der Barbarastraße weiter.",
+      "description": "Vom 4. bis 6. Dezember verwandelt sich der Maternusplatz in einen winterlichen Treffpunkt. Jeden Tag gibt es Bühnenprogramm: Am Samstag um 19 Uhr lädt der Rodenkirchener Sänger Stefan Knittler zum Christmas-Mitsingkonzert, am Sonntag um 16 Uhr kommt der Nikolaus mit seinen Engelchen. Veranstalter ist der Treffpunkt Rodenkirchen e. V. Anschließend geht es vom 8. bis 23. Dezember in Bärbel’s Treff, dem Glühweindorf auf der Barbarastraße, weiter.",
       "dates": [
         "2026-12-04..2026-12-06"
       ],
@@ -2451,7 +2458,7 @@
         "Täglich Bühnenprogramm",
         "Sa 19 Uhr: Mitsingkonzert mit Stefan Knittler",
         "So 16 Uhr: Der Nikolaus kommt",
-        "Danach: Glühweindorf Barbarastraße"
+        "Danach: Bärbel’s Treff, Barbarastraße"
       ],
       "accessibility": "unbekannt",
       "website": "https://treffpunkt-rodenkirchen.koeln/event/rodenkirchener-winterzauber-auf-dem-maternusplatz",
@@ -2467,8 +2474,11 @@
     },
     {
       "id": "rodenkirchen-gluehweindorf",
-      "name": "Glühweindorf Barbarastraße",
+      "name": "Bärbel’s Treff",
       "aka": [
+        "Glühweindorf Barbarastraße",
+        "Bärbels Treff",
+        "Barbels Treff",
         "Rodenkirchen",
         "Barbarastraße",
         "Treffpunkt Rodenkirchen"
@@ -2476,21 +2486,21 @@
       "category": "veedel",
       "tags": [],
       "district": "Rodenkirchen",
-      "address": "Barbarastraße, 50996 Köln",
+      "address": "Barbarastraße (am Kreisverkehr), 50996 Köln",
       "q": "Barbarastraße, Rodenkirchen, Köln",
       "size": "s",
-      "teaser": "Nach dem Winterzauber geht’s in Rodenkirchen bis 23. Dezember weiter.",
-      "description": "Im Anschluss an den Rodenkirchener Winterzauber auf dem Maternusplatz lädt das Glühweindorf auf der Barbarastraße vom 7. bis 23. Dezember zum Glühwein im Veedel ein.",
+      "teaser": "Glühwein, Kölsch und Grünkohl – das Glühweindorf auf der Barbarastraße.",
+      "description": "Nach dem Rodenkirchener Winterzauber auf dem Maternusplatz geht es im Glühweindorf auf der Barbarastraße weiter: Bärbel’s Treff lädt vom 8. bis 23. Dezember zu Glühwein und Kölsch ein, dazu gibt es Waffeln, Bratwurst und Grünkohl.",
       "dates": [
-        "2026-12-07..2026-12-23"
+        "2026-12-08..2026-12-23"
       ],
       "closed": [],
-      "hours": null,
+      "hours": "mo-fr:17-22; sa-so:14-22",
       "special": {},
-      "hoursNote": "Öffnungszeiten sind auf dem Plakat nicht angegeben – bitte beim Veranstalter (Treffpunkt Rodenkirchen e. V.) prüfen.",
       "entry": "frei",
       "features": [
-        "Glühweindorf",
+        "Glühwein & Kölsch",
+        "Waffeln, Bratwurst & Grünkohl",
         "Bis 23. Dezember"
       ],
       "accessibility": "unbekannt",
@@ -2499,7 +2509,7 @@
       "illustration": "village",
       "images": [],
       "prices": null,
-      "checked": "2026-12-03",
+      "checked": "2026-12-25",
       "geo": {
         "lat": 50.89356,
         "lng": 6.995578
